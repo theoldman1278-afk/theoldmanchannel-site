@@ -1,6 +1,6 @@
 import os, html
 import pathlib
-OUT=str(pathlib.Path(__file__).resolve().parent.parent)
+OUT=str(pathlib.Path(__file__).resolve().parent.parent / "public")
 YT='https://www.youtube.com/@The-Old-Man-Channel'
 DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.3.7/FS25_OldManChannel_Railway.zip'
 VER='1.2.3.7'; SIZE='290 MB'; DATE='19/12/2026'
