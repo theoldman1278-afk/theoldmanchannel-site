@@ -2,8 +2,8 @@ import os, html
 import pathlib
 OUT=str(pathlib.Path(__file__).resolve().parent.parent)
 YT='https://www.youtube.com/@The-Old-Man-Channel'
-DL='#download'                  # TODO link GitHub Releases
-VER='1.2.3.7'; SIZE='~200 MB'; DATE='19/12/2026'
+DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.3.7/FS25_OldManChannel_Railway.zip'
+VER='1.2.3.7'; SIZE='290 MB'; DATE='19/12/2026'
 
 T={
 'pt':dict(lang='pt-PT',other='en',other_label='English',root='/',
