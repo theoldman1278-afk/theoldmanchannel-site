@@ -2,6 +2,7 @@ import os, html
 import pathlib
 OUT=str(pathlib.Path(__file__).resolve().parent.parent / "public")
 YT='https://www.youtube.com/@The-Old-Man-Channel'
+UPLOADS='UUXv84znayAD-ySZVs4FlfpQ'  # playlist of the channel's uploads (UC... -> UU...)
 DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.3.7/FS25_OldManChannel_Railway.zip'
 VER='1.2.3.7'; SIZE='281 MB'; DATE='19/12/2026'
 
@@ -27,10 +28,16 @@ T={
   hero_p='Mods gratuitos feitos à mão, testados no jogo, para PC. Feitos pelo The Old Man Channel.',
   hero_b1='Ver os mods', hero_b2='Canal no YouTube',
   mods_h='Mods', soon='Em breve', soon_p='Mais mods a caminho.',
+  mods_title='Mods para Farming Simulator 25 — The Old Man Channel', mods_p='Todos os mods são gratuitos, para PC, feitos e testados no jogo.',
+  w_h='Bem-vindo à quinta do Old Man', w_p='Vídeos de Farming Simulator 25 e mods feitos à mão, testados no jogo. Puxa uma cadeira e fica à vontade.',
+  w_b1='Ver os mods', w_b2='Subscrever no YouTube',
+  vid_h='Último vídeo', vid_p='Os vídeos mais recentes do canal, sempre atualizados.', vid_btn='▶ Ver o último vídeo', vid_note='O vídeo só carrega do YouTube quando carregas no botão.', vid_all='Todos os vídeos no YouTube →',
+  feat_h2='Mod em destaque', feat_btn='Ver o mod',
+  tiles=[('🚂','Mods grátis','Todos os mods são gratuitos e testados no jogo, para PC.','mods'),('▶','Vídeos','Construções, testes e séries no canal do YouTube.','yt'),('🐞','Bugs e ideias','Encontraste um problema? Diz-me pelo formulário.','rep')],
   rail_name='Old Man Channel — Caminho de Ferro',
   rail_short='Constrói a tua própria linha de comboio, com 6 locomotivas, 9 vagões, agulhas, garagens, lavagem e oficina.',
   about_h='Sobre',
-  about_p='Olá, eu sou o Old Man! Faço vídeos de Farming Simulator no canal <b>The Old Man Channel</b>. Aqui partilho os mods que vou fazendo. São todos gratuitos e só para PC (Windows/Mac). Se encontrares algum problema, deixa um comentário num vídeo do canal.',
+  about_p='Olá, eu sou o Old Man! Faço vídeos de Farming Simulator no canal <b>The Old Man Channel</b>. Aqui partilho os mods que vou fazendo. São todos gratuitos e só para PC (Windows/Mac). Se encontrares algum problema, usa a página Reportar bug.',
   foot='Mods gratuitos, não oficiais. Farming Simulator é marca da GIANTS Software, que não está ligada a este site.',
   # mod page
   m_title='Old Man Channel — Caminho de Ferro | Mod FS25',
@@ -83,10 +90,16 @@ T={
   hero_p='Free, hand-made mods, tested in game, for PC. Made by The Old Man Channel.',
   hero_b1='See the mods', hero_b2='YouTube channel',
   mods_h='Mods', soon='Coming soon', soon_p='More mods on the way.',
+  mods_title='Farming Simulator 25 mods — The Old Man Channel', mods_p='Every mod is free, for PC, made and tested in game.',
+  w_h="Welcome to the Old Man's farm", w_p='Farming Simulator 25 videos and hand-made mods, tested in game. Pull up a chair and make yourself at home.',
+  w_b1='See the mods', w_b2='Subscribe on YouTube',
+  vid_h='Latest video', vid_p="The channel's newest videos, always up to date.", vid_btn='▶ Watch the latest video', vid_note='The video only loads from YouTube when you press the button.', vid_all='All videos on YouTube →',
+  feat_h2='Featured mod', feat_btn='See the mod',
+  tiles=[('🚂','Free mods','Every mod is free and tested in game, for PC.','mods'),('▶','Videos','Builds, tests and series on the YouTube channel.','yt'),('🐞','Bugs and ideas','Found a problem? Tell me through the form.','rep')],
   rail_name='Old Man Channel Railway',
   rail_short='Build your own railway, with 6 locomotives, 9 wagons, switches, engine sheds, train wash and workshop.',
   about_h='About',
-  about_p="Hi, I'm the Old Man! I make Farming Simulator videos on <b>The Old Man Channel</b>. This is where I share the mods I make. They are all free and PC only (Windows/Mac). If you find a problem, leave a comment on one of the channel's videos.",
+  about_p="Hi, I'm the Old Man! I make Farming Simulator videos on <b>The Old Man Channel</b>. This is where I share the mods I make. They are all free and PC only (Windows/Mac). If you find a problem, use the Report a bug page.",
   foot='Free, unofficial mods. Farming Simulator is a trademark of GIANTS Software, which is not connected to this site.',
   m_title='Old Man Channel Railway | FS25 mod',
   m_lead='Build your own railway in Farming Simulator 25. Trains follow the track you built, so they never derail.',
@@ -147,7 +160,7 @@ def page(L, title, desc, body, path, depth):
 <header class="topo"><div class="wrap">
   <a class="marca" href="{t['root']}"><img src="/img/logo.webp" alt="" width="44" height="44">The Old Man Channel</a>
   <nav>
-    <a href="{t['root']}#mods">{t['nav'][0]}</a>
+    <a href="{t['root']}mods/">{t['nav'][0]}</a>
     <a href="{t['rep_path']}">{t['rep_nav']}</a>
     <a href="{t['about_path']}">{t['nav'][1]}</a>
     <a href="{YT}" rel="noopener">{t['nav'][2]}</a>
@@ -163,19 +176,8 @@ def page(L, title, desc, body, path, depth):
 </html>
 '''
 
-def home(L):
-    t=T[L]; r=t['root']
-    body=f'''<section class="hero"><div class="wrap">
-  <img src="/img/logo.webp" alt="The Old Man Channel" width="260" height="260">
-  <div>
-    <h1>{t['hero_h']}</h1>
-    <p>{t['hero_p']}</p>
-    <a class="btn" href="#mods">{t['hero_b1']}</a><a class="btn sec" href="{YT}" rel="noopener">{t['hero_b2']}</a>
-  </div>
-</div></section>
-<section id="mods"><div class="wrap">
-  <h2>{t['mods_h']}</h2>
-  <div class="grelha">
+def mod_cards(t,r):
+    return f'''<div class="grelha">
     <a class="cartao" href="{r}mods/railway/">
       <div class="capa"><img src="/img/railway/loco1969.webp" alt="" width="200" height="200"></div>
       <div class="corpo"><h3>{t['rail_name']}</h3><p>{t['rail_short']}</p>
@@ -185,14 +187,59 @@ def home(L):
       <div class="capa"><img src="/img/logo.webp" alt="" width="200" height="200"></div>
       <div class="corpo"><h3>{t['soon']}</h3><p>{t['soon_p']}</p></div>
     </div>
+  </div>'''
+
+def home(L):
+    t=T[L]; r=t['root']
+    links={'mods':r+'mods/','yt':YT,'rep':t['rep_path']}
+    tiles=''.join(f'<a class="tile" href="{links[k]}"{" rel=\"noopener\"" if k=="yt" else ""}><span class="ico">{i}</span><h3>{h}</h3><p>{d}</p></a>' for i,h,d,k in t['tiles'])
+    body=f'''<section class="hero boasvindas"><div class="wrap">
+  <img src="/img/logo.webp" alt="The Old Man Channel" width="300" height="300">
+  <div>
+    <h1>{t['w_h']}</h1>
+    <p>{t['w_p']}</p>
+    <a class="btn" href="{r}mods/">{t['w_b1']}</a><a class="btn sec" href="{YT}?sub_confirmation=1" rel="noopener">{t['w_b2']}</a>
   </div>
 </div></section>
-<section id="sobre" class="alt"><div class="wrap">
+<section><div class="wrap"><div class="tiles">{tiles}</div></div></section>
+<section class="alt"><div class="wrap video-bloco">
+  <div>
+    <h2>{t['vid_h']}</h2>
+    <p>{t['vid_p']}</p>
+    <p><a href="{YT}/videos" rel="noopener">{t['vid_all']}</a></p>
+  </div>
+  <div class="video" id="video">
+    <button class="btn grande" id="vbtn" type="button">{t['vid_btn']}</button>
+    <small>{t['vid_note']}</small>
+  </div>
+</div></section>
+<section><div class="wrap destaque">
+  <img src="/img/railway/loco1995.webp" alt="" width="420" height="420" loading="lazy">
+  <div>
+    <span class="etiqueta">{t['feat_h2']}</span>
+    <h2 style="margin-top:10px">{t['rail_name']}</h2>
+    <p>{t['rail_short']}</p>
+    <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">PC</span><span class="etiqueta">v{VER}</span><span class="etiqueta">MP</span></div>
+    <p style="margin-top:20px"><a class="btn" href="{r}mods/railway/">{t['feat_btn']}</a></p>
+  </div>
+</div></section>
+<section class="alt"><div class="wrap">
   <h2>{t['about_h']}</h2>
-  <p style="max-width:720px">{t['about_p']}</p>
-</div></section>'''
-    path = r
-    return page(L,t['title'],t['desc'],body,path,0)
+  <p style="max-width:720px">{t['about_p']} <a href="{t['about_path']}">{t['nav'][1]} →</a></p>
+</div></section>
+<script>
+document.getElementById('vbtn').addEventListener('click',()=>{{const v=document.getElementById('video');
+v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list={UPLOADS}&autoplay=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';}});
+</script>'''
+    return page(L,t['title'],t['desc'],body,r,0)
+
+def mods_index(L):
+    t=T[L]; r=t['root']
+    body=f'''<section class="mod-topo"><div class="wrap" style="grid-template-columns:1fr">
+  <div><h1>{t['mods_h']}</h1><p>{t['mods_p']}</p></div>
+</div></section>
+<section><div class="wrap">{mod_cards(t,r)}</div></section>'''
+    return page(L,t['mods_title'],t['mods_p'],body,r+'mods/',1)
 
 def about(L):
     t=T[L]
@@ -202,7 +249,7 @@ def about(L):
   <div>
     <h1>{t['about_h']}</h1>
     <p>{t['about_p']}</p>
-    <a class="btn" href="{YT}" rel="noopener">{t['hero_b2']}</a><a class="btn sec" href="{t['root']}#mods">{t['hero_b1']}</a>
+    <a class="btn" href="{YT}" rel="noopener">{t['hero_b2']}</a><a class="btn sec" href="{t['root']}mods/">{t['hero_b1']}</a>
   </div>
 </div></section>
 <section><div class="wrap">
@@ -263,7 +310,7 @@ def railway(L):
     vers=''.join(f'<details{" open" if i==0 else ""}><summary>v{v}</summary><p>{d}</p></details>' for i,(v,d) in enumerate(t['vers']))
     body=f'''<section class="mod-topo"><div class="wrap">
   <div>
-    <a href="{r}#mods" style="color:#dfe9da">{t['back']}</a>
+    <a href="{r}mods/" style="color:#dfe9da">{t['back']}</a>
     <h1>{t['rail_name']}</h1>
     <p>{t['m_lead']}</p>
     <div class="info"><span>{t['i_ver']}: <b>{VER}</b></span><span>{t['i_size']}: <b>{SIZE}</b></span><span>{t['i_date']}: <b>{DATE}</b></span><span>{t['i_plat']}: <b>{t['plat']}</b></span><span><b>{t['mp']}</b></span></div>
@@ -296,6 +343,7 @@ for L in ('pt','en'):
     base = OUT if L=='pt' else OUT+'/en'
     os.makedirs(base+'/mods/railway',exist_ok=True)
     open(base+'/index.html','w').write(home(L))
+    open(base+'/mods/index.html','w').write(mods_index(L))
     open(base+'/mods/railway/index.html','w').write(railway(L))
     ap=OUT+T[L]['about_path']; os.makedirs(ap,exist_ok=True)
     open(ap+'index.html','w').write(about(L))

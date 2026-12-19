@@ -19,39 +19,51 @@
 <header class="topo"><div class="wrap">
   <a class="marca" href="/en/"><img src="/img/logo.webp" alt="" width="44" height="44">The Old Man Channel</a>
   <nav>
-    <a href="/en/#mods">Mods</a>
+    <a href="/en/mods/">Mods</a>
     <a href="/en/report/">Report a bug</a>
     <a href="/en/about/">About</a>
     <a href="https://www.youtube.com/@The-Old-Man-Channel" rel="noopener">YouTube</a>
     <a class="lingua" href="/" hreflang="pt">Português</a>
   </nav>
 </div></header>
-<section class="hero"><div class="wrap">
-  <img src="/img/logo.webp" alt="The Old Man Channel" width="260" height="260">
+<section class="hero boasvindas"><div class="wrap">
+  <img src="/img/logo.webp" alt="The Old Man Channel" width="300" height="300">
   <div>
-    <h1>Farming Simulator 25 mods</h1>
-    <p>Free, hand-made mods, tested in game, for PC. Made by The Old Man Channel.</p>
-    <a class="btn" href="#mods">See the mods</a><a class="btn sec" href="https://www.youtube.com/@The-Old-Man-Channel" rel="noopener">YouTube channel</a>
+    <h1>Welcome to the Old Man's farm</h1>
+    <p>Farming Simulator 25 videos and hand-made mods, tested in game. Pull up a chair and make yourself at home.</p>
+    <a class="btn" href="/en/mods/">See the mods</a><a class="btn sec" href="https://www.youtube.com/@The-Old-Man-Channel?sub_confirmation=1" rel="noopener">Subscribe on YouTube</a>
   </div>
 </div></section>
-<section id="mods"><div class="wrap">
-  <h2>Mods</h2>
-  <div class="grelha">
-    <a class="cartao" href="/en/mods/railway/">
-      <div class="capa"><img src="/img/railway/loco1969.webp" alt="" width="200" height="200"></div>
-      <div class="corpo"><h3>Old Man Channel Railway</h3><p>Build your own railway, with 6 locomotives, 9 wagons, switches, engine sheds, train wash and workshop.</p>
-      <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">PC</span><span class="etiqueta">v1.2.3.7</span><span class="etiqueta">MP</span></div></div>
-    </a>
-    <div class="cartao breve">
-      <div class="capa"><img src="/img/logo.webp" alt="" width="200" height="200"></div>
-      <div class="corpo"><h3>Coming soon</h3><p>More mods on the way.</p></div>
-    </div>
+<section><div class="wrap"><div class="tiles"><a class="tile" href="/en/mods/"><span class="ico">🚂</span><h3>Free mods</h3><p>Every mod is free and tested in game, for PC.</p></a><a class="tile" href="https://www.youtube.com/@The-Old-Man-Channel" rel="noopener"><span class="ico">▶</span><h3>Videos</h3><p>Builds, tests and series on the YouTube channel.</p></a><a class="tile" href="/en/report/"><span class="ico">🐞</span><h3>Bugs and ideas</h3><p>Found a problem? Tell me through the form.</p></a></div></div></section>
+<section class="alt"><div class="wrap video-bloco">
+  <div>
+    <h2>Latest video</h2>
+    <p>The channel's newest videos, always up to date.</p>
+    <p><a href="https://www.youtube.com/@The-Old-Man-Channel/videos" rel="noopener">All videos on YouTube →</a></p>
+  </div>
+  <div class="video" id="video">
+    <button class="btn grande" id="vbtn" type="button">▶ Watch the latest video</button>
+    <small>The video only loads from YouTube when you press the button.</small>
   </div>
 </div></section>
-<section id="sobre" class="alt"><div class="wrap">
+<section><div class="wrap destaque">
+  <img src="/img/railway/loco1995.webp" alt="" width="420" height="420" loading="lazy">
+  <div>
+    <span class="etiqueta">Featured mod</span>
+    <h2 style="margin-top:10px">Old Man Channel Railway</h2>
+    <p>Build your own railway, with 6 locomotives, 9 wagons, switches, engine sheds, train wash and workshop.</p>
+    <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">PC</span><span class="etiqueta">v1.2.3.7</span><span class="etiqueta">MP</span></div>
+    <p style="margin-top:20px"><a class="btn" href="/en/mods/railway/">See the mod</a></p>
+  </div>
+</div></section>
+<section class="alt"><div class="wrap">
   <h2>About</h2>
-  <p style="max-width:720px">Hi, I'm the Old Man! I make Farming Simulator videos on <b>The Old Man Channel</b>. This is where I share the mods I make. They are all free and PC only (Windows/Mac). If you find a problem, leave a comment on one of the channel's videos.</p>
+  <p style="max-width:720px">Hi, I'm the Old Man! I make Farming Simulator videos on <b>The Old Man Channel</b>. This is where I share the mods I make. They are all free and PC only (Windows/Mac). If you find a problem, use the Report a bug page. <a href="/en/about/">About →</a></p>
 </div></section>
+<script>
+document.getElementById('vbtn').addEventListener('click',()=>{const v=document.getElementById('video');
+v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUXv84znayAD-ySZVs4FlfpQ&autoplay=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';});
+</script>
 <footer><div class="wrap">
   <span>© 2026 The Old Man Channel</span>
   <span>Free, unofficial mods. Farming Simulator is a trademark of GIANTS Software, which is not connected to this site.</span>
