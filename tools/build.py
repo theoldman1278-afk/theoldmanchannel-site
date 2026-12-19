@@ -5,6 +5,19 @@ YT='https://www.youtube.com/@The-Old-Man-Channel'
 DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.3.7/FS25_OldManChannel_Railway.zip'
 VER='1.2.3.7'; SIZE='281 MB'; DATE='19/12/2026'
 
+BARROCA_TAG='barroca-v1.0.0.0'; BARROCA_VER='1.0.0.0'; BARROCA_DATE='19/12/2026'
+BARROCA=[
+  (('moagem', 'FS25_Barroca_Moagem', 'Moagem do Zêzere', '19 MB', 'Moagem de farinha com moinho-torre de 6 pisos, células de cereal e armazém de ensacamento.', 'Flour mill with a 6-storey tower mill, grain cells and a bagging warehouse.')),
+  (('queijaria', 'FS25_Barroca_Queijaria', 'Queijaria da Serra', '15 MB', 'Queijaria com nave fechada, tanques de leite em inox e armazém de expedição.', 'Dairy with a closed hall, stainless milk tanks and a dispatch warehouse.')),
+  (('carpintaria', 'FS25_Barroca_Carpintaria', 'Carpintaria da Serra', '10 MB', 'Carpintaria com oficina fechada, máquinas da GIANTS no pátio e armazém de expedição.', 'Carpentry with a closed workshop, GIANTS machines in the yard and a dispatch warehouse.')),
+  (('cereais', 'FS25_Barroca_Cereais', 'Fábrica de Cereais do Zêzere', '14 MB', 'Fábrica de cereais de pequeno-almoço, edifícios fechados, moega e células.', 'Breakfast cereal factory with closed buildings, grain pit and cells.')),
+  (('fiacao', 'FS25_Barroca_Fiacao', 'Fiação de Lã da Serra', '9 MB', 'Fiação com nave fechada de telhado em serra e armazém aberto.', 'Spinning mill with a closed saw-tooth roof hall and an open warehouse.')),
+  (('conservas', 'FS25_Barroca_Conservas', 'Fábrica de Conservas da Beira', '23 MB', 'Fábrica de conservas com naves fechadas, moega dos legumes e armazém.', 'Cannery with closed halls, a vegetable pit and a warehouse.')),
+  (('lagar', 'FS25_Barroca_Lagar', 'Lagar de Azeite da Beira', '20 MB', 'Lagar de azeite com lagar de pedra fechado, tanques em inox e nave de engarrafamento.', 'Oil mill with a closed stone press house, stainless tanks and a bottling hall.')),
+  (('sumos', 'FS25_Barroca_Sumos', 'Sumos da Barroca', '23 MB', 'Fábrica de sumos com lagar de pedra, cubas em inox, armazém de expedição e telheiro.', 'Juice factory with a stone press house, stainless vats, a dispatch warehouse and a shed.')),
+  (('silo', 'FS25_Barroca_SiloCereais', 'Silo de Cereais (Barroca)', '4 MB', 'Silo de cereais de 500 000 L com elevador, bica para camiões e bica para o comboio.', '500,000 L grain silo with elevator, truck spout and train spout.')),
+]
+
 T={
 'pt':dict(lang='pt-PT',other='en',other_label='English',root='/',
   nav=('Mods','Sobre','YouTube'), about_path='/sobre/', rep_path='/reportar/', rep_nav='Reportar bug',
@@ -67,6 +80,15 @@ T={
         ('1.1.2','Agulhas de mola, HUD do comboio redesenhado.'),
         ('1.1.1','Locomotiva 1940, vagões plataforma e de madeira (Universal Autoload), números escolhidos na loja, engates articulados, tecla X na cabine, multijogador, 19 peças de via e estação de carga de cereais.')],
   back='← Todos os mods',
+  bar_name='Fábricas da Barroca',
+  bar_short='8 fábricas e um silo de cereais do mapa Barroca do Zêzere, agora para qualquer mapa. Um mod para cada.',
+  bar_title='Fábricas da Barroca | Mods FS25',
+  bar_lead='As fábricas do mapa Barroca do Zêzere, cada uma num mod próprio para pores em qualquer mapa. O pátio é nivelado e pintado de betão ao colocar.',
+  bar_inst=['Descarrega só os que quiseres (cada um é um .zip). Não os descompactes.',
+            'Copia os .zip para a pasta de mods: <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>.',
+            'Ativa-os ao carregar o save. As fábricas estão em <b>Construção &gt; Produções &gt; Fábricas</b> e o silo em <b>Construção &gt; Silos</b>.'],
+  bar_note='São peças grandes (o pátio mede até 200 x 130 m): escolhe um terreno largo e plano. As moegas e zonas do lado da via servem comboios de mods como o Old Man Channel — Caminho de Ferro.',
+  bar_dl='Descarregar',
 ),
 'en':dict(lang='en',other='pt',other_label='Português',root='/en/',
   nav=('Mods','About','YouTube'), about_path='/en/about/', rep_path='/en/report/', rep_nav='Report a bug',
@@ -128,6 +150,15 @@ T={
         ('1.1.2','Spring switches, redesigned train HUD.'),
         ('1.1.1','1940 locomotive, flatbed and timber wagons (Universal Autoload), numbers picked in the shop, swivel couplers, X key in the cab, multiplayer, 19 track pieces and grain loading station.')],
   back='← All mods',
+  bar_name='Barroca factories',
+  bar_short='8 factories and a grain silo from the Barroca do Zêzere map, now for any map. One mod each.',
+  bar_title='Barroca factories | FS25 mods',
+  bar_lead='The factories of the Barroca do Zêzere map, each in its own mod to place on any map. The yard is levelled and painted concrete when placed.',
+  bar_inst=['Download only the ones you want (each one is a .zip). Do not unzip them.',
+            'Copy the .zip files into your mods folder: <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>.',
+            'Enable them when loading your save. Factories are in <b>Construction &gt; Productions &gt; Factories</b>, the silo in <b>Construction &gt; Silos</b>.'],
+  bar_note='These are big placeables (the yard is up to 200 x 130 m): pick a wide, flat spot. The pits and zones on the track side work with train mods such as Old Man Channel Railway.',
+  bar_dl='Download',
 )}
 
 def page(L, title, desc, body, path, depth):
@@ -181,6 +212,11 @@ def mod_cards(t,r):
       <div class="capa"><img src="/img/railway/loco1969.webp" alt="" width="200" height="200"></div>
       <div class="corpo"><h3>{t['rail_name']}</h3><p>{t['rail_short']}</p>
       <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">PC</span><span class="etiqueta">v{VER}</span><span class="etiqueta">MP</span></div></div>
+    </a>
+    <a class="cartao" href="{r}mods/barroca/">
+      <div class="capa"><img src="/img/barroca/moagem.webp" alt="" width="200" height="200"></div>
+      <div class="corpo"><h3>{t['bar_name']}</h3><p>{t['bar_short']}</p>
+      <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">PC</span><span class="etiqueta">v{BARROCA_VER}</span><span class="etiqueta">MP</span></div></div>
     </a>
     <div class="cartao breve">
       <div class="capa"><img src="/img/logo.webp" alt="" width="200" height="200"></div>
@@ -285,7 +321,7 @@ def report(L):
   <input type="hidden" name="lang" value="{L}"><input type="hidden" name="t0" id="t0">
   <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
   <div class="linha">
-    <label>{r['mod']}<select name="mod"><option>Old Man Channel Railway</option><option>{r['other']}</option></select></label>
+    <label>{r['mod']}<select name="mod"><option>Old Man Channel Railway</option><option>{T[L]['bar_name']}</option><option>{r['other']}</option></select></label>
     <label>{r['ver']}<input name="version" value="{VER}" maxlength="40"></label>
     <label>{r['kind']}<select name="kind">{kinds}</select></label>
   </div>
@@ -354,12 +390,45 @@ def railway(L):
 </div></section>'''
     return page(L,t['m_title'],t['m_lead'],body,r+'mods/railway/',2)
 
+def barroca(L):
+    t=T[L]; r=t['root']
+    base='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/'+BARROCA_TAG+'/'
+    cards=''
+    for k,mod,name,size,spt,sen in BARROCA:
+        d=spt if L=='pt' else sen
+        cards+=f'''<div class="cartao">
+      <div class="capa"><img src="/img/barroca/{k}.webp" alt="{html.escape(name)}" width="256" height="256" loading="lazy"></div>
+      <div class="corpo"><h3>{html.escape(name)}</h3><p>{html.escape(d)}</p>
+      <div class="etiquetas"><span class="etiqueta">v{BARROCA_VER}</span><span class="etiqueta">{size}</span></div>
+      <p style="margin-top:12px"><a class="btn" href="{base}{mod}.zip">⬇ {t['bar_dl']}</a></p></div>
+    </div>'''
+    inst=''.join(f'<li>{s}</li>' for s in t['bar_inst'])
+    body=f'''<section class="mod-topo"><div class="wrap">
+  <div>
+    <a href="{r}mods/" style="color:#dfe9da">{t['back']}</a>
+    <h1>{t['bar_name']}</h1>
+    <p>{t['bar_lead']}</p>
+    <div class="info"><span>{t['i_ver']}: <b>{BARROCA_VER}</b></span><span>{t['i_date']}: <b>{BARROCA_DATE}</b></span><span>{t['i_plat']}: <b>{t['plat']}</b></span><span><b>{t['mp']}</b></span></div>
+  </div>
+  <img src="/img/barroca/moagem.webp" alt="" width="380" height="380">
+</div></section>
+<section><div class="wrap"><div class="grelha">{cards}</div></div></section>
+<section class="alt"><div class="wrap">
+  <h2>{t['inst_h']}</h2>
+  <ol class="passos">{inst}</ol>
+  <p class="aviso">{t['bar_note']}</p>
+  <p style="margin-top:22px"><b>{t['bug_cta']}</b> <a href="{t['rep_path']}">{t['bug_btn']} →</a></p>
+</div></section>'''
+    return page(L,t['bar_title'],t['bar_lead'],body,r+'mods/barroca/',2)
+
 for L in ('pt','en'):
     base = OUT if L=='pt' else OUT+'/en'
     os.makedirs(base+'/mods/railway',exist_ok=True)
     open(base+'/index.html','w').write(home(L))
     open(base+'/mods/index.html','w').write(mods_index(L))
     open(base+'/mods/railway/index.html','w').write(railway(L))
+    os.makedirs(base+'/mods/barroca',exist_ok=True)
+    open(base+'/mods/barroca/index.html','w',encoding='utf-8').write(barroca(L))
     ap=OUT+T[L]['about_path']; os.makedirs(ap,exist_ok=True)
     open(ap+'index.html','w').write(about(L))
     rp=OUT+T[L]['rep_path']; os.makedirs(rp,exist_ok=True)
