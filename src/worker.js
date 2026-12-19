@@ -78,10 +78,43 @@ async function report(request, env) {
   return json(200, { ok: true });
 }
 
+// Latest channel videos from the public YouTube RSS feed (cached 30 min).
+const CHANNEL_ID = "UCXv84znayAD-ySZVs4FlfpQ";
+const unxml = (v) => v.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+
+async function latest(request, ctx) {
+  const cache = caches.default;
+  const key = new Request(new URL("/api/latest?v=1", request.url).toString());
+  const hit = await cache.match(key);
+  if (hit) return hit;
+  let videos = [], shorts = [];
+  try {
+    const r = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`, { cf: { cacheTtl: 900 } });
+    const xml = await r.text();
+    for (const e of xml.split("<entry>").slice(1)) {
+      const id = (e.match(/<yt:videoId>([\w-]{6,20})<\/yt:videoId>/) || [])[1];
+      const title = unxml((e.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "");
+      const href = (e.match(/<link rel="alternate" href="([^"]+)"/) || [])[1] || "";
+      const published = (e.match(/<published>([^<]+)<\/published>/) || [])[1] || "";
+      if (!id) continue;
+      const item = { id, title: title.slice(0, 150), published };
+      (href.includes("/shorts/") ? shorts : videos).push(item);
+    }
+  } catch (e) {
+    console.log("feed failed", e && e.message);
+  }
+  const res = new Response(JSON.stringify({ videos: videos.slice(0, 3), shorts: shorts.slice(0, 4) }), {
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=1800" },
+  });
+  if (videos.length || shorts.length) ctx.waitUntil(cache.put(key, res.clone()));
+  return res;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/report") return report(request, env);
+    if (url.pathname === "/api/latest") return latest(request, ctx);
     return env.ASSETS.fetch(request);
   },
 };

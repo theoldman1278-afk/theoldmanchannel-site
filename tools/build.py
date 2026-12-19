@@ -2,7 +2,6 @@ import os, html
 import pathlib
 OUT=str(pathlib.Path(__file__).resolve().parent.parent / "public")
 YT='https://www.youtube.com/@The-Old-Man-Channel'
-UPLOADS='UUXv84znayAD-ySZVs4FlfpQ'  # playlist of the channel's uploads (UC... -> UU...)
 DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.3.7/FS25_OldManChannel_Railway.zip'
 VER='1.2.3.7'; SIZE='281 MB'; DATE='19/12/2026'
 
@@ -31,7 +30,7 @@ T={
   mods_title='Mods para Farming Simulator 25 — The Old Man Channel', mods_p='Todos os mods são gratuitos, para PC, feitos e testados no jogo.',
   w_h='Bem-vindo à quinta do Old Man', w_p='Vídeos de Farming Simulator 25 e mods feitos à mão, testados no jogo. Puxa uma cadeira e fica à vontade.',
   w_b1='Ver os mods', w_b2='Subscrever no YouTube',
-  vid_h='Último vídeo', vid_p='Os vídeos mais recentes do canal, sempre atualizados.', vid_btn='▶ Ver o último vídeo', vid_note='O vídeo só carrega do YouTube quando carregas no botão.', vid_all='Todos os vídeos no YouTube →',
+  vid_h='Último vídeo', vid_p='Os vídeos mais recentes do canal, sempre atualizados.', vid_btn='▶ Ver o último vídeo', vid_note='O vídeo só carrega do YouTube quando carregas no botão.', vid_all='Todos os vídeos no YouTube →', shorts_h='Shorts recentes', vid_fail='Ver os vídeos no YouTube',
   feat_h2='Mod em destaque', feat_btn='Ver o mod',
   tiles=[('🚂','Mods grátis','Todos os mods são gratuitos e testados no jogo, para PC.','mods'),('▶','Vídeos','Construções, testes e séries no canal do YouTube.','yt'),('🐞','Bugs e ideias','Encontraste um problema? Diz-me pelo formulário.','rep')],
   rail_name='Old Man Channel — Caminho de Ferro',
@@ -93,7 +92,7 @@ T={
   mods_title='Farming Simulator 25 mods — The Old Man Channel', mods_p='Every mod is free, for PC, made and tested in game.',
   w_h="Welcome to the Old Man's farm", w_p='Farming Simulator 25 videos and hand-made mods, tested in game. Pull up a chair and make yourself at home.',
   w_b1='See the mods', w_b2='Subscribe on YouTube',
-  vid_h='Latest video', vid_p="The channel's newest videos, always up to date.", vid_btn='▶ Watch the latest video', vid_note='The video only loads from YouTube when you press the button.', vid_all='All videos on YouTube →',
+  vid_h='Latest video', vid_p="The channel's newest videos, always up to date.", vid_btn='▶ Watch the latest video', vid_note='The video only loads from YouTube when you press the button.', vid_all='All videos on YouTube →', shorts_h='Latest Shorts', vid_fail='Watch the videos on YouTube',
   feat_h2='Featured mod', feat_btn='See the mod',
   tiles=[('🚂','Free mods','Every mod is free and tested in game, for PC.','mods'),('▶','Videos','Builds, tests and series on the YouTube channel.','yt'),('🐞','Bugs and ideas','Found a problem? Tell me through the form.','rep')],
   rail_name='Old Man Channel Railway',
@@ -190,6 +189,7 @@ def mod_cards(t,r):
   </div>'''
 
 def home(L):
+    import json as _j
     t=T[L]; r=t['root']
     links={'mods':r+'mods/','yt':YT,'rep':t['rep_path']}
     tiles=''.join(f'<a class="tile" href="{links[k]}"{" rel=\"noopener\"" if k=="yt" else ""}><span class="ico">{i}</span><h3>{h}</h3><p>{d}</p></a>' for i,h,d,k in t['tiles'])
@@ -206,12 +206,16 @@ def home(L):
   <div>
     <h2>{t['vid_h']}</h2>
     <p>{t['vid_p']}</p>
+    <p id="vtitulo" class="vtitulo"></p>
     <p><a href="{YT}/videos" rel="noopener">{t['vid_all']}</a></p>
   </div>
   <div class="video" id="video">
-    <button class="btn grande" id="vbtn" type="button">{t['vid_btn']}</button>
-    <small>{t['vid_note']}</small>
+    <a class="btn grande" id="vbtn" href="{YT}/videos" rel="noopener">{t['vid_fail']}</a>
   </div>
+</div>
+<div class="wrap" id="shortsbox" hidden>
+  <h3 style="margin:36px 0 14px">{t['shorts_h']}</h3>
+  <div class="shorts" id="shorts"></div>
 </div></section>
 <section><div class="wrap destaque">
   <img src="/img/railway/loco1995.webp" alt="" width="420" height="420" loading="lazy">
@@ -228,8 +232,19 @@ def home(L):
   <p style="max-width:720px">{t['about_p']} <a href="{t['about_path']}">{t['nav'][1]} →</a></p>
 </div></section>
 <script>
-document.getElementById('vbtn').addEventListener('click',()=>{{const v=document.getElementById('video');
-v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list={UPLOADS}&autoplay=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';}});
+(async()=>{{const VB={_j.dumps(t['vid_btn'],ensure_ascii=False)};
+try{{const d=await (await fetch('/api/latest')).json();const v=(d.videos||[])[0];
+if(v){{const box=document.getElementById('video');box.textContent='';box.classList.add('com-capa');
+box.style.backgroundImage='url(https://i.ytimg.com/vi/'+encodeURIComponent(v.id)+'/hqdefault.jpg)';
+const b=document.createElement('button');b.type='button';b.className='btn grande';b.textContent=VB;box.appendChild(b);
+document.getElementById('vtitulo').textContent=v.title;
+b.addEventListener('click',()=>{{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.id)+'?autoplay=1';
+f.title=v.title;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;box.textContent='';box.style.backgroundImage='';box.appendChild(f);}});}}
+const sh=d.shorts||[];if(sh.length){{const w=document.getElementById('shorts');
+for(const s of sh){{const a=document.createElement('a');a.href='https://www.youtube.com/shorts/'+encodeURIComponent(s.id);a.rel='noopener';a.target='_blank';
+const i=document.createElement('img');i.src='https://i.ytimg.com/vi/'+encodeURIComponent(s.id)+'/hqdefault.jpg';i.alt='';i.loading='lazy';
+const c=document.createElement('span');c.textContent=s.title;a.append(i,c);w.appendChild(a);}}
+document.getElementById('shortsbox').hidden=false;}}}}catch(_){{}}}})();
 </script>'''
     return page(L,t['title'],t['desc'],body,r,0)
 

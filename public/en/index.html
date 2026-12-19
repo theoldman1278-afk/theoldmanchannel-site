@@ -39,12 +39,16 @@
   <div>
     <h2>Latest video</h2>
     <p>The channel's newest videos, always up to date.</p>
+    <p id="vtitulo" class="vtitulo"></p>
     <p><a href="https://www.youtube.com/@The-Old-Man-Channel/videos" rel="noopener">All videos on YouTube →</a></p>
   </div>
   <div class="video" id="video">
-    <button class="btn grande" id="vbtn" type="button">▶ Watch the latest video</button>
-    <small>The video only loads from YouTube when you press the button.</small>
+    <a class="btn grande" id="vbtn" href="https://www.youtube.com/@The-Old-Man-Channel/videos" rel="noopener">Watch the videos on YouTube</a>
   </div>
+</div>
+<div class="wrap" id="shortsbox" hidden>
+  <h3 style="margin:36px 0 14px">Latest Shorts</h3>
+  <div class="shorts" id="shorts"></div>
 </div></section>
 <section><div class="wrap destaque">
   <img src="/img/railway/loco1995.webp" alt="" width="420" height="420" loading="lazy">
@@ -61,8 +65,19 @@
   <p style="max-width:720px">Hi, I'm the Old Man! I make Farming Simulator videos on <b>The Old Man Channel</b>. This is where I share the mods I make. They are all free and PC only (Windows/Mac). If you find a problem, use the Report a bug page. <a href="/en/about/">About →</a></p>
 </div></section>
 <script>
-document.getElementById('vbtn').addEventListener('click',()=>{const v=document.getElementById('video');
-v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUXv84znayAD-ySZVs4FlfpQ&autoplay=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';});
+(async()=>{const VB="▶ Watch the latest video";
+try{const d=await (await fetch('/api/latest')).json();const v=(d.videos||[])[0];
+if(v){const box=document.getElementById('video');box.textContent='';box.classList.add('com-capa');
+box.style.backgroundImage='url(https://i.ytimg.com/vi/'+encodeURIComponent(v.id)+'/hqdefault.jpg)';
+const b=document.createElement('button');b.type='button';b.className='btn grande';b.textContent=VB;box.appendChild(b);
+document.getElementById('vtitulo').textContent=v.title;
+b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.id)+'?autoplay=1';
+f.title=v.title;f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;box.textContent='';box.style.backgroundImage='';box.appendChild(f);});}
+const sh=d.shorts||[];if(sh.length){const w=document.getElementById('shorts');
+for(const s of sh){const a=document.createElement('a');a.href='https://www.youtube.com/shorts/'+encodeURIComponent(s.id);a.rel='noopener';a.target='_blank';
+const i=document.createElement('img');i.src='https://i.ytimg.com/vi/'+encodeURIComponent(s.id)+'/hqdefault.jpg';i.alt='';i.loading='lazy';
+const c=document.createElement('span');c.textContent=s.title;a.append(i,c);w.appendChild(a);}
+document.getElementById('shortsbox').hidden=false;}}catch(_){}})();
 </script>
 <footer><div class="wrap">
   <span>© 2026 The Old Man Channel</span>
