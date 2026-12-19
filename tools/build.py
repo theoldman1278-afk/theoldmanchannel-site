@@ -1,0 +1,211 @@
+import os, html
+import pathlib
+OUT=str(pathlib.Path(__file__).resolve().parent.parent)
+YT='https://www.youtube.com/@The-Old-Man-Channel'
+DL='#download'                  # TODO link GitHub Releases
+VER='1.2.3.7'; SIZE='~200 MB'; DATE='19/12/2026'
+
+T={
+'pt':dict(lang='pt-PT',other='en',other_label='English',root='/',
+  nav=('Mods','Sobre','YouTube'),
+  title='The Old Man Channel — Mods para Farming Simulator 25',
+  desc='Mods gratuitos para Farming Simulator 25 (PC), feitos pelo The Old Man Channel.',
+  hero_h='Mods para Farming Simulator 25',
+  hero_p='Mods gratuitos feitos à mão, testados no jogo, para PC. Feitos pelo The Old Man Channel.',
+  hero_b1='Ver os mods', hero_b2='Canal no YouTube',
+  mods_h='Mods', soon='Em breve', soon_p='Mais mods a caminho.',
+  rail_name='Old Man Channel — Caminho de Ferro',
+  rail_short='Constrói a tua própria linha de comboio, com 6 locomotivas, 9 vagões, agulhas, garagens, lavagem e oficina.',
+  about_h='Sobre',
+  about_p='Olá! Sou o Adri e faço vídeos de Farming Simulator no canal <b>The Old Man Channel</b>. Aqui partilho os mods que vou fazendo. São todos gratuitos e só para PC (Windows/Mac). Se encontrares algum problema, deixa um comentário num vídeo do canal.',
+  foot='Mods gratuitos, não oficiais. Farming Simulator é marca da GIANTS Software, que não está ligada a este site.',
+  # mod page
+  m_title='Old Man Channel — Caminho de Ferro | Mod FS25',
+  m_lead='Constrói a tua linha de comboio no Farming Simulator 25. Os comboios seguem a via que construíste, sem nunca descarrilar.',
+  i_ver='Versão', i_size='Tamanho', i_date='Atualizado', i_plat='Plataforma', plat='PC (Windows/Mac)', mp='Um jogador e multijogador',
+  dl_b='Descarregar grátis', dl_note='Ficheiro .zip, não o descompactes.',
+  feat_h='O que traz',
+  feats=[
+   ('19 peças de via','Agulhas normais e curtas, ligações duplas, cruzamentos em X a 90/45/30°, triângulos de inversão, ramificações de 3 e 5 vias, leque de 5 vias, batente de fim de linha e passagens de nível simples e automática com barreiras. Tudo acompanha o terreno.'),
+   ('6 locomotivas','Modelos de 1940, 1969, 1974, 1976, 1978 e 1995, com sons e buzinas próprios e número escolhido na loja.'),
+   ('9 vagões','Cisternas (gasóleo, leite, gás), minério normal e curto, estilha, cereais com tampas de abrir, plataforma e madeira de 25 m compatíveis com Universal Autoload.'),
+   ('Engates automáticos','Engates de garra que se articulam nas curvas. Os vagões engatam sozinhos ao encostar.'),
+   ('Agulhas a pé ou na cabine','Muda as agulhas na alavanca ou a partir da cabine com a tecla X.'),
+   ('Peso real do comboio','Quanto mais carga, mais custa arrancar e travar.'),
+   ('Estação de carga de cereais','2 silos com 2 000 000 L que carregam comboios e camiões e recebem cereal de ambos.'),
+   ('Garagens, lavagem e oficina','Garagens de 2 a 6 vias onde os comboios não ganham sujidade nem desgaste, lavagem automática com escovas e jatos de água, e oficina de tijolo que repara e pinta.'),
+   ('Posto de combustível e poste de chamada','Abastece as locomotivas junto à linha e abre o menu do comboio no poste de chamada.'),
+  ],
+  gal_h='Locomotivas e vagões',
+  names={'loco1940':'Locomotiva 1940','loco1969':'Locomotiva 1969','loco1974':'Locomotiva 1974','loco1976':'Locomotiva 1976','loco1978':'Locomotiva 1978','loco1995':'Locomotiva 1995','tankWagonDark':'Cisterna gasóleo','tankWagonMilk':'Cisterna leite','tankWagonGas':'Cisterna gás','oreWagon':'Vagão de minério','oreWagonShort':'Minério curto','chipsWagon':'Vagão de estilha','grainWagon':'Vagão de cereais','flatWagon':'Plataforma 25 m','timberWagon':'Vagão de madeira','estacaoCarga':'Estação de carga','railYardFan':'Leque de 5 vias'},
+  inst_h='Como instalar',
+  inst=['Descarrega o ficheiro <code>FS25_OldManChannel_Railway.zip</code>. Não o descompactes.',
+        'Copia o .zip para a pasta de mods: <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>.',
+        'Abre o jogo, ativa o mod ao carregar o teu save e começa a construir em <b>Construção &gt; Caminho de ferro</b>.'],
+  warn='Não uses este mod ao mesmo tempo que a versão do ModHub (Lizard Railway Pack). Escolhe só uma.',
+  ver_h='Histórico de versões',
+  vers=[('1.2.3.7','Posto de gasóleo e DEF, armazém com cais duplo, poste de chamada do comboio, agulhas de mola e mudança de agulhas em 3.ª pessoa.'),
+        ('1.1.2','Agulhas de mola, HUD do comboio redesenhado.'),
+        ('1.1.1','Locomotiva 1940, vagões plataforma e de madeira (Universal Autoload), números escolhidos na loja, engates articulados, tecla X na cabine, multijogador, 19 peças de via e estação de carga de cereais.')],
+  back='← Todos os mods',
+),
+'en':dict(lang='en',other='pt',other_label='Português',root='/en/',
+  nav=('Mods','About','YouTube'),
+  title='The Old Man Channel — Farming Simulator 25 mods',
+  desc='Free Farming Simulator 25 mods (PC) made by The Old Man Channel.',
+  hero_h='Farming Simulator 25 mods',
+  hero_p='Free, hand-made mods, tested in game, for PC. Made by The Old Man Channel.',
+  hero_b1='See the mods', hero_b2='YouTube channel',
+  mods_h='Mods', soon='Coming soon', soon_p='More mods on the way.',
+  rail_name='Old Man Channel Railway',
+  rail_short='Build your own railway, with 6 locomotives, 9 wagons, switches, engine sheds, train wash and workshop.',
+  about_h='About',
+  about_p="Hi! I'm Adri and I make Farming Simulator videos on <b>The Old Man Channel</b>. This is where I share the mods I make. They are all free and PC only (Windows/Mac). If you find a problem, leave a comment on one of the channel's videos.",
+  foot='Free, unofficial mods. Farming Simulator is a trademark of GIANTS Software, which is not connected to this site.',
+  m_title='Old Man Channel Railway | FS25 mod',
+  m_lead='Build your own railway in Farming Simulator 25. Trains follow the track you built, so they never derail.',
+  i_ver='Version', i_size='Size', i_date='Updated', i_plat='Platform', plat='PC (Windows/Mac)', mp='Single player and multiplayer',
+  dl_b='Free download', dl_note='.zip file, do not unzip it.',
+  feat_h="What's inside",
+  feats=[
+   ('19 track pieces','Switches and short switches, parallel crossovers, 90/45/30° diamonds, turning wyes, 3 and 5-track yard ladders, symmetric 5-track fan, end-of-track buffer stop, rural and automatic level crossings. All follow the terrain.'),
+   ('6 locomotives','Models from 1940, 1969, 1974, 1976, 1978 and 1995, with their own sounds and horns and a number you pick in the shop.'),
+   ('9 wagons','Tanks (diesel, milk, gas), ore and short ore, woodchips, grain with opening hatches, 25 m flatbed and timber wagons that work with Universal Autoload.'),
+   ('Automatic couplers','Knuckle couplers that swivel in curves. Wagons couple on their own when pushed together.'),
+   ('Switches on foot or from the cab','Throw switches at the lever or from the cab with the X key.'),
+   ('Real train weight','The more load, the harder it is to start and stop.'),
+   ('Grain loading station','2 silos holding 2,000,000 L that load trains and trucks and take grain from both.'),
+   ('Engine sheds, wash and workshop','Sheds for 2 to 6 tracks where trains get no dirt or wear, an automatic wash with brushes and water jets, and a brick workshop that repairs and repaints.'),
+   ('Fuel station and call post','Refuel locomotives by the line and open the train menu at the call post.'),
+  ],
+  gal_h='Locomotives and wagons',
+  names={'loco1940':'Locomotive 1940','loco1969':'Locomotive 1969','loco1974':'Locomotive 1974','loco1976':'Locomotive 1976','loco1978':'Locomotive 1978','loco1995':'Locomotive 1995','tankWagonDark':'Diesel tank','tankWagonMilk':'Milk tank','tankWagonGas':'Gas tank','oreWagon':'Ore wagon','oreWagonShort':'Short ore wagon','chipsWagon':'Woodchip wagon','grainWagon':'Grain wagon','flatWagon':'25 m flatbed','timberWagon':'Timber wagon','estacaoCarga':'Loading station','railYardFan':'5-track fan'},
+  inst_h='How to install',
+  inst=['Download <code>FS25_OldManChannel_Railway.zip</code>. Do not unzip it.',
+        'Copy the .zip into your mods folder: <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>.',
+        'Start the game, enable the mod when loading your save and start building in <b>Construction &gt; Railway</b>.'],
+  warn='Do not use this mod together with the ModHub version (Lizard Railway Pack). Pick only one.',
+  ver_h='Version history',
+  vers=[('1.2.3.7','Diesel and DEF fuel station, warehouse with double platform, train call post, spring switches and throwing switches in third person.'),
+        ('1.1.2','Spring switches, redesigned train HUD.'),
+        ('1.1.1','1940 locomotive, flatbed and timber wagons (Universal Autoload), numbers picked in the shop, swivel couplers, X key in the cab, multiplayer, 19 track pieces and grain loading station.')],
+  back='← All mods',
+)}
+
+def page(L, title, desc, body, path, depth):
+    t=T[L]; up='../'*depth
+    other_path = ('/en'+path) if L=='pt' else path[3:] or '/'
+    if L=='en': other_path = path.replace('/en','',1) or '/'
+    alt_pt = path if L=='pt' else (path.replace('/en','',1) or '/')
+    alt_en = ('/en'+path) if L=='pt' else path
+    return f'''<!DOCTYPE html>
+<html lang="{t['lang']}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="pt" href="https://theoldmanchannel.com{alt_pt}">
+<link rel="alternate" hreflang="en" href="https://theoldmanchannel.com{alt_en}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:image" content="https://theoldmanchannel.com/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a class="marca" href="{t['root']}"><img src="/img/logo.webp" alt="" width="44" height="44">The Old Man Channel</a>
+  <nav>
+    <a href="{t['root']}#mods">{t['nav'][0]}</a>
+    <a href="{t['root']}#sobre">{t['nav'][1]}</a>
+    <a href="{YT}" rel="noopener">{t['nav'][2]}</a>
+    <a class="lingua" href="{other_path}" hreflang="{t['other']}">{t['other_label']}</a>
+  </nav>
+</div></header>
+{body}
+<footer><div class="wrap">
+  <span>© 2026 The Old Man Channel</span>
+  <span>{t['foot']}</span>
+</div></footer>
+</body>
+</html>
+'''
+
+def home(L):
+    t=T[L]; r=t['root']
+    body=f'''<section class="hero"><div class="wrap">
+  <img src="/img/logo.webp" alt="The Old Man Channel" width="260" height="260">
+  <div>
+    <h1>{t['hero_h']}</h1>
+    <p>{t['hero_p']}</p>
+    <a class="btn" href="#mods">{t['hero_b1']}</a><a class="btn sec" href="{YT}" rel="noopener">{t['hero_b2']}</a>
+  </div>
+</div></section>
+<section id="mods"><div class="wrap">
+  <h2>{t['mods_h']}</h2>
+  <div class="grelha">
+    <a class="cartao" href="{r}mods/railway/">
+      <div class="capa"><img src="/img/railway/loco1969.webp" alt="" width="200" height="200"></div>
+      <div class="corpo"><h3>{t['rail_name']}</h3><p>{t['rail_short']}</p>
+      <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">PC</span><span class="etiqueta">v{VER}</span><span class="etiqueta">MP</span></div></div>
+    </a>
+    <div class="cartao breve">
+      <div class="capa"><img src="/img/logo.webp" alt="" width="200" height="200"></div>
+      <div class="corpo"><h3>{t['soon']}</h3><p>{t['soon_p']}</p></div>
+    </div>
+  </div>
+</div></section>
+<section id="sobre" class="alt"><div class="wrap">
+  <h2>{t['about_h']}</h2>
+  <p style="max-width:720px">{t['about_p']}</p>
+</div></section>'''
+    path = r
+    return page(L,t['title'],t['desc'],body,path,0)
+
+def railway(L):
+    t=T[L]; r=t['root']
+    feats=''.join(f'<li><h3>{a}</h3>{b}</li>' for a,b in t['feats'])
+    order=['loco1940','loco1969','loco1974','loco1976','loco1978','loco1995','tankWagonDark','tankWagonMilk','tankWagonGas','oreWagon','oreWagonShort','chipsWagon','grainWagon','flatWagon','timberWagon','estacaoCarga','railYardFan']
+    gal=''.join(f'<figure><img src="/img/railway/{n}.webp" alt="{t["names"][n]}" loading="lazy" width="512" height="512"><figcaption>{t["names"][n]}</figcaption></figure>' for n in order)
+    inst=''.join(f'<li>{s}</li>' for s in t['inst'])
+    vers=''.join(f'<details{" open" if i==0 else ""}><summary>v{v}</summary><p>{d}</p></details>' for i,(v,d) in enumerate(t['vers']))
+    body=f'''<section class="mod-topo"><div class="wrap">
+  <div>
+    <a href="{r}#mods" style="color:#dfe9da">{t['back']}</a>
+    <h1>{t['rail_name']}</h1>
+    <p>{t['m_lead']}</p>
+    <div class="info"><span>{t['i_ver']}: <b>{VER}</b></span><span>{t['i_size']}: <b>{SIZE}</b></span><span>{t['i_date']}: <b>{DATE}</b></span><span>{t['i_plat']}: <b>{t['plat']}</b></span><span><b>{t['mp']}</b></span></div>
+    <a id="download" class="btn grande" href="{DL}">⬇ {t['dl_b']}</a>
+    <p style="font-size:.9rem;margin-top:10px">{t['dl_note']}</p>
+  </div>
+  <img src="/img/railway/loco1995.webp" alt="" width="380" height="380">
+</div></section>
+<section><div class="wrap">
+  <h2>{t['feat_h']}</h2>
+  <ul class="lista">{feats}</ul>
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2>{t['gal_h']}</h2>
+  <div class="galeria">{gal}</div>
+</div></section>
+<section><div class="wrap">
+  <h2>{t['inst_h']}</h2>
+  <ol class="passos">{inst}</ol>
+  <p class="aviso">{t['warn']}</p>
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2>{t['ver_h']}</h2>
+  <div class="versoes">{vers}</div>
+</div></section>'''
+    return page(L,t['m_title'],t['m_lead'],body,r+'mods/railway/',2)
+
+for L in ('pt','en'):
+    base = OUT if L=='pt' else OUT+'/en'
+    os.makedirs(base+'/mods/railway',exist_ok=True)
+    open(base+'/index.html','w').write(home(L))
+    open(base+'/mods/railway/index.html','w').write(railway(L))
+open(OUT+'/404.html','w').write(page('pt','Página não encontrada','',f'<section><div class="wrap"><h2>404</h2><p>Esta página não existe. <a href="/">Voltar ao início</a> · <a href="/en/">Back to home</a></p></div></section>','/',0))
+print('ok')
