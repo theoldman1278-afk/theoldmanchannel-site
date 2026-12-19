@@ -17,7 +17,7 @@ T={
   rail_name='Old Man Channel — Caminho de Ferro',
   rail_short='Constrói a tua própria linha de comboio, com 6 locomotivas, 9 vagões, agulhas, garagens, lavagem e oficina.',
   about_h='Sobre',
-  about_p='Olá! Sou o Adri e faço vídeos de Farming Simulator no canal <b>The Old Man Channel</b>. Aqui partilho os mods que vou fazendo. São todos gratuitos e só para PC (Windows/Mac). Se encontrares algum problema, deixa um comentário num vídeo do canal.',
+  about_p='Olá, eu sou o Old Man! Faço vídeos de Farming Simulator no canal <b>The Old Man Channel</b>. Aqui partilho os mods que vou fazendo. São todos gratuitos e só para PC (Windows/Mac). Se encontrares algum problema, deixa um comentário num vídeo do canal.',
   foot='Mods gratuitos, não oficiais. Farming Simulator é marca da GIANTS Software, que não está ligada a este site.',
   # mod page
   m_title='Old Man Channel — Caminho de Ferro | Mod FS25',
@@ -60,7 +60,7 @@ T={
   rail_name='Old Man Channel Railway',
   rail_short='Build your own railway, with 6 locomotives, 9 wagons, switches, engine sheds, train wash and workshop.',
   about_h='About',
-  about_p="Hi! I'm Adri and I make Farming Simulator videos on <b>The Old Man Channel</b>. This is where I share the mods I make. They are all free and PC only (Windows/Mac). If you find a problem, leave a comment on one of the channel's videos.",
+  about_p="Hi, I'm the Old Man! I make Farming Simulator videos on <b>The Old Man Channel</b>. This is where I share the mods I make. They are all free and PC only (Windows/Mac). If you find a problem, leave a comment on one of the channel's videos.",
   foot='Free, unofficial mods. Farming Simulator is a trademark of GIANTS Software, which is not connected to this site.',
   m_title='Old Man Channel Railway | FS25 mod',
   m_lead='Build your own railway in Farming Simulator 25. Trains follow the track you built, so they never derail.',
