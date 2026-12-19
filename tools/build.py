@@ -7,7 +7,16 @@ VER='1.2.3.7'; SIZE='281 MB'; DATE='19/12/2026'
 
 T={
 'pt':dict(lang='pt-PT',other='en',other_label='English',root='/',
-  nav=('Mods','Sobre','YouTube'), about_path='/sobre/',
+  nav=('Mods','Sobre','YouTube'), about_path='/sobre/', rep_path='/reportar/', rep_nav='Reportar bug',
+  rep=dict(title='Reportar um bug ou dar uma ideia — The Old Man Channel', h='Reportar um bug ou dar uma ideia',
+    p='Encontraste um erro num mod ou tens uma ideia? Preenche aqui. A mensagem chega só a mim, não fica pública.',
+    mod='Mod', other='Outro / geral', ver='Versão do mod', kind='Tipo', kinds=[('bug','Bug / erro'),('ideia','Ideia / sugestão'),('outro','Outro')],
+    msg='Mensagem', msg_ph='O que aconteceu? O que estavas a fazer? Se for um bug, como se repete?',
+    name='Nome ou alcunha (opcional)', email='Email para resposta (opcional)', email_note='Só o uso para te responder.',
+    log='Ficheiro log.txt (opcional, até 3 MB)', log_note='Está em Documentos\\My Games\\FarmingSimulator2025\\log.txt. Ajuda muito com bugs.',
+    send='Enviar', sending='A enviar…', ok='Obrigado! A mensagem foi enviada.', err='Não foi possível enviar. Tenta outra vez daqui a pouco, ou deixa um comentário num vídeo do canal.',
+    e_message='Escreve uma mensagem um pouco maior.', e_email='Esse email não parece válido.', e_log='O ficheiro de log é maior do que 3 MB.'),
+  bug_cta='Encontraste um bug ou tens uma ideia?', bug_btn='Reportar aqui',
   ab_title='Sobre — The Old Man Channel',
   ab_more=['<h3>Os mods</h3>Todos os mods deste site são gratuitos, feitos e testados por mim no Farming Simulator 25 para PC. Não há versões para consola.',
            '<h3>Partilhar</h3>Podes mostrar os mods em vídeos e streams à vontade. Se os partilhares, põe o link para este site em vez de enviares o ficheiro para outros sítios, para toda a gente ter sempre a versão mais recente.',
@@ -54,7 +63,16 @@ T={
   back='← Todos os mods',
 ),
 'en':dict(lang='en',other='pt',other_label='Português',root='/en/',
-  nav=('Mods','About','YouTube'), about_path='/en/about/',
+  nav=('Mods','About','YouTube'), about_path='/en/about/', rep_path='/en/report/', rep_nav='Report a bug',
+  rep=dict(title='Report a bug or share an idea — The Old Man Channel', h='Report a bug or share an idea',
+    p='Found a problem in a mod or have an idea? Fill this in. Your message only reaches me, it is not public.',
+    mod='Mod', other='Other / general', ver='Mod version', kind='Type', kinds=[('bug','Bug / error'),('ideia','Idea / suggestion'),('outro','Other')],
+    msg='Message', msg_ph='What happened? What were you doing? If it is a bug, how can it be repeated?',
+    name='Name or nickname (optional)', email='Email for a reply (optional)', email_note='Only used to answer you.',
+    log='log.txt file (optional, up to 3 MB)', log_note='It is in Documents\\My Games\\FarmingSimulator2025\\log.txt. Very helpful for bugs.',
+    send='Send', sending='Sending…', ok='Thank you! Your message was sent.', err='Could not send. Try again in a moment, or leave a comment on one of the channel\'s videos.',
+    e_message='Please write a slightly longer message.', e_email='That email does not look valid.', e_log='The log file is larger than 3 MB.'),
+  bug_cta='Found a bug or have an idea?', bug_btn='Report it here',
   ab_title='About — The Old Man Channel',
   ab_more=['<h3>The mods</h3>Every mod on this site is free, made and tested by me in Farming Simulator 25 for PC. There are no console versions.',
            '<h3>Sharing</h3>Feel free to show the mods in videos and streams. If you share them, link to this site instead of uploading the file elsewhere, so everyone always gets the latest version.',
@@ -106,7 +124,7 @@ def page(L, title, desc, body, path, depth):
     if L=='en': other_path = path.replace('/en','',1) or '/'
     alt_pt = path if L=='pt' else (path.replace('/en','',1) or '/')
     alt_en = ('/en'+path) if L=='pt' else path
-    fix=lambda u: u.replace('/en/sobre/','/en/about/') if u.startswith('/en/') else u.replace('/about/','/sobre/')
+    fix=lambda u: (u.replace('/en/sobre/','/en/about/').replace('/en/reportar/','/en/report/') if u.startswith('/en/') else u.replace('/about/','/sobre/').replace('/report/','/reportar/'))
     other_path, alt_pt, alt_en = fix(other_path), fix(alt_pt), fix(alt_en)
     return f'''<!DOCTYPE html>
 <html lang="{t['lang']}">
@@ -130,6 +148,7 @@ def page(L, title, desc, body, path, depth):
   <a class="marca" href="{t['root']}"><img src="/img/logo.webp" alt="" width="44" height="44">The Old Man Channel</a>
   <nav>
     <a href="{t['root']}#mods">{t['nav'][0]}</a>
+    <a href="{t['rep_path']}">{t['rep_nav']}</a>
     <a href="{t['about_path']}">{t['nav'][1]}</a>
     <a href="{YT}" rel="noopener">{t['nav'][2]}</a>
     <a class="lingua" href="{other_path}" hreflang="{t['other']}">{t['other_label']}</a>
@@ -191,6 +210,50 @@ def about(L):
 </div></section>'''
     return page(L,t['ab_title'],t['desc'],body,t['about_path'],1)
 
+def report(L):
+    t=T[L]; r=t['rep']
+    import json as _j
+    kinds=''.join(f'<option value="{v}">{n}</option>' for v,n in r['kinds'])
+    msgs=_j.dumps({k:r[k] for k in ('sending','ok','err','e_message','e_email','e_log','send')},ensure_ascii=False)
+    body=f'''<section class="mod-topo"><div class="wrap" style="grid-template-columns:1fr">
+  <div><h1>{r['h']}</h1><p>{r['p']}</p></div>
+</div></section>
+<section><div class="wrap">
+<form id="rep" class="form" novalidate>
+  <input type="hidden" name="lang" value="{L}"><input type="hidden" name="t0" id="t0">
+  <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="linha">
+    <label>{r['mod']}<select name="mod"><option>Old Man Channel Railway</option><option>{r['other']}</option></select></label>
+    <label>{r['ver']}<input name="version" value="{VER}" maxlength="40"></label>
+    <label>{r['kind']}<select name="kind">{kinds}</select></label>
+  </div>
+  <label>{r['msg']}<textarea name="message" rows="8" maxlength="5000" required placeholder="{r['msg_ph']}"></textarea></label>
+  <div class="linha">
+    <label>{r['name']}<input name="name" maxlength="60" autocomplete="nickname"></label>
+    <label>{r['email']}<input name="email" type="email" maxlength="120" autocomplete="email"><small>{r['email_note']}</small></label>
+  </div>
+  <label>{r['log']}<input name="log" type="file" accept=".txt,text/plain"><small>{r['log_note']}</small></label>
+  <button class="btn grande" type="submit">{r['send']}</button>
+  <p id="estado" role="status"></p>
+</form>
+</div></section>
+<script>
+(()=>{{const M={msgs};const f=document.getElementById('rep'),e=document.getElementById('estado'),b=f.querySelector('button');
+document.getElementById('t0').value=Date.now();
+f.addEventListener('submit',async ev=>{{ev.preventDefault();e.className='';
+const fd=new FormData(f),m=(fd.get('message')||'').trim(),em=(fd.get('email')||'').trim(),lg=fd.get('log');
+if(m.length<10){{e.textContent=M.e_message;e.className='erro';return}}
+if(em&&!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(em)){{e.textContent=M.e_email;e.className='erro';return}}
+if(lg&&lg.size>3*1024*1024){{e.textContent=M.e_log;e.className='erro';return}}
+b.disabled=true;b.textContent=M.sending;e.textContent='';
+try{{const r=await fetch('/api/report',{{method:'POST',body:fd}});const j=await r.json().catch(()=>({{}}));
+if(r.ok&&j.ok){{f.reset();document.getElementById('t0').value=Date.now();e.textContent=M.ok;e.className='ok'}}
+else{{e.textContent=j.error==='message'?M.e_message:j.error==='email'?M.e_email:j.error==='log_size'?M.e_log:M.err;e.className='erro'}}}}
+catch(_){{e.textContent=M.err;e.className='erro'}}
+b.disabled=false;b.textContent=M.send}});}})();
+</script>'''
+    return page(L,r['title'],r['p'],body,t['rep_path'],1)
+
 def railway(L):
     t=T[L]; r=t['root']
     feats=''.join(f'<li><h3>{a}</h3>{b}</li>' for a,b in t['feats'])
@@ -221,6 +284,7 @@ def railway(L):
   <h2>{t['inst_h']}</h2>
   <ol class="passos">{inst}</ol>
   <p class="aviso">{t['warn']}</p>
+  <p style="margin-top:22px"><b>{t['bug_cta']}</b> <a href="{t['rep_path']}">{t['bug_btn']} →</a></p>
 </div></section>
 <section class="alt"><div class="wrap">
   <h2>{t['ver_h']}</h2>
@@ -235,5 +299,7 @@ for L in ('pt','en'):
     open(base+'/mods/railway/index.html','w').write(railway(L))
     ap=OUT+T[L]['about_path']; os.makedirs(ap,exist_ok=True)
     open(ap+'index.html','w').write(about(L))
+    rp=OUT+T[L]['rep_path']; os.makedirs(rp,exist_ok=True)
+    open(rp+'index.html','w').write(report(L))
 open(OUT+'/404.html','w').write(page('pt','Página não encontrada','',f'<section><div class="wrap"><h2>404</h2><p>Esta página não existe. <a href="/">Voltar ao início</a> · <a href="/en/">Back to home</a></p></div></section>','/',0))
 print('ok')

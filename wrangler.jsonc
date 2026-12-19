@@ -1,9 +1,15 @@
 {
   "name": "theoldmanchannel",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  // Bug/feedback form. The recipient is the REPORT_TO secret, set in the dashboard.
+  "send_email": [{ "name": "EMAIL" }],
+  "observability": { "enabled": true }
 }

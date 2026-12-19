@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report a bug or share an idea — The Old Man Channel</title>
+<meta name="description" content="Found a problem in a mod or have an idea? Fill this in. Your message only reaches me, it is not public.">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="pt" href="https://theoldmanchannel.com/reportar/">
+<link rel="alternate" hreflang="en" href="https://theoldmanchannel.com/en/report/">
+<meta property="og:title" content="Report a bug or share an idea — The Old Man Channel">
+<meta property="og:description" content="Found a problem in a mod or have an idea? Fill this in. Your message only reaches me, it is not public.">
+<meta property="og:image" content="https://theoldmanchannel.com/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a class="marca" href="/en/"><img src="/img/logo.webp" alt="" width="44" height="44">The Old Man Channel</a>
+  <nav>
+    <a href="/en/#mods">Mods</a>
+    <a href="/en/report/">Report a bug</a>
+    <a href="/en/about/">About</a>
+    <a href="https://www.youtube.com/@The-Old-Man-Channel" rel="noopener">YouTube</a>
+    <a class="lingua" href="/reportar/" hreflang="pt">Português</a>
+  </nav>
+</div></header>
+<section class="mod-topo"><div class="wrap" style="grid-template-columns:1fr">
+  <div><h1>Report a bug or share an idea</h1><p>Found a problem in a mod or have an idea? Fill this in. Your message only reaches me, it is not public.</p></div>
+</div></section>
+<section><div class="wrap">
+<form id="rep" class="form" novalidate>
+  <input type="hidden" name="lang" value="en"><input type="hidden" name="t0" id="t0">
+  <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="linha">
+    <label>Mod<select name="mod"><option>Old Man Channel Railway</option><option>Other / general</option></select></label>
+    <label>Mod version<input name="version" value="1.2.3.7" maxlength="40"></label>
+    <label>Type<select name="kind"><option value="bug">Bug / error</option><option value="ideia">Idea / suggestion</option><option value="outro">Other</option></select></label>
+  </div>
+  <label>Message<textarea name="message" rows="8" maxlength="5000" required placeholder="What happened? What were you doing? If it is a bug, how can it be repeated?"></textarea></label>
+  <div class="linha">
+    <label>Name or nickname (optional)<input name="name" maxlength="60" autocomplete="nickname"></label>
+    <label>Email for a reply (optional)<input name="email" type="email" maxlength="120" autocomplete="email"><small>Only used to answer you.</small></label>
+  </div>
+  <label>log.txt file (optional, up to 3 MB)<input name="log" type="file" accept=".txt,text/plain"><small>It is in Documents\My Games\FarmingSimulator2025\log.txt. Very helpful for bugs.</small></label>
+  <button class="btn grande" type="submit">Send</button>
+  <p id="estado" role="status"></p>
+</form>
+</div></section>
+<script>
+(()=>{const M={"sending": "Sending…", "ok": "Thank you! Your message was sent.", "err": "Could not send. Try again in a moment, or leave a comment on one of the channel's videos.", "e_message": "Please write a slightly longer message.", "e_email": "That email does not look valid.", "e_log": "The log file is larger than 3 MB.", "send": "Send"};const f=document.getElementById('rep'),e=document.getElementById('estado'),b=f.querySelector('button');
+document.getElementById('t0').value=Date.now();
+f.addEventListener('submit',async ev=>{ev.preventDefault();e.className='';
+const fd=new FormData(f),m=(fd.get('message')||'').trim(),em=(fd.get('email')||'').trim(),lg=fd.get('log');
+if(m.length<10){e.textContent=M.e_message;e.className='erro';return}
+if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){e.textContent=M.e_email;e.className='erro';return}
+if(lg&&lg.size>3*1024*1024){e.textContent=M.e_log;e.className='erro';return}
+b.disabled=true;b.textContent=M.sending;e.textContent='';
+try{const r=await fetch('/api/report',{method:'POST',body:fd});const j=await r.json().catch(()=>({}));
+if(r.ok&&j.ok){f.reset();document.getElementById('t0').value=Date.now();e.textContent=M.ok;e.className='ok'}
+else{e.textContent=j.error==='message'?M.e_message:j.error==='email'?M.e_email:j.error==='log_size'?M.e_log:M.err;e.className='erro'}}
+catch(_){e.textContent=M.err;e.className='erro'}
+b.disabled=false;b.textContent=M.send});})();
+</script>
+<footer><div class="wrap">
+  <span>© 2026 The Old Man Channel</span>
+  <span>Free, unofficial mods. Farming Simulator is a trademark of GIANTS Software, which is not connected to this site.</span>
+</div></footer>
+</body>
+</html>

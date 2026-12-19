@@ -82,3 +82,17 @@ footer a{color:#fff}
   nav a:not(.lingua){display:none}
   .btn.sec{margin:10px 0 0}
 }
+
+/* formulário */
+.form{max-width:760px;display:grid;gap:16px}
+.form label{display:grid;gap:6px;font-weight:600;color:var(--verde-esc)}
+.form input,.form select,.form textarea{font:inherit;font-weight:400;padding:10px 12px;border:1px solid #cfd8c9;border-radius:10px;background:#fff;color:var(--texto)}
+.form input[type=file]{padding:8px}
+.form textarea{resize:vertical}
+.form small{font-weight:400;color:var(--cinza)}
+.form .linha{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.form button{justify-self:start}
+.form button:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#estado.ok{color:var(--verde);font-weight:700}
+#estado.erro{color:#a3261b;font-weight:700}
