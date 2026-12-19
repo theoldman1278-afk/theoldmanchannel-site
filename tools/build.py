@@ -7,7 +7,11 @@ VER='1.2.3.7'; SIZE='281 MB'; DATE='19/12/2026'
 
 T={
 'pt':dict(lang='pt-PT',other='en',other_label='English',root='/',
-  nav=('Mods','Sobre','YouTube'),
+  nav=('Mods','Sobre','YouTube'), about_path='/sobre/',
+  ab_title='Sobre — The Old Man Channel',
+  ab_more=['<h3>Os mods</h3>Todos os mods deste site são gratuitos, feitos e testados por mim no Farming Simulator 25 para PC. Não há versões para consola.',
+           '<h3>Partilhar</h3>Podes mostrar os mods em vídeos e streams à vontade. Se os partilhares, põe o link para este site em vez de enviares o ficheiro para outros sítios, para toda a gente ter sempre a versão mais recente.',
+           '<h3>Problemas e ideias</h3>Encontraste um erro ou tens uma ideia? Deixa um comentário num vídeo do canal. Diz qual é o mod, a versão e, se puderes, junta o ficheiro log.txt da pasta <code>Documentos\\My Games\\FarmingSimulator2025</code>.'],
   title='The Old Man Channel — Mods para Farming Simulator 25',
   desc='Mods gratuitos para Farming Simulator 25 (PC), feitos pelo The Old Man Channel.',
   hero_h='Mods para Farming Simulator 25',
@@ -50,7 +54,11 @@ T={
   back='← Todos os mods',
 ),
 'en':dict(lang='en',other='pt',other_label='Português',root='/en/',
-  nav=('Mods','About','YouTube'),
+  nav=('Mods','About','YouTube'), about_path='/en/about/',
+  ab_title='About — The Old Man Channel',
+  ab_more=['<h3>The mods</h3>Every mod on this site is free, made and tested by me in Farming Simulator 25 for PC. There are no console versions.',
+           '<h3>Sharing</h3>Feel free to show the mods in videos and streams. If you share them, link to this site instead of uploading the file elsewhere, so everyone always gets the latest version.',
+           '<h3>Problems and ideas</h3>Found a bug or have an idea? Leave a comment on one of the channel\'s videos. Say which mod and version and, if you can, include the log.txt file from <code>Documents\\My Games\\FarmingSimulator2025</code>.'],
   title='The Old Man Channel — Farming Simulator 25 mods',
   desc='Free Farming Simulator 25 mods (PC) made by The Old Man Channel.',
   hero_h='Farming Simulator 25 mods',
@@ -98,6 +106,8 @@ def page(L, title, desc, body, path, depth):
     if L=='en': other_path = path.replace('/en','',1) or '/'
     alt_pt = path if L=='pt' else (path.replace('/en','',1) or '/')
     alt_en = ('/en'+path) if L=='pt' else path
+    fix=lambda u: u.replace('/en/sobre/','/en/about/') if u.startswith('/en/') else u.replace('/about/','/sobre/')
+    other_path, alt_pt, alt_en = fix(other_path), fix(alt_pt), fix(alt_en)
     return f'''<!DOCTYPE html>
 <html lang="{t['lang']}">
 <head>
@@ -120,7 +130,7 @@ def page(L, title, desc, body, path, depth):
   <a class="marca" href="{t['root']}"><img src="/img/logo.webp" alt="" width="44" height="44">The Old Man Channel</a>
   <nav>
     <a href="{t['root']}#mods">{t['nav'][0]}</a>
-    <a href="{t['root']}#sobre">{t['nav'][1]}</a>
+    <a href="{t['about_path']}">{t['nav'][1]}</a>
     <a href="{YT}" rel="noopener">{t['nav'][2]}</a>
     <a class="lingua" href="{other_path}" hreflang="{t['other']}">{t['other_label']}</a>
   </nav>
@@ -165,6 +175,22 @@ def home(L):
     path = r
     return page(L,t['title'],t['desc'],body,path,0)
 
+def about(L):
+    t=T[L]
+    more=''.join(f'<li>{x}</li>' for x in t['ab_more'])
+    body=f'''<section class="hero"><div class="wrap">
+  <img src="/img/logo.webp" alt="The Old Man Channel" width="260" height="260">
+  <div>
+    <h1>{t['about_h']}</h1>
+    <p>{t['about_p']}</p>
+    <a class="btn" href="{YT}" rel="noopener">{t['hero_b2']}</a><a class="btn sec" href="{t['root']}#mods">{t['hero_b1']}</a>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <ul class="lista">{more}</ul>
+</div></section>'''
+    return page(L,t['ab_title'],t['desc'],body,t['about_path'],1)
+
 def railway(L):
     t=T[L]; r=t['root']
     feats=''.join(f'<li><h3>{a}</h3>{b}</li>' for a,b in t['feats'])
@@ -207,5 +233,7 @@ for L in ('pt','en'):
     os.makedirs(base+'/mods/railway',exist_ok=True)
     open(base+'/index.html','w').write(home(L))
     open(base+'/mods/railway/index.html','w').write(railway(L))
+    ap=OUT+T[L]['about_path']; os.makedirs(ap,exist_ok=True)
+    open(ap+'index.html','w').write(about(L))
 open(OUT+'/404.html','w').write(page('pt','Página não encontrada','',f'<section><div class="wrap"><h2>404</h2><p>Esta página não existe. <a href="/">Voltar ao início</a> · <a href="/en/">Back to home</a></p></div></section>','/',0))
 print('ok')
