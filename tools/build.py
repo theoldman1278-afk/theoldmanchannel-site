@@ -28,7 +28,7 @@ MAP={
   soon='A aldeia ainda vai ser melhorada com base em fotografias novas. Vai haver atualizações.',
   cred_h='Créditos', cred=['Brasão da freguesia de Barroca: Sérgio Horta, Wikimedia Commons, licença CC BY-SA 3.0 (fundo recortado e convertido em textura).','Abetos: árvores da GIANTS Software (Silverrun Forest), tal como estão no mapa do ModHub "Deadwood The Next Chapter" de Poorboy Modding e Bruce\'s Gaming.','Texturas de terreno: "Empty Template Maps Multifruit Pack" de [Weekend Farmers], com T4xs, WestpfalzModding, PfalzAgrar, RC3D Toni, SirJoki, [HTM]hhoottee_TV e Farming Agency.'],
   gal_h='Imagens', g1='O mapa no PDA', g2='Barroca do Zêzere',
-  vers=[('1.4.0','Primeira versão pública, com o mod de comboios 1.2.3.9 incluído (posto de combustível, oficina e lavagem).')]),
+  vers=[('1.4.0','Primeira versão pública, com o mod de comboios incluído (posto de combustível, oficina e lavagem). Atualizado a 20/12: mod de comboios 1.2.4.11 incluído, cancelas nas passagens de nível que faltavam e muro da loja aberto. Começa um jogo novo.')]),
 'en':dict(name='Barroca do Zêzere', title='Barroca do Zêzere — FS25 4x map | The Old Man Channel',
   short='4x map of the village of Barroca do Zêzere (Portugal), with a river, a weir, trains and a tungsten mine.',
   lead='A 4x map based on the real village of Barroca do Zêzere (Fundão, Portugal): the Zêzere river, the weir, two railway lines and a tungsten mine. The trains from the Old Man Channel Railway mod are built in.',
@@ -49,7 +49,7 @@ MAP={
   soon='The village will still be improved using new photos. Updates will follow.',
   cred_h='Credits', cred=['Coat of arms of the parish of Barroca: Sérgio Horta, Wikimedia Commons, CC BY-SA 3.0 license (background removed, converted to a texture).','Spruce trees: GIANTS Software trees (Silverrun Forest), as included in the ModHub map "Deadwood The Next Chapter" by Poorboy Modding and Bruce\'s Gaming.','Terrain textures: "Empty Template Maps Multifruit Pack" by [Weekend Farmers], with T4xs, WestpfalzModding, PfalzAgrar, RC3D Toni, SirJoki, [HTM]hhoottee_TV and Farming Agency.'],
   gal_h='Pictures', g1='The map on the PDA', g2='Barroca do Zêzere',
-  vers=[('1.4.0','First public release, with the 1.2.3.9 train mod built in (fuel station, workshop and train wash).')]),
+  vers=[('1.4.0','First public release, with the train mod built in (fuel station, workshop and train wash). Updated 20/12: train mod 1.2.4.11 built in, gates on the remaining level crossings and open shop wall. Start a new game.')]),
 }
 VER='1.2.4.11'; SIZE='282 MB'; DATE='20/12/2026'
 
