@@ -4,7 +4,7 @@ OUT=str(pathlib.Path(__file__).resolve().parent.parent / "public")
 YT='https://www.youtube.com/@The-Old-Man-Channel'
 # Ko-fi page of the channel (empty = button shows 'em breve')
 KOFI='https://ko-fi.com/theoldmanchannel'
-DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.6/FS25_OldManChannel_Railway.zip'
+DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.7/FS25_OldManChannel_Railway.zip'
 MAP_VER='1.4.0'; MAP_SIZE='1,0 GB'; MAP_DATE='20/12/2026'
 MAP_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/barroca-v1.4.0/FS25_BarrocaDoZezere.zip'
 MAP={
@@ -51,7 +51,7 @@ MAP={
   gal_h='Pictures', g1='The map on the PDA', g2='Barroca do Zêzere',
   vers=[('1.4.0','First public release, with the 1.2.3.9 train mod built in (fuel station, workshop and train wash).')]),
 }
-VER='1.2.4.6'; SIZE='282 MB'; DATE='20/12/2026'
+VER='1.2.4.7'; SIZE='282 MB'; DATE='20/12/2026'
 
 BARROCA_TAG='barroca-v1.0.0.0'; BARROCA_VER='1.0.0.0'; BARROCA_DATE='19/12/2026'
 BARROCA=[
@@ -124,7 +124,8 @@ T={
         'Abre o jogo, ativa o mod ao carregar o teu save e começa a construir em <b>Construção &gt; Caminho de ferro</b>.'],
   warn='Não uses este mod ao mesmo tempo que a versão do ModHub (Lizard Railway Pack). Escolhe só uma.',
   ver_h='Histórico de versões',
-  vers=[('1.2.4.6','O monte de minério nos vagões de minério voltou a ficar certo e o vagão de lascas aceita outra vez as mesmas cargas de antes.'),
+  vers=[('1.2.4.7','A lista de cargas do vagão de lascas passou a ser uma categoria própria (LC_CHIPSWAGON), para que mapas e outros mods lhe possam juntar produtos novos sem mexer neste mod.'),
+        ('1.2.4.6','O monte de minério nos vagões de minério voltou a ficar certo e o vagão de lascas aceita outra vez as mesmas cargas de antes.'),
         ('1.2.4.4','A carga dos vagões fica guardada no save (antes perdia-se ao sair e voltar a entrar). Da 1.2.4.3: os vagões de minério levam também minério de ferro, concentrado de ferro e minério de ouro.'),
         ('1.2.4.2','A Köf II (locomotiva 1940) passa a andar a 50 km/h. Cruzamento em X de 11,5° e passagem de nível automática espelhada. O vagão de minério leva volfrâmio e a cisterna de leite leva sumo de morango e de tomate. As agulhas em linhas longas mudam em cerca de 1 s (antes até 48 s). Corrigidos o abastecimento das locomotivas na bomba e os carris a seguir o tabuleiro das pontes.'),
         ('1.2.3.7','Posto de gasóleo e DEF, armazém com cais duplo, poste de chamada do comboio, agulhas de mola e mudança de agulhas em 3.ª pessoa.'),
@@ -197,7 +198,8 @@ T={
         'Start the game, enable the mod when loading your save and start building in <b>Construction &gt; Railway</b>.'],
   warn='Do not use this mod together with the ModHub version (Lizard Railway Pack). Pick only one.',
   ver_h='Version history',
-  vers=[('1.2.4.6','The ore heap on the ore wagons looks right again and the chips wagon accepts the same loads as before.'),
+  vers=[('1.2.4.7','The chips wagon cargo list is now a category of its own (LC_CHIPSWAGON), so maps and other mods can add new products to it without touching this mod.'),
+        ('1.2.4.6','The ore heap on the ore wagons looks right again and the chips wagon accepts the same loads as before.'),
         ('1.2.4.4','Wagon loads are now kept in the save (they were lost when leaving and loading again). From 1.2.4.3: ore wagons also carry iron ore, iron concentrate and gold ore.'),
         ('1.2.4.2','The Köf II (1940 locomotive) now runs at 50 km/h. 11.5° diamond crossing and mirrored automatic level crossing. The ore wagon carries tungsten and the milk tank carries strawberry and tomato juice. Switches on long lines now throw in about 1 s (was up to 48 s). Fixed loco refuelling at the pump and rails following bridge decks.'),
         ('1.2.3.7','Diesel and DEF fuel station, warehouse with double platform, train call post, spring switches and throwing switches in third person.'),
@@ -280,6 +282,7 @@ def mod_cards(t,r):
       <div class="corpo"><h3>{t['bar_name']}</h3><p>{t['bar_short']}</p>
       <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">PC</span><span class="etiqueta">v{BARROCA_VER}</span><span class="etiqueta">MP</span></div></div>
     </a>
+    {pack_cards('pt' if r=='/' else 'en')}
     <div class="cartao breve">
       <div class="capa"><img src="/img/logo.webp" alt="" width="200" height="200"></div>
       <div class="corpo"><h3>{t['soon']}</h3><p>{t['soon_p']}</p></div>
@@ -531,6 +534,85 @@ def barroca(L):
 </div></section>'''
     return page(L,t['bar_title'],t['bar_lead'],body,r+'mods/barroca/',2)
 
+# ---- New mod packs (one release per pack, one zip per mod) ----
+PACKS=[
+ dict(slug='minas-da-barroca', tag='minas-v1.0.0.0', ver='1.0.0.0', date='20/12/2026', img='minas', hero='minaOuro',
+  pt=dict(name='Minas da Barroca', short='Minas de ferro e de ouro com lavaria e fundição: a cadeia completa, do monte às barras de ouro.',
+    lead='Abre uma mina no teu mapa. Cada mina gasta gasóleo e tira minério; a lavaria transforma-o em concentrado e a fundição em lingotes de ferro, chapas de telhado ou barras de ouro. Cada peça é um mod próprio: descarrega só as que quiseres, mas o Barroca Minérios é obrigatório.',
+    req='Obrigatório para todos: <b>Barroca Minérios</b> (o primeiro da lista). Ativa-o junto com as minas, lavarias e fundições.'),
+  en=dict(name='Barroca Mines', short='Iron and gold mines with washing plant and smelter: the full chain, from the heap to gold bars.',
+    lead='Open a mine on your map. Each mine burns diesel and digs ore; the washing plant turns it into concentrate and the smelter into iron ingots, roof plates or gold bars. Each piece is its own mod: download only the ones you want, but Barroca Minérios is required.',
+    req='Required for all of them: <b>Barroca Minérios</b> (first in the list). Activate it together with the mines, washing plants and smelters.'),
+  items=[
+   ('FS25_Barroca_Minerios','minerios','Barroca Minérios','Barroca Minérios','4 MB','Produtos das minas (minério, concentrado, lingotes, barras de ouro), com montes, ícones e paletes. Sozinho não acrescenta nada à loja.','Mine products (ore, concentrate, ingots, gold bars) with heaps, icons and pallets. On its own it adds nothing to the shop.'),
+   ('FS25_Barroca_MinaFerro','minaFerro','Mina de Ferro','Iron Mine','7 MB','Boca no monte, casa das máquinas, tapete e baia. Gasta gasóleo e põe o minério em monte ou enche camiões.','Portal in its own hill, machine house, conveyor and bay. Burns diesel and heaps the ore or fills trucks.'),
+   ('FS25_Barroca_LavariaFerro','lavariaFerro','Lavaria do Ferro','Iron Ore Washing Plant','7 MB','Moega para camiões, nave fechada, espessador, silo do concentrado e baia da pedra.','Truck pit, closed hall, thickener, concentrate bin and stone bay.'),
+   ('FS25_Barroca_FundicaoFerro','fundicaoFerro','Fundição do Ferro','Iron Smelter','8 MB','Forno a estilha: concentrado de ferro vira lingotes, e uma 2.ª linha lamina-os em chapas de telhado.','Wood chip furnace: iron concentrate becomes ingots, and a 2nd line rolls them into roof plates.'),
+   ('FS25_Barroca_MinaOuro','minaOuro','Mina de Ouro','Gold Mine','7 MB','Boca no monte, casa das máquinas, tapete e baia. Gasta gasóleo e põe o minério em monte ou enche camiões.','Portal in its own hill, machine house, conveyor and bay. Burns diesel and heaps the ore or fills trucks.'),
+   ('FS25_Barroca_LavariaOuro','lavariaOuro','Lavaria do Ouro','Gold Ore Washing Plant','7 MB','O minério sai em concentrado (big bags de 1000 L) e a pedra fica em monte para a pá carregadora.','The ore becomes concentrate (1000 L big bags) and the waste stone is heaped for a wheel loader.'),
+   ('FS25_Barroca_FundicaoOuro','fundicaoOuro','Fundição do Ouro','Gold Smelter','7 MB','Forno a estilha: concentrado de ouro vira barras de ouro em paletes.','Wood chip furnace: gold concentrate becomes gold bars on pallets.'),
+  ]),
+ dict(slug='destilaria-da-serra', tag='destilaria-v1.0.0.0', ver='1.0.0.0', date='20/12/2026', img='destilaria', hero='destilaria',
+  pt=dict(name='Destilaria da Serra', short='O velho lagar de xisto feito destilaria: whisky de malte e aguardente de medronho.',
+    lead='O velho lagar de xisto feito destilaria. Dois alambiques de cobre fazem whisky de malte (cevada, água e estilha para a fornalha) e um alambique tradicional faz aguardente de medronho. O whisky sai em paletes de 4 barris de carvalho e a aguardente em paletes de 40 garrafões de 5 L. Se o teu mapa não tiver medronhos, a palete de medronho compra-se na loja.',
+    req='Não precisa de outros mods.'),
+  en=dict(name='Destilaria da Serra', short='The old schist olive mill turned into a distillery: malt whisky and medronho brandy.',
+    lead='The old schist olive mill turned into a distillery. Two copper stills make malt whisky (barley, water and woodchips for the furnace) and a traditional still makes medronho (strawberry tree) brandy. Whisky comes out on pallets of 4 oak barrels and the brandy on pallets of 40 five-litre demijohns. If your map does not grow the fruit, the fruit pallet can be bought in the shop.',
+    req='No other mods needed.'),
+  items=[('FS25_Barroca_Destilaria','destilaria','Destilaria da Serra','Destilaria da Serra','20 MB','Descarga da cevada, estilha e medronho na moega coberta, água nas torneiras do depósito, paletes no estrado.','Barley, woodchips and fruit go into the covered pit, water into the tank taps, pallets onto the pad.')]),
+ dict(slug='pecas-da-linha', tag='linha-v1.0.0.0', ver='1.0.0.0', date='20/12/2026', img='linha', hero='tremonha',
+  pt=dict(name='Barroca Peças da Linha', short='Tremonha de carga, moega entre os carris e cais de paletes para ligar qualquer produção ao comboio.',
+    lead='Peças para pôr junto à via: uma tremonha que enche os vagões com o que produz a produção mais próxima, uma moega entre os carris que manda a carga para a produção mais próxima (só o que ela gasta) e um cais onde saem as paletes. Servem qualquer produção, do mapa, de mods ou do jogo base, até 300 m.',
+    req='Recomendado: <b>Old Man Channel — Caminho de Ferro</b>, para as peças encaixarem na via.'),
+  en=dict(name='Barroca Track Pieces', short='Loading hopper, pit between the rails and pallet dock to link any production to the train.',
+    lead='Pieces to place by the track: a loading hopper that fills wagons with the output of your nearest production, a pit between the rails that sends the cargo to the nearest production (only what it uses) and a dock where the pallets come out. They work with any production, from the map, mods or the base game, up to 300 m away.',
+    req='Recommended: <b>Old Man Channel Railway</b>, so the pieces snap onto the track.'),
+  items=[('FS25_Barroca_Linha','tremonha','Barroca Peças da Linha','Barroca Track Pieces','17 MB','Um mod com as 3 peças: tremonha de carga, moega de descarga e cais de paletes.','One mod with the 3 pieces: loading hopper, unloading pit and pallet dock.')]),
+]
+PACK_LIVE={'minas-da-barroca','destilaria-da-serra','pecas-da-linha'}  # slugs whose release exists; others are not built/listed yet
+
+def pacote(L,P):
+    t=T[L]; r=t['root']; d=P[L]
+    base='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/'+P['tag']+'/'
+    cards=''
+    for mod,k,npt,nen,size,dpt,den in P['items']:
+        n=npt if L=='pt' else nen; ds=dpt if L=='pt' else den
+        cards+=f'''<div class="cartao">
+      <div class="capa"><img src="/img/{P['img']}/{k}.webp" alt="{html.escape(n)}" width="256" height="256" loading="lazy"></div>
+      <div class="corpo"><h3>{html.escape(n)}</h3><p>{html.escape(ds)}</p>
+      <div class="etiquetas"><span class="etiqueta">v{P['ver']}</span><span class="etiqueta">{size}</span></div>
+      <p style="margin-top:12px"><a class="btn" href="{base}{mod}.zip">⬇ {t['bar_dl']}</a></p></div>
+    </div>'''
+    inst=''.join(f'<li>{s}</li>' for s in t['bar_inst'][:2])+('<li>Ativa-os ao carregar o save.</li>' if L=='pt' else '<li>Enable them when loading your save.</li>')
+    body=f'''<section class="mod-topo"><div class="wrap">
+  <div>
+    <a href="{r}mods/" style="color:#dfe9da">{t['back']}</a>
+    <h1>{d['name']}</h1>
+    <p>{d['lead']}</p>
+    <div class="info"><span>{t['i_ver']}: <b>{P['ver']}</b></span><span>{t['i_date']}: <b>{P['date']}</b></span><span>{t['i_plat']}: <b>{t['plat']}</b></span><span><b>{t['mp']}</b></span></div>
+    <p style="font-size:.95rem;margin-top:8px">{AP[L]['cafe_dl']} <a href="{KOFI}" rel="noopener" style="color:#ffd98a;font-weight:700">{AP[L]['cafe']}</a></p>
+  </div>
+  <img src="/img/{P['img']}/{P['hero']}.webp" alt="" width="380" height="380">
+</div></section>
+<section><div class="wrap"><p class="aviso" style="margin-bottom:20px">{d['req']}</p><div class="grelha">{cards}</div></div></section>
+<section class="alt"><div class="wrap">
+  <h2>{t['inst_h']}</h2>
+  <ol class="passos">{inst}</ol>
+  <p style="margin-top:22px"><b>{t['bug_cta']}</b> <a href="{t['rep_path']}">{t['bug_btn']} →</a></p>
+</div></section>'''
+    return page(L,d['name']+' | '+('Mods FS25' if L=='pt' else 'FS25 mods'),d['short'],body,r+'mods/'+P['slug']+'/',2)
+
+def pack_cards(L):
+    t=T[L]; r=t['root']; out=''
+    for P in PACKS:
+        if P['slug'] not in PACK_LIVE: continue
+        d=P[L]
+        out+=f'''<a class="cartao" href="{r}mods/{P['slug']}/">
+      <div class="capa"><img src="/img/{P['img']}/{P['hero']}.webp" alt="{html.escape(d['name'])}" width="256" height="256" loading="lazy"></div>
+      <div class="corpo"><h3>{html.escape(d['name'])}</h3><p>{html.escape(d['short'])}</p>
+      <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">PC</span><span class="etiqueta">v{P['ver']}</span><span class="etiqueta">MP</span></div></div></a>'''
+    return out
+
 AP={
 'pt':dict(path='/apoiantes/', nav='Apoiar',
   title='Apoiar o canal — The Old Man Channel', h='Paga-me um café ☕',
@@ -569,6 +651,10 @@ for L in ('pt','en'):
     open(base+'/mods/barroca-do-zezere/index.html','w',encoding='utf-8').write(mapa_barroca(L))
     os.makedirs(base+'/mods/barroca',exist_ok=True)
     open(base+'/mods/barroca/index.html','w',encoding='utf-8').write(barroca(L))
+    for P in PACKS:
+        if P['slug'] not in PACK_LIVE: continue
+        os.makedirs(base+'/mods/'+P['slug'],exist_ok=True)
+        open(base+'/mods/'+P['slug']+'/index.html','w',encoding='utf-8').write(pacote(L,P))
     ap=OUT+T[L]['about_path']; os.makedirs(ap,exist_ok=True)
     open(ap+'index.html','w').write(about(L))
     rp=OUT+T[L]['rep_path']; os.makedirs(rp,exist_ok=True)
