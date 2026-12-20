@@ -4,10 +4,6 @@ OUT=str(pathlib.Path(__file__).resolve().parent.parent / "public")
 YT='https://www.youtube.com/@The-Old-Man-Channel'
 # Ko-fi page of the channel (empty = button shows 'em breve')
 KOFI=''
-# Supporter-only files. Each entry: id (url), tag + asset in the PRIVATE repo PRIV_REPO.
-# Only add an item after Adri approves it. The worker reads the generated src/privado.json.
-PRIV_REPO='theoldman1278-afk/theoldmanchannel-apoiantes'
-PRIVADO=[]
 DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.6/FS25_OldManChannel_Railway.zip'
 MAP_VER='1.4.0'; MAP_SIZE='1,0 GB'; MAP_DATE='20/12/2026'
 MAP_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/barroca-v1.4.0/FS25_BarrocaDoZezere.zip'
@@ -534,67 +530,29 @@ def barroca(L):
 
 AP={
 'pt':dict(path='/apoiantes/', nav='Apoiar',
-  title='Apoiar o canal — The Old Man Channel', h='Apoiar o canal',
-  p='Os mods do site são e continuam grátis. Se quiseres ajudar o canal, podes pagar-me um café. Como agradecimento, quem apoia recebe um código para a área de apoiantes, com mods e mapas exclusivos.',
+  title='Apoiar o canal — The Old Man Channel', h='Paga-me um café ☕',
+  p='Todos os mods do site são e vão continuar grátis, para toda a gente. Se gostas do que faço e quiseres ajudar o canal, podes pagar-me um café. Não é obrigatório, mas ajuda muito a ter tempo para fazer mais mods.',
   kofi='Pagar um café no Ko-fi', kofi_soon='O botão do Ko-fi chega em breve.',
-  how_h='Como funciona', how=['Apoias o canal no Ko-fi (um café chega).','Recebes de mim um código pessoal por mensagem.','Entras aqui com o código e descarregas os exclusivos.'],
-  login_h='Já tens código?', code='Código de apoiante', enter='Entrar', checking='A verificar...', bad='Código errado. Confirma e tenta outra vez.', err='Não foi possível entrar agora. Tenta daqui a pouco.',
-  area_title='Área de apoiantes — The Old Man Channel', area_h='Área de apoiantes', area_p='Obrigado por apoiares o canal! Estes ficheiros são só para ti: não os partilhes, por favor.',
-  hello='Olá', empty='Ainda não há ficheiros aqui. Volta em breve.', dl='Descarregar', out='Sair', privnote='Guarda o teu código: dá para entrar noutro computador.'),
+  other_h='Outras formas de ajudar', other=['Subscrever o canal no YouTube e deixar um gosto nos vídeos.','Partilhar os mods com amigos.','Reportar bugs e dar ideias no formulário.']),
 'en':dict(path='/en/supporters/', nav='Support',
-  title='Support the channel — The Old Man Channel', h='Support the channel',
-  p='The mods on this site are and stay free. If you want to help the channel, you can buy me a coffee. As a thank you, supporters get a code for the supporters area, with exclusive mods and maps.',
+  title='Support the channel — The Old Man Channel', h='Buy me a coffee ☕',
+  p='All mods on this site are and will stay free, for everyone. If you like what I do and want to help the channel, you can buy me a coffee. It is never required, but it helps a lot to find time for more mods.',
   kofi='Buy me a coffee on Ko-fi', kofi_soon='The Ko-fi button is coming soon.',
-  how_h='How it works', how=['Support the channel on Ko-fi (a coffee is enough).','I send you a personal code by message.','Log in here with the code and download the exclusives.'],
-  login_h='Got a code?', code='Supporter code', enter='Log in', checking='Checking...', bad='Wrong code. Check it and try again.', err='Could not log in right now. Try again in a moment.',
-  area_title='Supporters area — The Old Man Channel', area_h='Supporters area', area_p='Thank you for supporting the channel! These files are just for you: please do not share them.',
-  hello='Hi', empty='No files here yet. Check back soon.', dl='Download', out='Log out', privnote='Keep your code: you can use it on another computer.'),
+  other_h='Other ways to help', other=['Subscribe to the YouTube channel and like the videos.','Share the mods with friends.','Report bugs and send ideas through the form.']),
 }
 
 def apoiantes(L):
-    a=AP[L]
-    how=''.join(f'<li>{x}</li>' for x in a['how'])
+    a=AP[L]; t=T[L]
     kofi=f'<a class="btn grande" href="{KOFI}" rel="noopener">☕ {a["kofi"]}</a>' if KOFI else f'<p class="aviso">{a["kofi_soon"]}</p>'
-    import json as _j
-    msgs=_j.dumps({k:a[k] for k in ('checking','bad','err','enter')},ensure_ascii=False)
+    links=[YT, YT, t['rep_path']]
+    other=''.join(f'<li><a href="{u}">{x}</a></li>' for x,u in zip(a['other'],links))
     body=f'''<section class="mod-topo"><div class="wrap" style="grid-template-columns:1fr">
   <div><h1>{a['h']}</h1><p>{a['p']}</p>{kofi}</div>
 </div></section>
 <section><div class="wrap">
-  <h2>{a['how_h']}</h2><ol class="passos">{how}</ol>
-</div></section>
-<section class="alt"><div class="wrap">
-  <h2>{a['login_h']}</h2>
-  <form id="entrar" class="form" novalidate>
-    <label>{a['code']}<input name="code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" required></label>
-    <button class="btn grande" type="submit">{a['enter']}</button>
-    <p id="estado" role="status"></p>
-  </form>
-</div></section>
-<script>
-(()=>{{const M={msgs},A='{a['path']}area/';const f=document.getElementById('entrar'),e=document.getElementById('estado'),b=f.querySelector('button'),i=f.code;
-async function go(c){{b.disabled=true;b.textContent=M.checking;e.textContent='';e.className='';
-try{{const r=await fetch('/api/entrar',{{method:'POST',headers:{{'content-type':'application/json'}},body:JSON.stringify({{code:c}})}});
-if(r.ok){{location.href=A;return}}e.textContent=r.status===401?M.bad:M.err;e.className='erro'}}catch(_){{e.textContent=M.err;e.className='erro'}}
-b.disabled=false;b.textContent=M.enter}}
-f.addEventListener('submit',ev=>{{ev.preventDefault();const c=i.value.trim();if(c)go(c)}});
-const q=new URLSearchParams(location.search).get('c');if(q){{history.replaceState(null,'',location.pathname);i.value=q;go(q)}}}})();
-</script>'''
-    return page(L,a['title'],a['p'],body,a['path'],1)
-
-def apoiantes_area(L):
-    # Served only through the worker, which checks the cookie and fills in {{NOME}}.
-    a=AP[L]
-    items=''.join(f'''<article class="cartao"><div class="corpo"><h3>{x[L]['name']}</h3><p>{x[L]['short']}</p>
-<p class="etiquetas"><span class="etiqueta">v{x['ver']}</span><span class="etiqueta">{x['size']}</span></p><a class="btn" href="/api/privado/{x['id']}">{a['dl']}</a></div></article>''' for x in PRIVADO)
-    lst=f'<div class="grelha">{items}</div>' if PRIVADO else f'<p>{a["empty"]}</p>'
-    body=f'''<section class="mod-topo"><div class="wrap" style="grid-template-columns:1fr">
-  <div><h1>{a['area_h']}</h1><p>{a['hello']}, <b>{{{{NOME}}}}</b>! {a['area_p']}</p></div>
-</div></section>
-<section><div class="wrap">{lst}
-<p style="margin-top:24px"><small>{a['privnote']}</small> · <a href="/api/sair?l={L}">{a['out']}</a></p>
+  <h2>{a['other_h']}</h2><ul class="passos">{other}</ul>
 </div></section>'''
-    return page(L,a['area_title'],a['area_p'],body,a['path']+'area/',2).replace('<head>','<head>\n<meta name="robots" content="noindex">',1)
+    return page(L,a['title'],a['p'],body,a['path'],1)
 
 for L in ('pt','en'):
     base = OUT if L=='pt' else OUT+'/en'
@@ -610,10 +568,7 @@ for L in ('pt','en'):
     open(ap+'index.html','w').write(about(L))
     rp=OUT+T[L]['rep_path']; os.makedirs(rp,exist_ok=True)
     open(rp+'index.html','w').write(report(L))
-    pp=OUT+AP[L]['path']; os.makedirs(pp+'area',exist_ok=True)
+    pp=OUT+AP[L]['path']; os.makedirs(pp,exist_ok=True)
     open(pp+'index.html','w',encoding='utf-8').write(apoiantes(L))
-    open(pp+'area/index.html','w',encoding='utf-8').write(apoiantes_area(L))
-import json as _json
-open(str(pathlib.Path(OUT).parent/'src'/'privado.json'),'w').write(_json.dumps({'repo':PRIV_REPO,'items':{x['id']:{'tag':x['tag'],'asset':x['asset']} for x in PRIVADO}},indent=1))
 open(OUT+'/404.html','w').write(page('pt','Página não encontrada','',f'<section><div class="wrap"><h2>404</h2><p>Esta página não existe. <a href="/">Voltar ao início</a> · <a href="/en/">Back to home</a></p></div></section>','/',0))
 print('ok')

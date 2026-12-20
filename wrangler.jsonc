@@ -7,10 +7,9 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/api/*", "/apoiantes/area", "/apoiantes/area/*", "/en/supporters/area", "/en/supporters/area/*"]
+    "run_worker_first": ["/api/*"]
   },
   // Bug/feedback form. The recipient is the REPORT_TO secret, set in the dashboard.
   "send_email": [{ "name": "EMAIL" }],
-  // Supporters area: secrets ACCESS_CODES ("Nome:codigo, ...") and GH_TOKEN (read-only, private repo).
   "observability": { "enabled": true }
 }
