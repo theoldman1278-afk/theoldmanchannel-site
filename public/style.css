@@ -127,3 +127,6 @@ footer a{color:#fff}
 .shorts a{display:block;text-decoration:none;color:var(--texto);font-size:.88rem}
 .shorts img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#ccc}
 .shorts span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px}
+.capa.capa-foto img{height:200px;width:100%;object-fit:cover}
+.mapa-topo{background-size:cover;background-position:center;padding:70px 0}
+.galeria-grande{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}

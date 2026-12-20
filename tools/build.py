@@ -3,6 +3,42 @@ import pathlib
 OUT=str(pathlib.Path(__file__).resolve().parent.parent / "public")
 YT='https://www.youtube.com/@The-Old-Man-Channel'
 DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.3.7/FS25_OldManChannel_Railway.zip'
+MAP_VER='1.4.0'; MAP_SIZE='1,0 GB'; MAP_DATE='20/12/2026'
+MAP_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/barroca-v1.4.0/FS25_BarrocaDoZezere.zip'
+MAP={
+'pt':dict(name='Barroca do Zêzere', title='Barroca do Zêzere — mapa 4x para FS25 | The Old Man Channel',
+  short='Mapa 4x da aldeia da Barroca do Zêzere (Fundão), com rio, açude, comboios e uma mina de volfrâmio.',
+  lead='Mapa 4x inspirado na aldeia real da Barroca do Zêzere (Fundão, Portugal): o rio Zêzere, o açude, duas linhas de comboio e uma mina de volfrâmio. Os comboios do mod Old Man Channel Railway já vêm incluídos.',
+  feats=[('Uma aldeia real','Inspirada na Barroca do Zêzere, com a estátua do Anjo da Guarda reconstruída a partir de fotografias do monumento verdadeiro e o brasão da freguesia.'),
+   ('Rio Zêzere e açude','O rio atravessa o mapa, com açude, pontes e viadutos de pedra.'),
+   ('Duas linhas de comboio','Linhas com agulhas, garagem e estação. Conduz tu os comboios, com engates automáticos e o peso real da carga.'),
+   ('Comboios incluídos','O mod Old Man Channel Railway já vem dentro do mapa: 6 locomotivas, 9 vagões, posto de combustível, oficina e lavagem.'),
+   ('Mina de volfrâmio','Mina, lavaria e cais, com carregamento automático do minério nos vagões.'),
+   ('Mapa 4x','Muito espaço para campos, florestas e caminhos, com texturas extra de calçadas, seixos e chão de floresta.')],
+  req_h='O que precisas', req=['Farming Simulator 25 para PC (Windows/Mac).','O mod <b>PlanET BGA Modular</b>, que é obrigatório. Descarrega-o grátis no ModHub, dentro do jogo.'],
+  warn='Não uses o mod Old Man Channel Railway (nem o Lizard Railway Pack) com este mapa: os comboios já vêm incluídos e os dois juntos dão conflito.',
+  inst=['Descarrega o ficheiro <code>FS25_BarrocaDoZezere.zip</code> (1,0 GB). Não o descompactes.','Copia o .zip para <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>, junto com o PlanET BGA Modular.','Abre o jogo, começa uma carreira nova e escolhe o mapa <b>Barroca do Zêzere</b>.'],
+  soon='A aldeia ainda vai ser melhorada com base em fotografias novas. Vai haver atualizações.',
+  cred_h='Créditos', cred=['Brasão da freguesia de Barroca: Sérgio Horta, Wikimedia Commons, licença CC BY-SA 3.0 (fundo recortado e convertido em textura).','Abetos: árvores da GIANTS Software (Silverrun Forest), tal como estão no mapa do ModHub "Deadwood The Next Chapter" de Poorboy Modding e Bruce\'s Gaming.','Texturas de terreno: "Empty Template Maps Multifruit Pack" de [Weekend Farmers], com T4xs, WestpfalzModding, PfalzAgrar, RC3D Toni, SirJoki, [HTM]hhoottee_TV e Farming Agency.'],
+  gal_h='Imagens', g1='O mapa no PDA', g2='Barroca do Zêzere',
+  vers=[('1.4.0','Primeira versão pública, com o mod de comboios 1.2.3.9 incluído (posto de combustível, oficina e lavagem).')]),
+'en':dict(name='Barroca do Zêzere', title='Barroca do Zêzere — FS25 4x map | The Old Man Channel',
+  short='4x map of the village of Barroca do Zêzere (Portugal), with a river, a weir, trains and a tungsten mine.',
+  lead='A 4x map based on the real village of Barroca do Zêzere (Fundão, Portugal): the Zêzere river, the weir, two railway lines and a tungsten mine. The trains from the Old Man Channel Railway mod are built in.',
+  feats=[('A real village','Based on Barroca do Zêzere, with the Guardian Angel statue rebuilt from photos of the real monument, and the parish coat of arms.'),
+   ('Zêzere river and weir','The river crosses the map, with a weir, bridges and stone viaducts.'),
+   ('Two railway lines','Lines with switches, an engine shed and a station. You drive the trains yourself, with automatic couplers and real load weight.'),
+   ('Trains built in','The Old Man Channel Railway mod comes inside the map: 6 locomotives, 9 wagons, fuel station, workshop and train wash.'),
+   ('Tungsten mine','Mine, ore washing plant and loading dock, with automatic ore loading into the wagons.'),
+   ('4x map','Plenty of room for fields, forests and tracks, with extra ground textures for cobblestones, pebbles and forest floor.')],
+  req_h='What you need', req=['Farming Simulator 25 for PC (Windows/Mac).','The <b>PlanET BGA Modular</b> mod, which is required. Get it free from the in-game ModHub.'],
+  warn='Do not enable the Old Man Channel Railway mod (or the Lizard Railway Pack) with this map: the trains are already built in and the two together conflict.',
+  inst=['Download <code>FS25_BarrocaDoZezere.zip</code> (1.0 GB). Do not unzip it.','Copy the .zip into <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>, together with PlanET BGA Modular.','Start the game, begin a new career and pick the <b>Barroca do Zêzere</b> map.'],
+  soon='The village will still be improved using new photos. Updates will follow.',
+  cred_h='Credits', cred=['Coat of arms of the parish of Barroca: Sérgio Horta, Wikimedia Commons, CC BY-SA 3.0 license (background removed, converted to a texture).','Spruce trees: GIANTS Software trees (Silverrun Forest), as included in the ModHub map "Deadwood The Next Chapter" by Poorboy Modding and Bruce\'s Gaming.','Terrain textures: "Empty Template Maps Multifruit Pack" by [Weekend Farmers], with T4xs, WestpfalzModding, PfalzAgrar, RC3D Toni, SirJoki, [HTM]hhoottee_TV and Farming Agency.'],
+  gal_h='Pictures', g1='The map on the PDA', g2='Barroca do Zêzere',
+  vers=[('1.4.0','First public release, with the 1.2.3.9 train mod built in (fuel station, workshop and train wash).')]),
+}
 VER='1.2.3.7'; SIZE='281 MB'; DATE='19/12/2026'
 
 BARROCA_TAG='barroca-v1.0.0.0'; BARROCA_VER='1.0.0.0'; BARROCA_DATE='19/12/2026'
@@ -44,7 +80,7 @@ T={
   w_h='Bem-vindo à quinta do Old Man', w_p='Vídeos de Farming Simulator 25 e mods feitos à mão, testados no jogo. Puxa uma cadeira e fica à vontade.',
   w_b1='Ver os mods', w_b2='Subscrever no YouTube',
   vid_h='Último vídeo', vid_p='Os vídeos mais recentes do canal, sempre atualizados.', vid_btn='▶ Ver o último vídeo', vid_note='O vídeo só carrega do YouTube quando carregas no botão.', vid_all='Todos os vídeos no YouTube →', shorts_h='Shorts recentes', vid_fail='Ver os vídeos no YouTube',
-  feat_h2='Mod em destaque', feat_btn='Ver o mod',
+  feat_h2='Em destaque', feat_btn='Ver o mod',
   tiles=[('🚂','Mods grátis','Todos os mods são gratuitos e testados no jogo, para PC.','mods'),('▶','Vídeos','Construções, testes e séries no canal do YouTube.','yt'),('🐞','Bugs e ideias','Encontraste um problema? Diz-me pelo formulário.','rep')],
   rail_name='Old Man Channel — Caminho de Ferro',
   rail_short='Constrói a tua própria linha de comboio, com 6 locomotivas, 9 vagões, agulhas, garagens, lavagem e oficina.',
@@ -115,7 +151,7 @@ T={
   w_h="Welcome to the Old Man's farm", w_p='Farming Simulator 25 videos and hand-made mods, tested in game. Pull up a chair and make yourself at home.',
   w_b1='See the mods', w_b2='Subscribe on YouTube',
   vid_h='Latest video', vid_p="The channel's newest videos, always up to date.", vid_btn='▶ Watch the latest video', vid_note='The video only loads from YouTube when you press the button.', vid_all='All videos on YouTube →', shorts_h='Latest Shorts', vid_fail='Watch the videos on YouTube',
-  feat_h2='Featured mod', feat_btn='See the mod',
+  feat_h2='Featured', feat_btn='See the mod',
   tiles=[('🚂','Free mods','Every mod is free and tested in game, for PC.','mods'),('▶','Videos','Builds, tests and series on the YouTube channel.','yt'),('🐞','Bugs and ideas','Found a problem? Tell me through the form.','rep')],
   rail_name='Old Man Channel Railway',
   rail_short='Build your own railway, with 6 locomotives, 9 wagons, switches, engine sheds, train wash and workshop.',
@@ -207,7 +243,13 @@ def page(L, title, desc, body, path, depth):
 '''
 
 def mod_cards(t,r):
+    m=MAP['pt' if r=='/' else 'en']
     return f'''<div class="grelha">
+    <a class="cartao" href="{r}mods/barroca-do-zezere/">
+      <div class="capa capa-foto"><img src="/img/barroca/barroca_hero.webp" alt="" width="400" height="200"></div>
+      <div class="corpo"><h3>{m['name']}</h3><p>{m['short']}</p>
+      <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">{'Mapa' if r=='/' else 'Map'} 4x</span><span class="etiqueta">PC</span><span class="etiqueta">v{MAP_VER}</span></div></div>
+    </a>
     <a class="cartao" href="{r}mods/railway/">
       <div class="capa"><img src="/img/railway/loco1969.webp" alt="" width="200" height="200"></div>
       <div class="corpo"><h3>{t['rail_name']}</h3><p>{t['rail_short']}</p>
@@ -254,13 +296,13 @@ def home(L):
   <div class="shorts" id="shorts"></div>
 </div></section>
 <section><div class="wrap destaque">
-  <img src="/img/railway/loco1995.webp" alt="" width="420" height="420" loading="lazy">
+  <img src="/img/barroca/barroca_hero.webp" alt="" width="420" height="203" loading="lazy" style="border-radius:var(--raio)">
   <div>
     <span class="etiqueta">{t['feat_h2']}</span>
-    <h2 style="margin-top:10px">{t['rail_name']}</h2>
-    <p>{t['rail_short']}</p>
-    <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">PC</span><span class="etiqueta">v{VER}</span><span class="etiqueta">MP</span></div>
-    <p style="margin-top:20px"><a class="btn" href="{r}mods/railway/">{t['feat_btn']}</a></p>
+    <h2 style="margin-top:10px">{MAP[L]['name']}</h2>
+    <p>{MAP[L]['short']}</p>
+    <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">4x</span><span class="etiqueta">PC</span><span class="etiqueta">v{MAP_VER}</span></div>
+    <p style="margin-top:20px"><a class="btn" href="{r}mods/barroca-do-zezere/">{t['feat_btn']}</a> <a class="btn sec" style="color:var(--verde);border-color:var(--verde)" href="{r}mods/railway/">{t['rail_name']}</a></p>
   </div>
 </div></section>
 <section class="alt"><div class="wrap">
@@ -321,7 +363,7 @@ def report(L):
   <input type="hidden" name="lang" value="{L}"><input type="hidden" name="t0" id="t0">
   <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
   <div class="linha">
-    <label>{r['mod']}<select name="mod"><option>Old Man Channel Railway</option><option>{T[L]['bar_name']}</option><option>{r['other']}</option></select></label>
+    <label>{r['mod']}<select name="mod"><option>Old Man Channel Railway</option><option>Barroca do Zêzere</option><option>{T[L]['bar_name']}</option><option>{r['other']}</option></select></label>
     <label>{r['ver']}<input name="version" value="{VER}" maxlength="40"></label>
     <label>{r['kind']}<select name="kind">{kinds}</select></label>
   </div>
@@ -351,6 +393,51 @@ catch(_){{e.textContent=M.err;e.className='erro'}}
 b.disabled=false;b.textContent=M.send}});}})();
 </script>'''
     return page(L,r['title'],r['p'],body,t['rep_path'],1)
+
+def mapa_barroca(L):
+    t=T[L]; r=t['root']; m=MAP[L]
+    feats=''.join(f'<li><h3>{a}</h3>{b}</li>' for a,b in m['feats'])
+    req=''.join(f'<li>{x}</li>' for x in m['req'])
+    inst=''.join(f'<li>{x}</li>' for x in m['inst'])
+    cred=''.join(f'<li>{x}</li>' for x in m['cred'])
+    vers=''.join(f'<details{" open" if i==0 else ""}><summary>v{v}</summary><p>{d}</p></details>' for i,(v,d) in enumerate(m['vers']))
+    body=f'''<section class="mod-topo mapa-topo" style="background-image:linear-gradient(90deg,#123520f2 0%,#123520cc 45%,#12352033 100%),url(/img/barroca/barroca_hero.webp)"><div class="wrap" style="grid-template-columns:1fr">
+  <div style="max-width:640px">
+    <a href="{r}mods/" style="color:#dfe9da">{t['back']}</a>
+    <h1>{m['name']}</h1>
+    <p>{m['lead']}</p>
+    <div class="info"><span>{t['i_ver']}: <b>{MAP_VER}</b></span><span>{t['i_size']}: <b>{MAP_SIZE}</b></span><span>{t['i_date']}: <b>{MAP_DATE}</b></span><span>{t['i_plat']}: <b>{t['plat']}</b></span></div>
+    <a id="download" class="btn grande" href="{MAP_DL}">⬇ {t['dl_b']}</a>
+    <p style="font-size:.9rem;margin-top:10px">{t['dl_note']}</p>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <h2>{t['feat_h']}</h2>
+  <ul class="lista">{feats}</ul>
+  <p class="aviso" style="margin-top:22px">{m['soon']}</p>
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2>{m['gal_h']}</h2>
+  <div class="galeria galeria-grande">
+    <figure><img src="/img/barroca/barroca_pda.webp" alt="{m['g1']}" loading="lazy" width="1200" height="1200"><figcaption>{m['g1']}</figcaption></figure>
+    <figure><img src="/img/barroca/barroca_preview.webp" alt="{m['g2']}" loading="lazy" width="1024" height="1024"><figcaption>{m['g2']}</figcaption></figure>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <h2>{m['req_h']}</h2>
+  <ul>{req}</ul>
+  <p class="aviso">{m['warn']}</p>
+  <h2 style="margin-top:36px">{t['inst_h']}</h2>
+  <ol class="passos">{inst}</ol>
+  <p style="margin-top:22px"><b>{t['bug_cta']}</b> <a href="{t['rep_path']}">{t['bug_btn']} →</a></p>
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2>{t['ver_h']}</h2>
+  <div class="versoes">{vers}</div>
+  <h2 style="margin-top:36px">{m['cred_h']}</h2>
+  <ul>{cred}</ul>
+</div></section>'''
+    return page(L,m['title'],m['short'],body,r+'mods/barroca-do-zezere/',2)
 
 def railway(L):
     t=T[L]; r=t['root']
@@ -427,6 +514,8 @@ for L in ('pt','en'):
     open(base+'/index.html','w').write(home(L))
     open(base+'/mods/index.html','w').write(mods_index(L))
     open(base+'/mods/railway/index.html','w').write(railway(L))
+    os.makedirs(base+'/mods/barroca-do-zezere',exist_ok=True)
+    open(base+'/mods/barroca-do-zezere/index.html','w',encoding='utf-8').write(mapa_barroca(L))
     os.makedirs(base+'/mods/barroca',exist_ok=True)
     open(base+'/mods/barroca/index.html','w',encoding='utf-8').write(barroca(L))
     ap=OUT+T[L]['about_path']; os.makedirs(ap,exist_ok=True)
