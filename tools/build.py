@@ -4,7 +4,7 @@ OUT=str(pathlib.Path(__file__).resolve().parent.parent / "public")
 YT='https://www.youtube.com/@The-Old-Man-Channel'
 # Ko-fi page of the channel (empty = button shows 'em breve')
 KOFI='https://ko-fi.com/theoldmanchannel'
-DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.8/FS25_OldManChannel_Railway.zip'
+DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.11/FS25_OldManChannel_Railway.zip'
 MAP_VER='1.4.0'; MAP_SIZE='1,0 GB'; MAP_DATE='20/12/2026'
 MAP_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/barroca-v1.4.0/FS25_BarrocaDoZezere.zip'
 MAP={
@@ -51,7 +51,7 @@ MAP={
   gal_h='Pictures', g1='The map on the PDA', g2='Barroca do Zêzere',
   vers=[('1.4.0','First public release, with the 1.2.3.9 train mod built in (fuel station, workshop and train wash).')]),
 }
-VER='1.2.4.8'; SIZE='282 MB'; DATE='20/12/2026'
+VER='1.2.4.11'; SIZE='282 MB'; DATE='20/12/2026'
 
 BARROCA_TAG='barroca-v1.0.0.0'; BARROCA_VER='1.0.0.0'; BARROCA_DATE='19/12/2026'
 BARROCA=[
@@ -124,7 +124,8 @@ T={
         'Abre o jogo, ativa o mod ao carregar o teu save e começa a construir em <b>Construção &gt; Caminho de ferro</b>.'],
   warn='Não uses este mod ao mesmo tempo que a versão do ModHub (Lizard Railway Pack). Escolhe só uma.',
   ver_h='Histórico de versões',
-  vers=[('1.2.4.8','O vagão-cisterna de leite também passou a usar uma categoria própria (LC_TANKWAGONMILK), para que mapas lhe possam juntar líquidos novos, como o vinho do Reserva Especial.'),
+  vers=[('1.2.4.11','Cancelas avulsas para pores nas tuas passagens de nível: quando o comboio passa, fecham e o trânsito para. Os carros esperam numa zona curta junto à cancela.'),
+        ('1.2.4.8','O vagão-cisterna de leite também passou a usar uma categoria própria (LC_TANKWAGONMILK), para que mapas lhe possam juntar líquidos novos, como o vinho do Reserva Especial.'),
         ('1.2.4.7','A lista de cargas do vagão de lascas passou a ser uma categoria própria (LC_CHIPSWAGON), para que mapas e outros mods lhe possam juntar produtos novos sem mexer neste mod.'),
         ('1.2.4.6','O monte de minério nos vagões de minério voltou a ficar certo e o vagão de lascas aceita outra vez as mesmas cargas de antes.'),
         ('1.2.4.4','A carga dos vagões fica guardada no save (antes perdia-se ao sair e voltar a entrar). Da 1.2.4.3: os vagões de minério levam também minério de ferro, concentrado de ferro e minério de ouro.'),
@@ -199,7 +200,8 @@ T={
         'Start the game, enable the mod when loading your save and start building in <b>Construction &gt; Railway</b>.'],
   warn='Do not use this mod together with the ModHub version (Lizard Railway Pack). Pick only one.',
   ver_h='Version history',
-  vers=[('1.2.4.8','The milk tank wagon now also uses a category of its own (LC_TANKWAGONMILK), so maps can add new liquids to it, such as the wine of the Reserva Especial.'),
+  vers=[('1.2.4.11','Standalone level-crossing gates for your own crossings: they close when a train passes and road traffic stops, with cars waiting in a short zone by the gate.'),
+        ('1.2.4.8','The milk tank wagon now also uses a category of its own (LC_TANKWAGONMILK), so maps can add new liquids to it, such as the wine of the Reserva Especial.'),
         ('1.2.4.7','The chips wagon cargo list is now a category of its own (LC_CHIPSWAGON), so maps and other mods can add new products to it without touching this mod.'),
         ('1.2.4.6','The ore heap on the ore wagons looks right again and the chips wagon accepts the same loads as before.'),
         ('1.2.4.4','Wagon loads are now kept in the save (they were lost when leaving and loading again). From 1.2.4.3: ore wagons also carry iron ore, iron concentrate and gold ore.'),
@@ -434,10 +436,10 @@ RES['pt'].update(name='Barroca do Zêzere Reserva Especial', title='Barroca do Z
     ('Medronhal','Medronheiros em filas, com apanha de outubro a dezembro, a Braud 9090X Medronho e o reboque EDK 650 Medronho. Os silos e o vagão de lascas aceitam medronho.'),
     ('Vinho','Receita de vinho na fábrica de sumos. Vende-se na Cooperativa e no Entreposto Sul.'),
     ('Destilaria (opcional)','Com o mod Destilaria da Serra, o medronho vira aguardente em garrafões.')]+[f for f in MAP['pt']['feats'] if f[0] not in ('Comboios incluídos','Duas linhas de comboio')],
-  req=['<b>Old Man Channel — Caminho de Ferro</b> (1.2.4.8 ou mais recente), deste site.','<b>PlanET BGA Modular</b>, do ModHub.','Opcional: <b>Destilaria da Serra</b>, deste site.'],
+  req=['<b>Old Man Channel — Caminho de Ferro</b> (1.2.4.9 ou mais recente), deste site.','<b>PlanET BGA Modular</b>, do ModHub.','Opcional: <b>Destilaria da Serra</b>, deste site.'],
   warn='Ao contrário do mapa normal, este precisa do mod de comboios ativo. Não uses os dois mapas Barroca no mesmo save.',
   inst=['Descarrega <code>FS25_BarrocaDoZezerePrivado.zip</code> (736 MB) e o mod de comboios. Não os descompactes.','Copia os .zip para <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>, junto com o PlanET BGA Modular.','Começa uma carreira nova, escolhe <b>Barroca do Zêzere Reserva Especial</b> e ativa o mod de comboios.'],
-  vers=[('1.4.0','Primeira versão no site: linhas com as peças do mod de comboios, medronhal, vinho e garagem com porta única.')])
+  vers=[('1.4.0','Primeira versão no site: linhas com as peças do mod de comboios, medronhal, vinho e garagem com porta única. Atualizado a 20/12: junções repostas, passagens de nível corrigidas, cancelas e muro da loja aberto (precisa do comboio 1.2.4.9 ou mais recente).')])
 RES['en'].update(name='Barroca do Zêzere Reserva Especial', title='Barroca do Zêzere Reserva Especial — FS25 4x map | The Old Man Channel',
   short='Barroca do Zêzere with everything: train-mod tracks, level crossings with gates, a strawberry tree orchard and wine.',
   lead='The "special reserve" bottling of Barroca do Zêzere: the same valley, but with the lines built from the train mod pieces, level crossings with gates and signals, a strawberry tree (medronho) orchard to harvest and wine at the juice factory.',
@@ -445,10 +447,10 @@ RES['en'].update(name='Barroca do Zêzere Reserva Especial', title='Barroca do Z
     ('Medronho orchard','Strawberry trees in rows, harvested October to December, with the Braud 9090X Medronho and the EDK 650 Medronho trailer. Silos and the chips wagon take the fruit.'),
     ('Wine','Wine recipe at the juice factory. Sells at the Cooperativa and Entreposto Sul.'),
     ('Distillery (optional)','With the Destilaria da Serra mod, the fruit becomes medronho brandy in demijohns.')]+[f for f in MAP['en']['feats'] if not f[0].lower().startswith(('trains','two railway','two train'))],
-  req=['<b>Old Man Channel Railway</b> (1.2.4.8 or newer), from this site.','<b>PlanET BGA Modular</b>, from ModHub.','Optional: <b>Destilaria da Serra</b>, from this site.'],
+  req=['<b>Old Man Channel Railway</b> (1.2.4.9 or newer), from this site.','<b>PlanET BGA Modular</b>, from ModHub.','Optional: <b>Destilaria da Serra</b>, from this site.'],
   warn='Unlike the regular map, this one needs the train mod enabled. Do not use both Barroca maps in the same save.',
   inst=['Download <code>FS25_BarrocaDoZezerePrivado.zip</code> (736 MB) and the train mod. Do not unzip them.','Copy the .zip files into <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>, together with PlanET BGA Modular.','Start a new career, pick <b>Barroca do Zêzere Reserva Especial</b> and enable the train mod.'],
-  vers=[('1.4.0','First release on the site: lines built from the train mod pieces, medronho orchard, wine and single-door garage.')])
+  vers=[('1.4.0','First release on the site: lines built from the train mod pieces, medronho orchard, wine and single-door garage. Updated 20/12: junctions restored, level crossings fixed, gates and open shop wall (needs train mod 1.2.4.9 or newer).')])
 
 # ---- Barroca do Zêzere 16x ----
 X16_VER='1.4.0'; X16_SIZE='900 MB'; X16_DATE='20/12/2026'; X16_LIVE=True
@@ -459,13 +461,13 @@ X16['pt'].update(name='Barroca do Zêzere 16x', title='Barroca do Zêzere 16x �
   lead='A Barroca do Zêzere num mapa 16x: o vale, a aldeia e as linhas de comboio do Reserva Especial, com o medronhal e o vinho, rodeados de muito terreno bravio de mato e erva, como a zona abandonada. Ideal para começar do zero.',
   warn='Precisa do mod de comboios ativo e de um <b>jogo novo</b> (não carregues um save do mapa 4x). Versão nova: se encontrares algum problema, diz-me pelo formulário.',
   inst=['Descarrega <code>FS25_BarrocaDoZezere16x.zip</code> (900 MB) e o mod de comboios. Não os descompactes.','Copia os .zip para <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>, junto com o PlanET BGA Modular.','Começa uma carreira nova, escolhe <b>Barroca do Zêzere 16x</b> e ativa o mod de comboios.'],
-  vers=[('1.4.0','Primeira versão no site: a Barroca num mapa 16x, com medronhal, vinho e as linhas do mod de comboios.')])
+  vers=[('1.4.0','Primeira versão no site: a Barroca num mapa 16x, com medronhal, vinho e as linhas do mod de comboios. Atualizado a 20/12: junções repostas, passagens de nível corrigidas, cancelas e muro da loja aberto (precisa do comboio 1.2.4.9 ou mais recente).')])
 X16['en'].update(name='Barroca do Zêzere 16x', title='Barroca do Zêzere 16x — FS25 16x map | The Old Man Channel',
   short='Barroca do Zêzere on a 16x map, with a strawberry tree orchard and wine, and plenty of wild land around to start from scratch.',
   lead='Barroca do Zêzere on a 16x map: the valley, the village and the railway lines of the Reserva Especial, with the medronho orchard and wine, surrounded by lots of wild scrub and grassland, like the abandoned zone. Ideal to start from scratch.',
   warn='Needs the train mod enabled and a <b>new game</b> (do not load a save from the 4x map). New release: if you find a problem, tell me through the form.',
   inst=['Download <code>FS25_BarrocaDoZezere16x.zip</code> (900 MB) and the train mod. Do not unzip them.','Copy the .zip files into <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>, together with PlanET BGA Modular.','Start a new career, pick <b>Barroca do Zêzere 16x</b> and enable the train mod.'],
-  vers=[('1.4.0','First release on the site: Barroca on a 16x map, with medronho orchard, wine and the train mod lines.')])
+  vers=[('1.4.0','First release on the site: Barroca on a 16x map, with medronho orchard, wine and the train mod lines. Updated 20/12: junctions restored, level crossings fixed, gates and open shop wall (needs train mod 1.2.4.9 or newer).')])
 for _L in ('pt','en'):
     X16[_L]['feats']=[(('Mapa 16x','Quatro vezes a área do mapa normal, com a Barroca no meio e muito terreno bravio à volta.') if _L=='pt' else ('16x map','Four times the area of the regular map, with Barroca in the middle and lots of wild land around.'))]+[f for f in X16[_L]['feats'] if f[0] not in ('Mapa 4x','4x map')]
 
