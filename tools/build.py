@@ -419,7 +419,7 @@ b.disabled=false;b.textContent=M.send}});}})();
 
 # ---- Barroca do Zêzere Reserva Especial (the "private" 4x, public on the site since 20/12) ----
 import copy as _copy
-RES_VER='1.4.0'; RES_SIZE='736 MB'; RES_DATE='20/12/2026'; RES_LIVE=False
+RES_VER='1.4.0'; RES_SIZE='736 MB'; RES_DATE='20/12/2026'; RES_LIVE=True
 RES_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/reserva-v1.4.0/FS25_BarrocaDoZezerePrivado.zip'
 RES=_copy.deepcopy(MAP)
 RES['pt'].update(name='Barroca do Zêzere Reserva Especial', title='Barroca do Zêzere Reserva Especial — mapa 4x para FS25 | The Old Man Channel',
@@ -588,6 +588,7 @@ PACKS=[
   en=dict(name='Destilaria da Serra', short='The old schist olive mill turned into a distillery: malt whisky and medronho brandy.',
     lead='The old schist olive mill turned into a distillery. Two copper stills make malt whisky (barley, water and woodchips for the furnace) and a traditional still makes medronho (strawberry tree) brandy. Whisky comes out on pallets of 4 oak barrels and the brandy on pallets of 40 five-litre demijohns. If your map does not grow the fruit, the fruit pallet can be bought in the shop.',
     req='No other mods needed.'),
+  gal=[('destilaria','A destilaria e o alpendre dos alambiques','The distillery and the stills porch'),('garrafao','Palete de 40 garrafões de aguardente','Pallet of 40 brandy demijohns')],
   items=[('FS25_Barroca_Destilaria','destilaria','Destilaria da Serra','Destilaria da Serra','20 MB','Descarga da cevada, estilha e medronho na moega coberta, água nas torneiras do depósito, paletes no estrado.','Barley, woodchips and fruit go into the covered pit, water into the tank taps, pallets onto the pad.')]),
  dict(slug='pecas-da-linha', tag='linha-v1.0.0.0', ver='1.0.0.0', date='20/12/2026', img='linha', hero='tremonha',
   pt=dict(name='Barroca Peças da Linha', short='Tremonha de carga, moega entre os carris e cais de paletes para ligar qualquer produção ao comboio.',
@@ -599,7 +600,7 @@ PACKS=[
   gal=[('tremonha','Tremonha de carga do comboio','Train loading hopper'),('moega','Moega de descarga entre os carris','Unloading pit between the rails'),('cais','Cais de paletes','Pallet dock'),('torneiras','Torneiras da linha','Track-side taps')],
   items=[('FS25_Barroca_Linha','tremonha','Barroca Peças da Linha','Barroca Track Pieces','17 MB','Um mod com as 4 peças: tremonha de carga, moega de descarga, cais de paletes e torneiras da linha.','One mod with the 4 pieces: loading hopper, unloading pit, pallet dock and track-side taps.')]),
 ]
-PACK_LIVE={'minas-da-barroca','pecas-da-linha'}
+PACK_LIVE={'minas-da-barroca','pecas-da-linha','destilaria-da-serra'}
 
 def pacote(L,P):
     t=T[L]; r=t['root']; d=P[L]
