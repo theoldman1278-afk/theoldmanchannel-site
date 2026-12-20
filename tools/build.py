@@ -4,7 +4,7 @@ OUT=str(pathlib.Path(__file__).resolve().parent.parent / "public")
 YT='https://www.youtube.com/@The-Old-Man-Channel'
 # Ko-fi page of the channel (empty = button shows 'em breve')
 KOFI='https://ko-fi.com/theoldmanchannel'
-DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.11/FS25_OldManChannel_Railway.zip'
+DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.14/FS25_OldManChannel_Railway.zip'
 MAP_VER='1.4.0'; MAP_SIZE='1,0 GB'; MAP_DATE='20/12/2026'
 MAP_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/barroca-v1.4.0/FS25_BarrocaDoZezere.zip'
 MAP={
@@ -28,7 +28,7 @@ MAP={
   soon='A aldeia ainda vai ser melhorada com base em fotografias novas. Vai haver atualizações.',
   cred_h='Créditos', cred=['Brasão da freguesia de Barroca: Sérgio Horta, Wikimedia Commons, licença CC BY-SA 3.0 (fundo recortado e convertido em textura).','Abetos: árvores da GIANTS Software (Silverrun Forest), tal como estão no mapa do ModHub "Deadwood The Next Chapter" de Poorboy Modding e Bruce\'s Gaming.','Texturas de terreno: "Empty Template Maps Multifruit Pack" de [Weekend Farmers], com T4xs, WestpfalzModding, PfalzAgrar, RC3D Toni, SirJoki, [HTM]hhoottee_TV e Farming Agency.'],
   gal_h='Imagens', g1='O mapa no PDA', g2='Barroca do Zêzere',
-  vers=[('1.4.0','Primeira versão pública, com o mod de comboios incluído (posto de combustível, oficina e lavagem). Atualizado a 20/12: mod de comboios 1.2.4.11 incluído, cancelas nas passagens de nível que faltavam e muro da loja aberto. Começa um jogo novo.')]),
+  vers=[('1.4.0','Primeira versão pública, com o mod de comboios incluído (posto de combustível, oficina e lavagem). Atualizado a 20/12: mod de comboios 1.2.4.14 incluído (locomotiva 1942), cancelas nas passagens de nível que faltavam e muro da loja aberto. Começa um jogo novo.')]),
 'en':dict(name='Barroca do Zêzere', title='Barroca do Zêzere — FS25 4x map | The Old Man Channel',
   short='4x map of the village of Barroca do Zêzere (Portugal), with a river, a weir, trains and a tungsten mine.',
   lead='A 4x map based on the real village of Barroca do Zêzere (Fundão, Portugal): the Zêzere river, the weir, two railway lines and a tungsten mine. The trains from the Old Man Channel Railway mod are built in.',
@@ -49,9 +49,9 @@ MAP={
   soon='The village will still be improved using new photos. Updates will follow.',
   cred_h='Credits', cred=['Coat of arms of the parish of Barroca: Sérgio Horta, Wikimedia Commons, CC BY-SA 3.0 license (background removed, converted to a texture).','Spruce trees: GIANTS Software trees (Silverrun Forest), as included in the ModHub map "Deadwood The Next Chapter" by Poorboy Modding and Bruce\'s Gaming.','Terrain textures: "Empty Template Maps Multifruit Pack" by [Weekend Farmers], with T4xs, WestpfalzModding, PfalzAgrar, RC3D Toni, SirJoki, [HTM]hhoottee_TV and Farming Agency.'],
   gal_h='Pictures', g1='The map on the PDA', g2='Barroca do Zêzere',
-  vers=[('1.4.0','First public release, with the train mod built in (fuel station, workshop and train wash). Updated 20/12: train mod 1.2.4.11 built in, gates on the remaining level crossings and open shop wall. Start a new game.')]),
+  vers=[('1.4.0','First public release, with the train mod built in (fuel station, workshop and train wash). Updated 20/12: train mod 1.2.4.14 built in (1942 locomotive), gates on the remaining level crossings and open shop wall. Start a new game.')]),
 }
-VER='1.2.4.11'; SIZE='282 MB'; DATE='20/12/2026'
+VER='1.2.4.14'; SIZE='282 MB'; DATE='20/12/2026'
 
 BARROCA_TAG='barroca-v1.0.0.0'; BARROCA_VER='1.0.0.0'; BARROCA_DATE='19/12/2026'
 BARROCA=[
@@ -124,7 +124,8 @@ T={
         'Abre o jogo, ativa o mod ao carregar o teu save e começa a construir em <b>Construção &gt; Caminho de ferro</b>.'],
   warn='Não uses este mod ao mesmo tempo que a versão do ModHub (Lizard Railway Pack). Escolhe só uma.',
   ver_h='Histórico de versões',
-  vers=[('1.2.4.11','Cancelas avulsas para pores nas tuas passagens de nível: quando o comboio passa, fecham e o trânsito para. Os carros esperam numa zona curta junto à cancela.'),
+  vers=[('1.2.4.14','A locomotiva de manobras passa a chamar-se 1942 (antes 1940), com imagem nova na loja.'),
+        ('1.2.4.11','Cancelas avulsas para pores nas tuas passagens de nível: quando o comboio passa, fecham e o trânsito para. Os carros esperam numa zona curta junto à cancela.'),
         ('1.2.4.8','O vagão-cisterna de leite também passou a usar uma categoria própria (LC_TANKWAGONMILK), para que mapas lhe possam juntar líquidos novos, como o vinho do Reserva Especial.'),
         ('1.2.4.7','A lista de cargas do vagão de lascas passou a ser uma categoria própria (LC_CHIPSWAGON), para que mapas e outros mods lhe possam juntar produtos novos sem mexer neste mod.'),
         ('1.2.4.6','O monte de minério nos vagões de minério voltou a ficar certo e o vagão de lascas aceita outra vez as mesmas cargas de antes.'),
@@ -200,7 +201,8 @@ T={
         'Start the game, enable the mod when loading your save and start building in <b>Construction &gt; Railway</b>.'],
   warn='Do not use this mod together with the ModHub version (Lizard Railway Pack). Pick only one.',
   ver_h='Version history',
-  vers=[('1.2.4.11','Standalone level-crossing gates for your own crossings: they close when a train passes and road traffic stops, with cars waiting in a short zone by the gate.'),
+  vers=[('1.2.4.14','The shunting locomotive is now called 1942 (was 1940), with a new shop image.'),
+        ('1.2.4.11','Standalone level-crossing gates for your own crossings: they close when a train passes and road traffic stops, with cars waiting in a short zone by the gate.'),
         ('1.2.4.8','The milk tank wagon now also uses a category of its own (LC_TANKWAGONMILK), so maps can add new liquids to it, such as the wine of the Reserva Especial.'),
         ('1.2.4.7','The chips wagon cargo list is now a category of its own (LC_CHIPSWAGON), so maps and other mods can add new products to it without touching this mod.'),
         ('1.2.4.6','The ore heap on the ore wagons looks right again and the chips wagon accepts the same loads as before.'),
