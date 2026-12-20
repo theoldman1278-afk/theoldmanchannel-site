@@ -419,7 +419,7 @@ b.disabled=false;b.textContent=M.send}});}})();
 
 # ---- Barroca do Zêzere Reserva Especial (the "private" 4x, public on the site since 20/12) ----
 import copy as _copy
-RES_VER='1.4.0'; RES_SIZE='736 MB'; RES_DATE='20/12/2026'; RES_LIVE=True
+RES_VER='1.4.0'; RES_SIZE='736 MB'; RES_DATE='20/12/2026'; RES_LIVE=False
 RES_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/reserva-v1.4.0/FS25_BarrocaDoZezerePrivado.zip'
 RES=_copy.deepcopy(MAP)
 RES['pt'].update(name='Barroca do Zêzere Reserva Especial', title='Barroca do Zêzere Reserva Especial — mapa 4x para FS25 | The Old Man Channel',
@@ -591,14 +591,15 @@ PACKS=[
   items=[('FS25_Barroca_Destilaria','destilaria','Destilaria da Serra','Destilaria da Serra','20 MB','Descarga da cevada, estilha e medronho na moega coberta, água nas torneiras do depósito, paletes no estrado.','Barley, woodchips and fruit go into the covered pit, water into the tank taps, pallets onto the pad.')]),
  dict(slug='pecas-da-linha', tag='linha-v1.0.0.0', ver='1.0.0.0', date='20/12/2026', img='linha', hero='tremonha',
   pt=dict(name='Barroca Peças da Linha', short='Tremonha de carga, moega entre os carris e cais de paletes para ligar qualquer produção ao comboio.',
-    lead='Peças para pôr junto à via: uma tremonha que enche os vagões com o que produz a produção mais próxima, uma moega entre os carris que manda a carga para a produção mais próxima (só o que ela gasta) e um cais onde saem as paletes. Servem qualquer produção, do mapa, de mods ou do jogo base, até 300 m.',
+    lead='Peças para pôr junto à via: uma tremonha que enche os vagões com o que produz a produção mais próxima, uma moega entre os carris que manda a carga para a produção mais próxima (só o que ela gasta) um cais onde saem as paletes e as torneiras da linha. Servem qualquer produção, do mapa, de mods ou do jogo base, até 300 m.',
     req='Recomendado: <b>Old Man Channel — Caminho de Ferro</b>, para as peças encaixarem na via.'),
   en=dict(name='Barroca Track Pieces', short='Loading hopper, pit between the rails and pallet dock to link any production to the train.',
-    lead='Pieces to place by the track: a loading hopper that fills wagons with the output of your nearest production, a pit between the rails that sends the cargo to the nearest production (only what it uses) and a dock where the pallets come out. They work with any production, from the map, mods or the base game, up to 300 m away.',
+    lead='Pieces to place by the track: a loading hopper that fills wagons with the output of your nearest production, a pit between the rails that sends the cargo to the nearest production (only what it uses) a dock where the pallets come out, and track-side taps. They work with any production, from the map, mods or the base game, up to 300 m away.',
     req='Recommended: <b>Old Man Channel Railway</b>, so the pieces snap onto the track.'),
-  items=[('FS25_Barroca_Linha','tremonha','Barroca Peças da Linha','Barroca Track Pieces','17 MB','Um mod com as 3 peças: tremonha de carga, moega de descarga e cais de paletes.','One mod with the 3 pieces: loading hopper, unloading pit and pallet dock.')]),
+  gal=[('tremonha','Tremonha de carga do comboio','Train loading hopper'),('moega','Moega de descarga entre os carris','Unloading pit between the rails'),('cais','Cais de paletes','Pallet dock'),('torneiras','Torneiras da linha','Track-side taps')],
+  items=[('FS25_Barroca_Linha','tremonha','Barroca Peças da Linha','Barroca Track Pieces','17 MB','Um mod com as 4 peças: tremonha de carga, moega de descarga, cais de paletes e torneiras da linha.','One mod with the 4 pieces: loading hopper, unloading pit, pallet dock and track-side taps.')]),
 ]
-PACK_LIVE={'minas-da-barroca','destilaria-da-serra','pecas-da-linha'}  # slugs whose release exists; others are not built/listed yet
+PACK_LIVE={'minas-da-barroca','pecas-da-linha'}
 
 def pacote(L,P):
     t=T[L]; r=t['root']; d=P[L]
@@ -612,6 +613,8 @@ def pacote(L,P):
       <div class="etiquetas"><span class="etiqueta">v{P['ver']}</span><span class="etiqueta">{size}</span></div>
       <p style="margin-top:12px"><a class="btn" href="{base}{mod}.zip">⬇ {t['bar_dl']}</a></p></div>
     </div>'''
+    gal=''.join(f'<div class="cartao"><div class="capa"><img src="/img/{P["img"]}/{k}.webp" alt="{html.escape(a if L=="pt" else b)}" width="256" height="256" loading="lazy"></div><div class="corpo"><h3>{html.escape(a if L=="pt" else b)}</h3></div></div>' for k,a,b in P.get('gal',[]))
+    if gal: gal=f'<h2 style="margin-top:36px">{"As peças" if L=="pt" else "The pieces"}</h2><div class="grelha">{gal}</div>'
     inst=''.join(f'<li>{s}</li>' for s in t['bar_inst'][:2])+('<li>Ativa-os ao carregar o save.</li>' if L=='pt' else '<li>Enable them when loading your save.</li>')
     body=f'''<section class="mod-topo"><div class="wrap">
   <div>
@@ -623,7 +626,7 @@ def pacote(L,P):
   </div>
   <img src="/img/{P['img']}/{P['hero']}.webp" alt="" width="380" height="380">
 </div></section>
-<section><div class="wrap"><p class="aviso" style="margin-bottom:20px">{d['req']}</p><div class="grelha">{cards}</div></div></section>
+<section><div class="wrap"><p class="aviso" style="margin-bottom:20px">{d['req']}</p><div class="grelha">{cards}</div>{gal}</div></section>
 <section class="alt"><div class="wrap">
   <h2>{t['inst_h']}</h2>
   <ol class="passos">{inst}</ol>
