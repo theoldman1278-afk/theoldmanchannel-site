@@ -417,8 +417,37 @@ b.disabled=false;b.textContent=M.send}});}})();
 </script>'''
     return page(L,r['title'],r['p'],body,t['rep_path'],1)
 
-def mapa_barroca(L):
-    t=T[L]; r=t['root']; m=MAP[L]
+# ---- Barroca do Zêzere Reserva Especial (the "private" 4x, public on the site since 20/12) ----
+import copy as _copy
+RES_VER='1.4.0'; RES_SIZE='736 MB'; RES_DATE='20/12/2026'; RES_LIVE=True
+RES_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/reserva-v1.4.0/FS25_BarrocaDoZezerePrivado.zip'
+RES=_copy.deepcopy(MAP)
+RES['pt'].update(name='Barroca do Zêzere Reserva Especial', title='Barroca do Zêzere Reserva Especial — mapa 4x para FS25 | The Old Man Channel',
+  short='A Barroca do Zêzere com tudo: vias do mod de comboios, passagens de nível com cancelas, medronhal e vinho.',
+  lead='A versão "de garrafeira" da Barroca do Zêzere: o mesmo vale, mas com as linhas feitas com as peças do mod de comboios, passagens de nível com cancelas e semáforos, um medronhal para apanhar e vinho na fábrica de sumos.',
+  feats=[('Linhas do mod de comboios','Vias, agulhas, passagens de nível com cancelas e semáforos do Old Man Channel Railway, pontos de chamada e a garagem com porta única.'),
+    ('Medronhal','Medronheiros em filas, com apanha de outubro a dezembro, a Braud 9090X Medronho e o reboque EDK 650 Medronho. Os silos e o vagão de lascas aceitam medronho.'),
+    ('Vinho','Receita de vinho na fábrica de sumos. Vende-se na Cooperativa e no Entreposto Sul.'),
+    ('Destilaria (opcional)','Com o mod Destilaria da Serra, o medronho vira aguardente em garrafões.')]+[f for f in MAP['pt']['feats'] if f[0] not in ('Comboios incluídos','Duas linhas de comboio')],
+  req=['<b>Old Man Channel — Caminho de Ferro</b> (1.2.4.7 ou mais recente), deste site.','<b>PlanET BGA Modular</b>, do ModHub.','Opcional: <b>Destilaria da Serra</b>, deste site.'],
+  warn='Ao contrário do mapa normal, este precisa do mod de comboios ativo. Não uses os dois mapas Barroca no mesmo save.',
+  inst=['Descarrega <code>FS25_BarrocaDoZezerePrivado.zip</code> (736 MB) e o mod de comboios. Não os descompactes.','Copia os .zip para <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>, junto com o PlanET BGA Modular.','Começa uma carreira nova, escolhe <b>Barroca do Zêzere Reserva Especial</b> e ativa o mod de comboios.'],
+  vers=[('1.4.0','Primeira versão no site: linhas com as peças do mod de comboios, medronhal, vinho e garagem com porta única.')])
+RES['en'].update(name='Barroca do Zêzere Reserva Especial', title='Barroca do Zêzere Reserva Especial — FS25 4x map | The Old Man Channel',
+  short='Barroca do Zêzere with everything: train-mod tracks, level crossings with gates, a strawberry tree orchard and wine.',
+  lead='The "special reserve" bottling of Barroca do Zêzere: the same valley, but with the lines built from the train mod pieces, level crossings with gates and signals, a strawberry tree (medronho) orchard to harvest and wine at the juice factory.',
+  feats=[('Train mod lines','Tracks, switches, level crossings with gates and signals from Old Man Channel Railway, call points and the single-door garage.'),
+    ('Medronho orchard','Strawberry trees in rows, harvested October to December, with the Braud 9090X Medronho and the EDK 650 Medronho trailer. Silos and the chips wagon take the fruit.'),
+    ('Wine','Wine recipe at the juice factory. Sells at the Cooperativa and Entreposto Sul.'),
+    ('Distillery (optional)','With the Destilaria da Serra mod, the fruit becomes medronho brandy in demijohns.')]+[f for f in MAP['en']['feats'] if not f[0].lower().startswith(('trains','two railway','two train'))],
+  req=['<b>Old Man Channel Railway</b> (1.2.4.7 or newer), from this site.','<b>PlanET BGA Modular</b>, from ModHub.','Optional: <b>Destilaria da Serra</b>, from this site.'],
+  warn='Unlike the regular map, this one needs the train mod enabled. Do not use both Barroca maps in the same save.',
+  inst=['Download <code>FS25_BarrocaDoZezerePrivado.zip</code> (736 MB) and the train mod. Do not unzip them.','Copy the .zip files into <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>, together with PlanET BGA Modular.','Start a new career, pick <b>Barroca do Zêzere Reserva Especial</b> and enable the train mod.'],
+  vers=[('1.4.0','First release on the site: lines built from the train mod pieces, medronho orchard, wine and single-door garage.')])
+
+def mapa_barroca(L, M=None, ver=None, size=None, date=None, dl=None, slug='barroca-do-zezere'):
+    t=T[L]; r=t['root']; m=(M or MAP)[L]
+    ver=ver or MAP_VER; size=size or MAP_SIZE; date=date or MAP_DATE; dl=dl or MAP_DL
     feats=''.join(f'<li><h3>{a}</h3>{b}</li>' for a,b in m['feats'])
     req=''.join(f'<li>{x}</li>' for x in m['req'])
     inst=''.join(f'<li>{x}</li>' for x in m['inst'])
@@ -431,8 +460,8 @@ def mapa_barroca(L):
     <a href="{r}mods/" style="color:#dfe9da">{t['back']}</a>
     <h1>{m['name']}</h1>
     <p>{m['lead']}</p>
-    <div class="info"><span>{t['i_ver']}: <b>{MAP_VER}</b></span><span>{t['i_size']}: <b>{MAP_SIZE}</b></span><span>{t['i_date']}: <b>{MAP_DATE}</b></span><span>{t['i_plat']}: <b>{t['plat']}</b></span></div>
-    <a id="download" class="btn grande" href="{MAP_DL}">⬇ {t['dl_b']}</a>
+    <div class="info"><span>{t['i_ver']}: <b>{ver}</b></span><span>{t['i_size']}: <b>{size}</b></span><span>{t['i_date']}: <b>{date}</b></span><span>{t['i_plat']}: <b>{t['plat']}</b></span></div>
+    <a id="download" class="btn grande" href="{dl}">⬇ {t['dl_b']}</a>
     <p style="font-size:.9rem;margin-top:10px">{t['dl_note']}</p>
     <p style="font-size:.95rem;margin-top:8px">{AP[L]['cafe_dl']} <a href="{KOFI}" rel="noopener" style="color:#ffd98a;font-weight:700">{AP[L]['cafe']}</a></p>
   </div>
@@ -462,7 +491,7 @@ def mapa_barroca(L):
   <h2 style="margin-top:36px">{m['cred_h']}</h2>
   <ul>{cred}</ul>
 </div></section>'''
-    return page(L,m['title'],m['short'],body,r+'mods/barroca-do-zezere/',2)
+    return page(L,m['title'],m['short'],body,r+'mods/'+slug+'/',2)
 
 def railway(L):
     t=T[L]; r=t['root']
@@ -604,6 +633,12 @@ def pacote(L,P):
 
 def pack_cards(L):
     t=T[L]; r=t['root']; out=''
+    if RES_LIVE:
+        d=RES[L]
+        out+=f'''<a class="cartao" href="{r}mods/barroca-reserva-especial/">
+      <div class="capa capa-foto"><img src="/img/barroca/jogo_estacao.webp" alt="{html.escape(d['name'])}" width="400" height="225" loading="lazy"></div>
+      <div class="corpo"><h3>{html.escape(d['name'])}</h3><p>{html.escape(d['short'])}</p>
+      <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">{'Mapa 4x' if L=='pt' else '4x map'}</span><span class="etiqueta">PC</span><span class="etiqueta">v{RES_VER}</span></div></div></a>'''
     for P in PACKS:
         if P['slug'] not in PACK_LIVE: continue
         d=P[L]
@@ -649,6 +684,9 @@ for L in ('pt','en'):
     open(base+'/mods/railway/index.html','w').write(railway(L))
     os.makedirs(base+'/mods/barroca-do-zezere',exist_ok=True)
     open(base+'/mods/barroca-do-zezere/index.html','w',encoding='utf-8').write(mapa_barroca(L))
+    if RES_LIVE:
+        os.makedirs(base+'/mods/barroca-reserva-especial',exist_ok=True)
+        open(base+'/mods/barroca-reserva-especial/index.html','w',encoding='utf-8').write(mapa_barroca(L,RES,RES_VER,RES_SIZE,RES_DATE,RES_DL,'barroca-reserva-especial'))
     os.makedirs(base+'/mods/barroca',exist_ok=True)
     open(base+'/mods/barroca/index.html','w',encoding='utf-8').write(barroca(L))
     for P in PACKS:
