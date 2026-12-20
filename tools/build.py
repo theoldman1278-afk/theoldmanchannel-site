@@ -296,7 +296,7 @@ def home(L):
   <div>
     <h1>{t['w_h']}</h1>
     <p>{t['w_p']}</p>
-    <a class="btn" href="{r}mods/">{t['w_b1']}</a><a class="btn sec" href="{YT}?sub_confirmation=1" rel="noopener">{t['w_b2']}</a>
+    <a class="btn" href="{r}mods/">{t['w_b1']}</a><a class="btn sec" href="{YT}?sub_confirmation=1" rel="noopener">{t['w_b2']}</a><a class="btn cafe" href="{KOFI}" rel="noopener">{AP[L]['cafe']}</a>
   </div>
 </div></section>
 <section><div class="wrap"><div class="tiles">{tiles}</div></div></section>
@@ -349,7 +349,7 @@ document.getElementById('shortsbox').hidden=false;}}}}catch(_){{}}}})();
 def mods_index(L):
     t=T[L]; r=t['root']
     body=f'''<section class="mod-topo"><div class="wrap" style="grid-template-columns:1fr">
-  <div><h1>{t['mods_h']}</h1><p>{t['mods_p']}</p></div>
+  <div><h1>{t['mods_h']}</h1><p>{t['mods_p']}</p><p style="margin-top:14px">{AP[L]['cafe_mods']} <a class="btn cafe" href="{KOFI}" rel="noopener">{AP[L]['cafe']}</a></p></div>
 </div></section>
 <section><div class="wrap">{mod_cards(t,r)}</div></section>'''
     return page(L,t['mods_title'],t['mods_p'],body,r+'mods/',1)
@@ -431,6 +431,7 @@ def mapa_barroca(L):
     <div class="info"><span>{t['i_ver']}: <b>{MAP_VER}</b></span><span>{t['i_size']}: <b>{MAP_SIZE}</b></span><span>{t['i_date']}: <b>{MAP_DATE}</b></span><span>{t['i_plat']}: <b>{t['plat']}</b></span></div>
     <a id="download" class="btn grande" href="{MAP_DL}">⬇ {t['dl_b']}</a>
     <p style="font-size:.9rem;margin-top:10px">{t['dl_note']}</p>
+    <p style="font-size:.95rem;margin-top:8px">{AP[L]['cafe_dl']} <a href="{KOFI}" rel="noopener" style="color:#ffd98a;font-weight:700">{AP[L]['cafe']}</a></p>
   </div>
 </div></section>
 <section><div class="wrap">
@@ -475,6 +476,7 @@ def railway(L):
     <div class="info"><span>{t['i_ver']}: <b>{VER}</b></span><span>{t['i_size']}: <b>{SIZE}</b></span><span>{t['i_date']}: <b>{DATE}</b></span><span>{t['i_plat']}: <b>{t['plat']}</b></span><span><b>{t['mp']}</b></span></div>
     <a id="download" class="btn grande" href="{DL}">⬇ {t['dl_b']}</a>
     <p style="font-size:.9rem;margin-top:10px">{t['dl_note']}</p>
+    <p style="font-size:.95rem;margin-top:8px">{AP[L]['cafe_dl']} <a href="{KOFI}" rel="noopener" style="color:#ffd98a;font-weight:700">{AP[L]['cafe']}</a></p>
   </div>
   <img src="/img/railway/loco1995.webp" alt="" width="380" height="380">
 </div></section>
@@ -533,11 +535,13 @@ AP={
 'pt':dict(path='/apoiantes/', nav='Apoiar',
   title='Apoiar o canal — The Old Man Channel', h='Paga-me um café ☕',
   p='Todos os mods do site são e vão continuar grátis, para toda a gente. Se gostas do que faço e quiseres ajudar o canal, podes pagar-me um café. Não é obrigatório, mas ajuda muito a ter tempo para fazer mais mods.',
+  cafe='☕ Paga-me um café', cafe_mods='Se os mods te ajudam, podes', cafe_dl='Gostaste do mod?',
   kofi='Pagar um café no Ko-fi', kofi_soon='O botão do Ko-fi chega em breve.',
   other_h='Outras formas de ajudar', other=['Subscrever o canal no YouTube e deixar um gosto nos vídeos.','Partilhar os mods com amigos.','Reportar bugs e dar ideias no formulário.']),
 'en':dict(path='/en/supporters/', nav='Support',
   title='Support the channel — The Old Man Channel', h='Buy me a coffee ☕',
   p='All mods on this site are and will stay free, for everyone. If you like what I do and want to help the channel, you can buy me a coffee. It is never required, but it helps a lot to find time for more mods.',
+  cafe='☕ Buy me a coffee', cafe_mods='If the mods help you, you can', cafe_dl='Enjoyed the mod?',
   kofi='Buy me a coffee on Ko-fi', kofi_soon='The Ko-fi button is coming soon.',
   other_h='Other ways to help', other=['Subscribe to the YouTube channel and like the videos.','Share the mods with friends.','Report bugs and send ideas through the form.']),
 }
