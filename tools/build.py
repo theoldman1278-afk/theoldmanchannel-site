@@ -2,7 +2,7 @@ import os, html
 import pathlib
 OUT=str(pathlib.Path(__file__).resolve().parent.parent / "public")
 YT='https://www.youtube.com/@The-Old-Man-Channel'
-DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.3.7/FS25_OldManChannel_Railway.zip'
+DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.2/FS25_OldManChannel_Railway.zip'
 MAP_VER='1.4.0'; MAP_SIZE='1,0 GB'; MAP_DATE='20/12/2026'
 MAP_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/barroca-v1.4.0/FS25_BarrocaDoZezere.zip'
 MAP={
@@ -49,7 +49,7 @@ MAP={
   gal_h='Pictures', g1='The map on the PDA', g2='Barroca do Zêzere',
   vers=[('1.4.0','First public release, with the 1.2.3.9 train mod built in (fuel station, workshop and train wash).')]),
 }
-VER='1.2.3.7'; SIZE='281 MB'; DATE='19/12/2026'
+VER='1.2.4.2'; SIZE='282 MB'; DATE='20/12/2026'
 
 BARROCA_TAG='barroca-v1.0.0.0'; BARROCA_VER='1.0.0.0'; BARROCA_DATE='19/12/2026'
 BARROCA=[
@@ -104,7 +104,7 @@ T={
   dl_b='Descarregar grátis', dl_note='Ficheiro .zip, não o descompactes.',
   feat_h='O que traz',
   feats=[
-   ('19 peças de via','Agulhas normais e curtas, ligações duplas, cruzamentos em X a 90/45/30°, triângulos de inversão, ramificações de 3 e 5 vias, leque de 5 vias, batente de fim de linha e passagens de nível simples e automática com barreiras. Tudo acompanha o terreno.'),
+   ('21 peças de via','Agulhas normais e curtas, ligações duplas, cruzamentos em X a 90/45/30/11,5°, triângulos de inversão, ramificações de 3 e 5 vias, leque de 5 vias, batente de fim de linha e passagens de nível simples e automáticas (normal e espelhada) com barreiras. Tudo acompanha o terreno.'),
    ('6 locomotivas','Modelos de 1940, 1969, 1974, 1976, 1978 e 1995, com sons e buzinas próprios e número escolhido na loja.'),
    ('9 vagões','Cisternas (gasóleo, leite, gás), minério normal e curto, estilha, cereais com tampas de abrir, plataforma e madeira de 25 m compatíveis com Universal Autoload.'),
    ('Engates automáticos','Engates de garra que se articulam nas curvas. Os vagões engatam sozinhos ao encostar.'),
@@ -122,7 +122,8 @@ T={
         'Abre o jogo, ativa o mod ao carregar o teu save e começa a construir em <b>Construção &gt; Caminho de ferro</b>.'],
   warn='Não uses este mod ao mesmo tempo que a versão do ModHub (Lizard Railway Pack). Escolhe só uma.',
   ver_h='Histórico de versões',
-  vers=[('1.2.3.7','Posto de gasóleo e DEF, armazém com cais duplo, poste de chamada do comboio, agulhas de mola e mudança de agulhas em 3.ª pessoa.'),
+  vers=[('1.2.4.2','A Köf II (locomotiva 1940) passa a andar a 50 km/h. Cruzamento em X de 11,5° e passagem de nível automática espelhada. O vagão de minério leva volfrâmio e a cisterna de leite leva sumo de morango e de tomate. As agulhas em linhas longas mudam em cerca de 1 s (antes até 48 s). Corrigidos o abastecimento das locomotivas na bomba e os carris a seguir o tabuleiro das pontes.'),
+        ('1.2.3.7','Posto de gasóleo e DEF, armazém com cais duplo, poste de chamada do comboio, agulhas de mola e mudança de agulhas em 3.ª pessoa.'),
         ('1.1.2','Agulhas de mola, HUD do comboio redesenhado.'),
         ('1.1.1','Locomotiva 1940, vagões plataforma e de madeira (Universal Autoload), números escolhidos na loja, engates articulados, tecla X na cabine, multijogador, 19 peças de via e estação de carga de cereais.')],
   back='← Todos os mods',
@@ -174,7 +175,7 @@ T={
   dl_b='Free download', dl_note='.zip file, do not unzip it.',
   feat_h="What's inside",
   feats=[
-   ('19 track pieces','Switches and short switches, parallel crossovers, 90/45/30° diamonds, turning wyes, 3 and 5-track yard ladders, symmetric 5-track fan, end-of-track buffer stop, rural and automatic level crossings. All follow the terrain.'),
+   ('21 track pieces','Switches and short switches, parallel crossovers, 90/45/30/11.5° diamonds, turning wyes, 3 and 5-track yard ladders, symmetric 5-track fan, end-of-track buffer stop, rural and automatic level crossings (normal and mirrored). All follow the terrain.'),
    ('6 locomotives','Models from 1940, 1969, 1974, 1976, 1978 and 1995, with their own sounds and horns and a number you pick in the shop.'),
    ('9 wagons','Tanks (diesel, milk, gas), ore and short ore, woodchips, grain with opening hatches, 25 m flatbed and timber wagons that work with Universal Autoload.'),
    ('Automatic couplers','Knuckle couplers that swivel in curves. Wagons couple on their own when pushed together.'),
@@ -192,7 +193,8 @@ T={
         'Start the game, enable the mod when loading your save and start building in <b>Construction &gt; Railway</b>.'],
   warn='Do not use this mod together with the ModHub version (Lizard Railway Pack). Pick only one.',
   ver_h='Version history',
-  vers=[('1.2.3.7','Diesel and DEF fuel station, warehouse with double platform, train call post, spring switches and throwing switches in third person.'),
+  vers=[('1.2.4.2','The Köf II (1940 locomotive) now runs at 50 km/h. 11.5° diamond crossing and mirrored automatic level crossing. The ore wagon carries tungsten and the milk tank carries strawberry and tomato juice. Switches on long lines now throw in about 1 s (was up to 48 s). Fixed loco refuelling at the pump and rails following bridge decks.'),
+        ('1.2.3.7','Diesel and DEF fuel station, warehouse with double platform, train call post, spring switches and throwing switches in third person.'),
         ('1.1.2','Spring switches, redesigned train HUD.'),
         ('1.1.1','1940 locomotive, flatbed and timber wagons (Universal Autoload), numbers picked in the shop, swivel couplers, X key in the cab, multiplayer, 19 track pieces and grain loading station.')],
   back='← All mods',
