@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Apoiar o canal — The Old Man Channel</title>
+<meta name="description" content="Os mods do site são e continuam grátis. Se quiseres ajudar o canal, podes pagar-me um café. Como agradecimento, quem apoia recebe um código para a área de apoiantes, com mods e mapas exclusivos.">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" hreflang="pt" href="https://theoldmanchannel.com/apoiantes/">
+<link rel="alternate" hreflang="en" href="https://theoldmanchannel.com/en/supporters/">
+<meta property="og:title" content="Apoiar o canal — The Old Man Channel">
+<meta property="og:description" content="Os mods do site são e continuam grátis. Se quiseres ajudar o canal, podes pagar-me um café. Como agradecimento, quem apoia recebe um código para a área de apoiantes, com mods e mapas exclusivos.">
+<meta property="og:image" content="https://theoldmanchannel.com/img/og.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+  <a class="marca" href="/"><img src="/img/logo.webp" alt="" width="44" height="44">The Old Man Channel</a>
+  <nav>
+    <a href="/mods/">Mods</a>
+    <a href="/reportar/">Reportar bug</a>
+    <a href="/sobre/">Sobre</a>
+    <a href="/apoiantes/">Apoiar</a>
+    <a href="https://www.youtube.com/@The-Old-Man-Channel" rel="noopener">YouTube</a>
+    <a class="lingua" href="/en/supporters/" hreflang="en">English</a>
+  </nav>
+</div></header>
+<section class="mod-topo"><div class="wrap" style="grid-template-columns:1fr">
+  <div><h1>Apoiar o canal</h1><p>Os mods do site são e continuam grátis. Se quiseres ajudar o canal, podes pagar-me um café. Como agradecimento, quem apoia recebe um código para a área de apoiantes, com mods e mapas exclusivos.</p><p class="aviso">O botão do Ko-fi chega em breve.</p></div>
+</div></section>
+<section><div class="wrap">
+  <h2>Como funciona</h2><ol class="passos"><li>Apoias o canal no Ko-fi (um café chega).</li><li>Recebes de mim um código pessoal por mensagem.</li><li>Entras aqui com o código e descarregas os exclusivos.</li></ol>
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2>Já tens código?</h2>
+  <form id="entrar" class="form" novalidate>
+    <label>Código de apoiante<input name="code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" required></label>
+    <button class="btn grande" type="submit">Entrar</button>
+    <p id="estado" role="status"></p>
+  </form>
+</div></section>
+<script>
+(()=>{const M={"checking": "A verificar...", "bad": "Código errado. Confirma e tenta outra vez.", "err": "Não foi possível entrar agora. Tenta daqui a pouco.", "enter": "Entrar"},A='/apoiantes/area/';const f=document.getElementById('entrar'),e=document.getElementById('estado'),b=f.querySelector('button'),i=f.code;
+async function go(c){b.disabled=true;b.textContent=M.checking;e.textContent='';e.className='';
+try{const r=await fetch('/api/entrar',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:c})});
+if(r.ok){location.href=A;return}e.textContent=r.status===401?M.bad:M.err;e.className='erro'}catch(_){e.textContent=M.err;e.className='erro'}
+b.disabled=false;b.textContent=M.enter}
+f.addEventListener('submit',ev=>{ev.preventDefault();const c=i.value.trim();if(c)go(c)});
+const q=new URLSearchParams(location.search).get('c');if(q){history.replaceState(null,'',location.pathname);i.value=q;go(q)}})();
+</script>
+<footer><div class="wrap">
+  <span>© 2026 The Old Man Channel</span>
+  <span>Mods gratuitos, não oficiais. Farming Simulator é marca da GIANTS Software, que não está ligada a este site.</span>
+</div></footer>
+</body>
+</html>
