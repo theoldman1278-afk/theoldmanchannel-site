@@ -3,7 +3,7 @@ import pathlib
 OUT=str(pathlib.Path(__file__).resolve().parent.parent / "public")
 YT='https://www.youtube.com/@The-Old-Man-Channel'
 # Ko-fi page of the channel (empty = button shows 'em breve')
-KOFI=''
+KOFI='https://ko-fi.com/theoldmanchannel'
 DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.6/FS25_OldManChannel_Railway.zip'
 MAP_VER='1.4.0'; MAP_SIZE='1,0 GB'; MAP_DATE='20/12/2026'
 MAP_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/barroca-v1.4.0/FS25_BarrocaDoZezere.zip'
@@ -256,6 +256,7 @@ def page(L, title, desc, body, path, depth):
 <footer><div class="wrap">
   <span>© 2026 The Old Man Channel</span>
   <span>{t['foot']}</span>
+  <a href="{AP[L]['path']}">☕ {AP[L]['nav']}</a>
 </div></footer>
 </body>
 </html>
