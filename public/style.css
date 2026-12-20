@@ -130,3 +130,5 @@ footer a{color:#fff}
 .capa.capa-foto img{height:200px;width:100%;object-fit:cover}
 .mapa-topo{background-size:cover;background-position:center;padding:70px 0}
 .galeria-grande{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.galeria-grande img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.galeria-grande figure:last-child img{object-fit:contain;background:#ddd}

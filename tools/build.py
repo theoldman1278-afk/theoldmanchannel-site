@@ -14,7 +14,12 @@ MAP={
    ('Duas linhas de comboio','Linhas com agulhas, garagem e estação. Conduz tu os comboios, com engates automáticos e o peso real da carga.'),
    ('Comboios incluídos','O mod Old Man Channel Railway já vem dentro do mapa: 6 locomotivas, 9 vagões, posto de combustível, oficina e lavagem.'),
    ('Mina de volfrâmio','Mina, lavaria e cais, com carregamento automático do minério nos vagões.'),
-   ('Mapa 4x','Muito espaço para campos, florestas e caminhos, com texturas extra de calçadas, seixos e chão de floresta.')],
+   ('Mapa 4x','Muito espaço para campos, florestas e caminhos, com texturas extra de calçadas, seixos e chão de floresta.'),
+   ('Começar do zero (Survival)','Queres começar sem nada, com um mod de sobrevivência? Há imenso terreno por explorar e uma quinta abandonada no meio do mato, à espera de quem a recupere.')],
+  about_h='Sobre o mapa', about=['A Barroca do Zêzere é uma aldeia do concelho do Fundão, encaixada no vale do rio Zêzere, entre olivais, pinhais e campos em socalco. Este mapa leva essa paisagem para o Farming Simulator 25 numa área 4x, com a aldeia, o rio e o açude, as pontes de pedra e a linha de comboio que dá vida ao vale.',
+   'Podes jogar de muitas maneiras: cultivar os campos à volta da aldeia, tratar dos animais, explorar a floresta, levar o minério da mina de volfrâmio de comboio até ao cais, ou transportar cereal, leite e madeira pela linha. Os comboios conduzes tu, com engates automáticos, agulhas e o peso real da carga.',
+   'Para quem gosta de começar do nada, o mapa é ideal para o modo sobrevivência: há muito espaço livre, mato e caminhos de terra, e uma quinta abandonada escondida no meio da vegetação, pronta para ser a tua primeira casa.'],
+  gal=[('jogo_geral','O vale com o rio, os silos e a estação'),('jogo_estacao','Comboio de cisternas junto aos silos'),('jogo_aldeia','A aldeia da Barroca'),('jogo_floresta','Floresta e caminhos de terra'),('jogo_abandonada','A quinta abandonada no meio do mato'),('jogo_quinta','Uma das quintas, entre campos'),('barroca_pda','O mapa no PDA')],
   req_h='O que precisas', req=['Farming Simulator 25 para PC (Windows/Mac).','O mod <b>PlanET BGA Modular</b>, que é obrigatório. Descarrega-o grátis no ModHub, dentro do jogo.'],
   warn='Não uses o mod Old Man Channel Railway (nem o Lizard Railway Pack) com este mapa: os comboios já vêm incluídos e os dois juntos dão conflito.',
   inst=['Descarrega o ficheiro <code>FS25_BarrocaDoZezere.zip</code> (1,0 GB). Não o descompactes.','Copia o .zip para <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>, junto com o PlanET BGA Modular.','Abre o jogo, começa uma carreira nova e escolhe o mapa <b>Barroca do Zêzere</b>.'],
@@ -30,7 +35,12 @@ MAP={
    ('Two railway lines','Lines with switches, an engine shed and a station. You drive the trains yourself, with automatic couplers and real load weight.'),
    ('Trains built in','The Old Man Channel Railway mod comes inside the map: 6 locomotives, 9 wagons, fuel station, workshop and train wash.'),
    ('Tungsten mine','Mine, ore washing plant and loading dock, with automatic ore loading into the wagons.'),
-   ('4x map','Plenty of room for fields, forests and tracks, with extra ground textures for cobblestones, pebbles and forest floor.')],
+   ('4x map','Plenty of room for fields, forests and tracks, with extra ground textures for cobblestones, pebbles and forest floor.'),
+   ('Start from scratch (Survival)','Want to start with nothing, using a survival mod? There is loads of land to explore and an abandoned farm hidden in the scrubland, waiting for someone to bring it back.')],
+  about_h='About the map', about=['Barroca do Zêzere is a village in the municipality of Fundão, Portugal, tucked into the Zêzere river valley among olive groves, pine woods and terraced fields. This map brings that landscape to Farming Simulator 25 on a 4x area, with the village, the river and its weir, stone bridges and the railway line that keeps the valley busy.',
+   'Play it your way: farm the fields around the village, look after animals, work the forest, run tungsten ore from the mine to the loading dock by train, or haul grain, milk and timber along the line. You drive the trains yourself, with automatic couplers, switches and real load weight.',
+   'If you like to start from nothing, the map is a great fit for survival play: lots of open land, scrub and dirt tracks, and an abandoned farm hidden in the overgrowth, ready to become your first home.'],
+  gal=[('jogo_geral','The valley with the river, silos and station'),('jogo_estacao','Tank train by the grain silos'),('jogo_aldeia','The village of Barroca'),('jogo_floresta','Forest and dirt tracks'),('jogo_abandonada','The abandoned farm in the scrubland'),('jogo_quinta','One of the farms among the fields'),('barroca_pda','The map on the PDA')],
   req_h='What you need', req=['Farming Simulator 25 for PC (Windows/Mac).','The <b>PlanET BGA Modular</b> mod, which is required. Get it free from the in-game ModHub.'],
   warn='Do not enable the Old Man Channel Railway mod (or the Lizard Railway Pack) with this map: the trains are already built in and the two together conflict.',
   inst=['Download <code>FS25_BarrocaDoZezere.zip</code> (1.0 GB). Do not unzip it.','Copy the .zip into <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>, together with PlanET BGA Modular.','Start the game, begin a new career and pick the <b>Barroca do Zêzere</b> map.'],
@@ -296,7 +306,7 @@ def home(L):
   <div class="shorts" id="shorts"></div>
 </div></section>
 <section><div class="wrap destaque">
-  <img src="/img/barroca/barroca_hero.webp" alt="" width="420" height="203" loading="lazy" style="border-radius:var(--raio)">
+  <img src="/img/barroca/barroca_hero.webp" alt="" width="420" height="236" loading="lazy" style="border-radius:var(--raio)">
   <div>
     <span class="etiqueta">{t['feat_h2']}</span>
     <h2 style="margin-top:10px">{MAP[L]['name']}</h2>
@@ -400,6 +410,8 @@ def mapa_barroca(L):
     req=''.join(f'<li>{x}</li>' for x in m['req'])
     inst=''.join(f'<li>{x}</li>' for x in m['inst'])
     cred=''.join(f'<li>{x}</li>' for x in m['cred'])
+    gal=''.join(f'<figure><a href="/img/barroca/{n}.webp"><img src="/img/barroca/{n}.webp" alt="{c}" loading="lazy" width="1600" height="900"></a><figcaption>{c}</figcaption></figure>' for n,c in m['gal'])
+    about=''.join(f'<p>{x}</p>' for x in m['about'])
     vers=''.join(f'<details{" open" if i==0 else ""}><summary>v{v}</summary><p>{d}</p></details>' for i,(v,d) in enumerate(m['vers']))
     body=f'''<section class="mod-topo mapa-topo" style="background-image:linear-gradient(90deg,#123520f2 0%,#123520cc 45%,#12352033 100%),url(/img/barroca/barroca_hero.webp)"><div class="wrap" style="grid-template-columns:1fr">
   <div style="max-width:640px">
@@ -412,16 +424,15 @@ def mapa_barroca(L):
   </div>
 </div></section>
 <section><div class="wrap">
-  <h2>{t['feat_h']}</h2>
+  <h2>{m['about_h']}</h2>
+  <div style="max-width:780px">{about}</div>
+  <h2 style="margin-top:36px">{t['feat_h']}</h2>
   <ul class="lista">{feats}</ul>
   <p class="aviso" style="margin-top:22px">{m['soon']}</p>
 </div></section>
 <section class="alt"><div class="wrap">
   <h2>{m['gal_h']}</h2>
-  <div class="galeria galeria-grande">
-    <figure><img src="/img/barroca/barroca_pda.webp" alt="{m['g1']}" loading="lazy" width="1200" height="1200"><figcaption>{m['g1']}</figcaption></figure>
-    <figure><img src="/img/barroca/barroca_preview.webp" alt="{m['g2']}" loading="lazy" width="1024" height="1024"><figcaption>{m['g2']}</figcaption></figure>
-  </div>
+  <div class="galeria galeria-grande">{gal}</div>
 </div></section>
 <section><div class="wrap">
   <h2>{m['req_h']}</h2>
