@@ -134,7 +134,7 @@ T={
         ('1.1.1','Locomotiva 1940, vagões plataforma e de madeira (Universal Autoload), números escolhidos na loja, engates articulados, tecla X na cabine, multijogador, 19 peças de via e estação de carga de cereais.')],
   back='← Todos os mods',
   bar_name='Fábricas da Barroca',
-  bar_short='8 fábricas e um silo de cereais do mapa Barroca do Zêzere, agora para qualquer mapa. Um mod para cada.',
+  bar_short='9 fábricas (com a Destilaria da Serra) e um silo de cereais do mapa Barroca do Zêzere, para qualquer mapa. Um mod para cada.',
   bar_title='Fábricas da Barroca | Mods FS25',
   bar_lead='As fábricas do mapa Barroca do Zêzere, cada uma num mod próprio para pores em qualquer mapa. O pátio é nivelado e pintado de betão ao colocar.',
   bar_inst=['Descarrega só os que quiseres (cada um é um .zip). Não os descompactes.',
@@ -209,7 +209,7 @@ T={
         ('1.1.1','1940 locomotive, flatbed and timber wagons (Universal Autoload), numbers picked in the shop, swivel couplers, X key in the cab, multiplayer, 19 track pieces and grain loading station.')],
   back='← All mods',
   bar_name='Barroca factories',
-  bar_short='8 factories and a grain silo from the Barroca do Zêzere map, now for any map. One mod each.',
+  bar_short='9 factories (including Destilaria da Serra) and a grain silo from the Barroca do Zêzere map, for any map. One mod each.',
   bar_title='Barroca factories | FS25 mods',
   bar_lead='The factories of the Barroca do Zêzere map, each in its own mod to place on any map. The yard is levelled and painted concrete when placed.',
   bar_inst=['Download only the ones you want (each one is a .zip). Do not unzip them.',
@@ -267,29 +267,32 @@ def page(L, title, desc, body, path, depth):
 '''
 
 def mod_cards(t,r):
-    m=MAP['pt' if r=='/' else 'en']
-    return f'''<div class="grelha">
-    <a class="cartao" href="{r}mods/barroca-do-zezere/">
-      <div class="capa capa-foto"><img src="/img/barroca/barroca_hero.webp" alt="" width="400" height="200"></div>
-      <div class="corpo"><h3>{m['name']}</h3><p>{m['short']}</p>
-      <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">{'Mapa' if r=='/' else 'Map'} 4x</span><span class="etiqueta">PC</span><span class="etiqueta">v{MAP_VER}</span></div></div>
-    </a>
-    <a class="cartao" href="{r}mods/railway/">
-      <div class="capa"><img src="/img/railway/loco1969.webp" alt="" width="200" height="200"></div>
-      <div class="corpo"><h3>{t['rail_name']}</h3><p>{t['rail_short']}</p>
-      <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">PC</span><span class="etiqueta">v{VER}</span><span class="etiqueta">MP</span></div></div>
-    </a>
-    <a class="cartao" href="{r}mods/barroca/">
-      <div class="capa"><img src="/img/barroca/moagem.webp" alt="" width="200" height="200"></div>
-      <div class="corpo"><h3>{t['bar_name']}</h3><p>{t['bar_short']}</p>
-      <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">PC</span><span class="etiqueta">v{BARROCA_VER}</span><span class="etiqueta">MP</span></div></div>
-    </a>
-    {pack_cards('pt' if r=='/' else 'en')}
-    <div class="cartao breve">
-      <div class="capa"><img src="/img/logo.webp" alt="" width="200" height="200"></div>
-      <div class="corpo"><h3>{t['soon']}</h3><p>{t['soon_p']}</p></div>
-    </div>
-  </div>'''
+    L='pt' if r=='/' else 'en'
+    m=MAP[L]
+    def card(href,img,name,short,tags,foto=False):
+        et=''.join(f'<span class="etiqueta">{x}</span>' for x in tags)
+        cls='capa capa-foto' if foto else 'capa'
+        wh='width="400" height="225"' if foto else 'width="200" height="200"'
+        return f'''<a class="cartao" href="{href}">
+      <div class="{cls}"><img src="{img}" alt="" {wh} loading="lazy"></div>
+      <div class="corpo"><h3>{html.escape(name)}</h3><p>{html.escape(short)}</p>
+      <div class="etiquetas">{et}</div></div>
+    </a>'''
+    mapa='Mapa' if L=='pt' else 'Map'
+    mapas=[card(r+'mods/barroca-do-zezere/','/img/barroca/barroca_hero.webp',m['name'],m['short'],['FS25',mapa+' 4x','PC','v'+MAP_VER],True)]
+    if RES_LIVE: mapas.append(card(r+'mods/barroca-reserva-especial/','/img/barroca/jogo_estacao.webp',RES[L]['name'],RES[L]['short'],['FS25',mapa+' 4x','PC','v'+RES_VER],True))
+    if X16_LIVE: mapas.append(card(r+'mods/barroca-16x/','/img/barroca/jogo_floresta.webp',X16[L]['name'],X16[L]['short'],['FS25',mapa+' 16x','PC','v'+X16_VER],True))
+    fab=[card(r+'mods/barroca/','/img/barroca/moagem.webp',t['bar_name'],t['bar_short'],['FS25','PC','v'+BARROCA_VER,'MP'])]
+    trem=[card(r+'mods/railway/','/img/railway/loco1969.webp',t['rail_name'],t['rail_short'],['FS25','PC','v'+VER,'MP'])]
+    for P in PACKS:
+        if P['slug'] not in PACK_LIVE or P.get('nocard'): continue
+        c=card(r+'mods/'+P['slug']+'/','/img/'+P['img']+'/'+P['hero']+'.webp',P[L]['name'],P[L]['short'],['FS25','PC','v'+P['ver'],'MP'])
+        (trem if P['slug']=='pecas-da-linha' else fab).append(c)
+    cats=[(('Mapas','Maps'),mapas),(('Fábricas e minas','Factories and mines'),fab),(('Comboios','Trains'),trem)]
+    out=''
+    for (hp,he),cs in cats:
+        out+=f'<h2 class="categoria" style="margin:8px 0 18px">{hp if L=="pt" else he}</h2><div class="grelha" style="margin-bottom:40px">{"".join(cs)}</div>'
+    return out
 
 def home(L):
     import json as _j
@@ -447,6 +450,25 @@ RES['en'].update(name='Barroca do Zêzere Reserva Especial', title='Barroca do Z
   inst=['Download <code>FS25_BarrocaDoZezerePrivado.zip</code> (736 MB) and the train mod. Do not unzip them.','Copy the .zip files into <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>, together with PlanET BGA Modular.','Start a new career, pick <b>Barroca do Zêzere Reserva Especial</b> and enable the train mod.'],
   vers=[('1.4.0','First release on the site: lines built from the train mod pieces, medronho orchard, wine and single-door garage.')])
 
+# ---- Barroca do Zêzere 16x ----
+X16_VER='1.4.0'; X16_SIZE='900 MB'; X16_DATE='20/12/2026'; X16_LIVE=False
+X16_TAG='barroca16x-v1.4.0'
+X16=_copy.deepcopy(RES)
+X16['pt'].update(name='Barroca do Zêzere 16x', title='Barroca do Zêzere 16x — mapa 16x para FS25 | The Old Man Channel',
+  short='A Barroca do Zêzere num mapa 16x, com medronhal e vinho, e muito terreno bravio à volta para começar do zero.',
+  lead='A Barroca do Zêzere num mapa 16x: o vale, a aldeia e as linhas de comboio do Reserva Especial, com o medronhal e o vinho, rodeados de muito terreno bravio de mato e erva, como a zona abandonada. Ideal para começar do zero.',
+  warn='Precisa do mod de comboios ativo e de um <b>jogo novo</b> (não carregues um save do mapa 4x). Versão nova: se encontrares algum problema, diz-me pelo formulário.',
+  inst=['Descarrega <code>FS25_BarrocaDoZezere16x.zip</code> (900 MB) e o mod de comboios. Não os descompactes.','Copia os .zip para <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>, junto com o PlanET BGA Modular.','Começa uma carreira nova, escolhe <b>Barroca do Zêzere 16x</b> e ativa o mod de comboios.'],
+  vers=[('1.4.0','Primeira versão no site: a Barroca num mapa 16x, com medronhal, vinho e as linhas do mod de comboios.')])
+X16['en'].update(name='Barroca do Zêzere 16x', title='Barroca do Zêzere 16x — FS25 16x map | The Old Man Channel',
+  short='Barroca do Zêzere on a 16x map, with a strawberry tree orchard and wine, and plenty of wild land around to start from scratch.',
+  lead='Barroca do Zêzere on a 16x map: the valley, the village and the railway lines of the Reserva Especial, with the medronho orchard and wine, surrounded by lots of wild scrub and grassland, like the abandoned zone. Ideal to start from scratch.',
+  warn='Needs the train mod enabled and a <b>new game</b> (do not load a save from the 4x map). New release: if you find a problem, tell me through the form.',
+  inst=['Download <code>FS25_BarrocaDoZezere16x.zip</code> (900 MB) and the train mod. Do not unzip them.','Copy the .zip files into <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>, together with PlanET BGA Modular.','Start a new career, pick <b>Barroca do Zêzere 16x</b> and enable the train mod.'],
+  vers=[('1.4.0','First release on the site: Barroca on a 16x map, with medronho orchard, wine and the train mod lines.')])
+for _L in ('pt','en'):
+    X16[_L]['feats']=[(('Mapa 16x','Quatro vezes a área do mapa normal, com a Barroca no meio e muito terreno bravio à volta.') if _L=='pt' else ('16x map','Four times the area of the regular map, with Barroca in the middle and lots of wild land around.'))]+[f for f in X16[_L]['feats'] if f[0] not in ('Mapa 4x','4x map')]
+
 def mapa_barroca(L, M=None, ver=None, size=None, date=None, dl=None, slug='barroca-do-zezere'):
     t=T[L]; r=t['root']; m=(M or MAP)[L]
     ver=ver or MAP_VER; size=size or MAP_SIZE; date=date or MAP_DATE; dl=dl or MAP_DL
@@ -546,6 +568,14 @@ def barroca(L):
       <div class="etiquetas"><span class="etiqueta">v{BARROCA_VER}</span><span class="etiqueta">{size}</span></div>
       <p style="margin-top:12px"><a class="btn" href="{base}{mod}.zip">⬇ {t['bar_dl']}</a></p></div>
     </div>'''
+    D=[P for P in PACKS if P['slug']=='destilaria-da-serra'][0]
+    for mod,k,npt,nen,size,dpt,den in D['items']:
+        cards+=f'''<div class="cartao">
+      <div class="capa"><img src="/img/destilaria/{k}.webp" alt="{html.escape(npt)}" width="256" height="256" loading="lazy"></div>
+      <div class="corpo"><h3><a href="{r}mods/destilaria-da-serra/">{html.escape(npt if L=='pt' else nen)}</a></h3><p>{html.escape(D[L]['short'])}</p>
+      <div class="etiquetas"><span class="etiqueta">v{D['ver']}</span><span class="etiqueta">{size}</span></div>
+      <p style="margin-top:12px"><a class="btn" href="https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/{D['tag']}/{mod}.zip">⬇ {t['bar_dl']}</a></p></div>
+    </div>'''
     inst=''.join(f'<li>{s}</li>' for s in t['bar_inst'])
     body=f'''<section class="mod-topo"><div class="wrap">
   <div>
@@ -583,7 +613,7 @@ PACKS=[
    ('FS25_Barroca_LavariaOuro','lavariaOuro','Lavaria do Ouro','Gold Ore Washing Plant','7 MB','O minério sai em concentrado (big bags de 1000 L) e a pedra fica em monte para a pá carregadora.','The ore becomes concentrate (1000 L big bags) and the waste stone is heaped for a wheel loader.'),
    ('FS25_Barroca_FundicaoOuro','fundicaoOuro','Fundição do Ouro','Gold Smelter','7 MB','Forno a estilha: concentrado de ouro vira barras de ouro em paletes.','Wood chip furnace: gold concentrate becomes gold bars on pallets.'),
   ]),
- dict(slug='destilaria-da-serra', tag='destilaria-v1.0.0.0', ver='1.0.0.0', date='20/12/2026', img='destilaria', hero='destilaria',
+ dict(slug='destilaria-da-serra', nocard=True, tag='destilaria-v1.0.0.0', ver='1.0.0.0', date='20/12/2026', img='destilaria', hero='destilaria',
   pt=dict(name='Destilaria da Serra', short='O velho lagar de xisto feito destilaria: whisky de malte e aguardente de medronho.',
     lead='O velho lagar de xisto feito destilaria. Dois alambiques de cobre fazem whisky de malte (cevada, água e estilha para a fornalha) e um alambique tradicional faz aguardente de medronho. O whisky sai em paletes de 4 barris de carvalho e a aguardente em paletes de 40 garrafões de 5 L. Se o teu mapa não tiver medronhos, a palete de medronho compra-se na loja.',
     req='Não precisa de outros mods.'),
@@ -645,8 +675,14 @@ def pack_cards(L):
       <div class="capa capa-foto"><img src="/img/barroca/jogo_estacao.webp" alt="{html.escape(d['name'])}" width="400" height="225" loading="lazy"></div>
       <div class="corpo"><h3>{html.escape(d['name'])}</h3><p>{html.escape(d['short'])}</p>
       <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">{'Mapa 4x' if L=='pt' else '4x map'}</span><span class="etiqueta">PC</span><span class="etiqueta">v{RES_VER}</span></div></div></a>'''
+    if X16_LIVE:
+        d=X16[L]
+        out+=f'''<a class="cartao" href="{r}mods/barroca-16x/">
+      <div class="capa capa-foto"><img src="/img/barroca/jogo_floresta.webp" alt="{html.escape(d['name'])}" width="400" height="225" loading="lazy"></div>
+      <div class="corpo"><h3>{html.escape(d['name'])}</h3><p>{html.escape(d['short'])}</p>
+      <div class="etiquetas"><span class="etiqueta">FS25</span><span class="etiqueta">{'Mapa 16x' if L=='pt' else '16x map'}</span><span class="etiqueta">PC</span><span class="etiqueta">v{X16_VER}</span></div></div></a>'''
     for P in PACKS:
-        if P['slug'] not in PACK_LIVE: continue
+        if P['slug'] not in PACK_LIVE or P.get('nocard'): continue
         d=P[L]
         out+=f'''<a class="cartao" href="{r}mods/{P['slug']}/">
       <div class="capa"><img src="/img/{P['img']}/{P['hero']}.webp" alt="{html.escape(d['name'])}" width="256" height="256" loading="lazy"></div>
@@ -693,6 +729,9 @@ for L in ('pt','en'):
     if RES_LIVE:
         os.makedirs(base+'/mods/barroca-reserva-especial',exist_ok=True)
         open(base+'/mods/barroca-reserva-especial/index.html','w',encoding='utf-8').write(mapa_barroca(L,RES,RES_VER,RES_SIZE,RES_DATE,RES_DL,'barroca-reserva-especial'))
+    if X16_LIVE:
+        os.makedirs(base+'/mods/barroca-16x',exist_ok=True)
+        open(base+'/mods/barroca-16x/index.html','w',encoding='utf-8').write(mapa_barroca(L,X16,X16_VER,X16_SIZE,X16_DATE,'https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/'+X16_TAG+'/FS25_BarrocaDoZezere16x.zip','barroca-16x'))
     os.makedirs(base+'/mods/barroca',exist_ok=True)
     open(base+'/mods/barroca/index.html','w',encoding='utf-8').write(barroca(L))
     for P in PACKS:
