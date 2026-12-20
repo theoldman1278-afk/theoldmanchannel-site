@@ -451,7 +451,7 @@ RES['en'].update(name='Barroca do Zêzere Reserva Especial', title='Barroca do Z
   vers=[('1.4.0','First release on the site: lines built from the train mod pieces, medronho orchard, wine and single-door garage.')])
 
 # ---- Barroca do Zêzere 16x ----
-X16_VER='1.4.0'; X16_SIZE='900 MB'; X16_DATE='20/12/2026'; X16_LIVE=False
+X16_VER='1.4.0'; X16_SIZE='900 MB'; X16_DATE='20/12/2026'; X16_LIVE=True
 X16_TAG='barroca16x-v1.4.0'
 X16=_copy.deepcopy(RES)
 X16['pt'].update(name='Barroca do Zêzere 16x', title='Barroca do Zêzere 16x — mapa 16x para FS25 | The Old Man Channel',
