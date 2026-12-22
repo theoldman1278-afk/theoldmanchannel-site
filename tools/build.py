@@ -428,7 +428,7 @@ b.disabled=false;b.textContent=M.send}});}})();
 
 # ---- Barroca do Zêzere Reserva Especial (the "private" 4x, public on the site since 20/12) ----
 import copy as _copy
-RES_VER='1.4.0'; RES_SIZE='736 MB'; RES_DATE='20/12/2026'; RES_LIVE=True
+RES_VER='1.4.0'; RES_SIZE='854 MB'; RES_DATE='22/12/2026'; RES_LIVE=True
 RES_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/reserva-v1.4.0/FS25_BarrocaDoZezerePrivado.zip'
 RES=_copy.deepcopy(MAP)
 RES['pt'].update(name='Barroca do Zêzere Reserva Especial', title='Barroca do Zêzere Reserva Especial — mapa 4x para FS25 | The Old Man Channel',
@@ -440,7 +440,7 @@ RES['pt'].update(name='Barroca do Zêzere Reserva Especial', title='Barroca do Z
     ('Destilaria (opcional)','Com o mod Destilaria da Serra, o medronho vira aguardente em garrafões.')]+[f for f in MAP['pt']['feats'] if f[0] not in ('Comboios incluídos','Duas linhas de comboio')],
   req=['<b>Old Man Channel — Caminho de Ferro</b> (1.2.4.9 ou mais recente), deste site.','<b>PlanET BGA Modular</b>, do ModHub.','Opcional: <b>Destilaria da Serra</b>, deste site.'],
   warn='Ao contrário do mapa normal, este precisa do mod de comboios ativo. Não uses os dois mapas Barroca no mesmo save.',
-  inst=['Descarrega <code>FS25_BarrocaDoZezerePrivado.zip</code> (736 MB) e o mod de comboios. Não os descompactes.','Copia os .zip para <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>, junto com o PlanET BGA Modular.','Começa uma carreira nova, escolhe <b>Barroca do Zêzere Reserva Especial</b> e ativa o mod de comboios.'],
+  inst=['Descarrega <code>FS25_BarrocaDoZezerePrivado.zip</code> (854 MB) e o mod de comboios. Não os descompactes.','Copia os .zip para <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>, junto com o PlanET BGA Modular.','Começa uma carreira nova, escolhe <b>Barroca do Zêzere Reserva Especial</b> e ativa o mod de comboios.'],
   vers=[('1.4.0','Primeira versão no site: linhas com as peças do mod de comboios, medronhal, vinho e garagem com porta única. Atualizado a 20/12: junções repostas, passagens de nível corrigidas, cancelas e muro da loja aberto (precisa do comboio 1.2.4.9 ou mais recente).')])
 RES['en'].update(name='Barroca do Zêzere Reserva Especial', title='Barroca do Zêzere Reserva Especial — FS25 4x map | The Old Man Channel',
   short='Barroca do Zêzere with everything: train-mod tracks, level crossings with gates, a strawberry tree orchard and wine.',
@@ -451,24 +451,24 @@ RES['en'].update(name='Barroca do Zêzere Reserva Especial', title='Barroca do Z
     ('Distillery (optional)','With the Destilaria da Serra mod, the fruit becomes medronho brandy in demijohns.')]+[f for f in MAP['en']['feats'] if not f[0].lower().startswith(('trains','two railway','two train'))],
   req=['<b>Old Man Channel Railway</b> (1.2.4.9 or newer), from this site.','<b>PlanET BGA Modular</b>, from ModHub.','Optional: <b>Destilaria da Serra</b>, from this site.'],
   warn='Unlike the regular map, this one needs the train mod enabled. Do not use both Barroca maps in the same save.',
-  inst=['Download <code>FS25_BarrocaDoZezerePrivado.zip</code> (736 MB) and the train mod. Do not unzip them.','Copy the .zip files into <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>, together with PlanET BGA Modular.','Start a new career, pick <b>Barroca do Zêzere Reserva Especial</b> and enable the train mod.'],
+  inst=['Download <code>FS25_BarrocaDoZezerePrivado.zip</code> (854 MB) and the train mod. Do not unzip them.','Copy the .zip files into <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>, together with PlanET BGA Modular.','Start a new career, pick <b>Barroca do Zêzere Reserva Especial</b> and enable the train mod.'],
   vers=[('1.4.0','First release on the site: lines built from the train mod pieces, medronho orchard, wine and single-door garage. Updated 20/12: junctions restored, level crossings fixed, gates and open shop wall (needs train mod 1.2.4.9 or newer).')])
 
 # ---- Barroca do Zêzere 16x ----
-X16_VER='1.4.0'; X16_SIZE='900 MB'; X16_DATE='20/12/2026'; X16_LIVE=True
+X16_VER='1.4.0'; X16_SIZE='1,0 GB'; X16_DATE='22/12/2026'; X16_LIVE=True
 X16_TAG='barroca16x-v1.4.0'
 X16=_copy.deepcopy(RES)
 X16['pt'].update(name='Barroca do Zêzere 16x', title='Barroca do Zêzere 16x — mapa 16x para FS25 | The Old Man Channel',
   short='A Barroca do Zêzere num mapa 16x, com medronhal e vinho, e muito terreno bravio à volta para começar do zero.',
   lead='A Barroca do Zêzere num mapa 16x: o vale, a aldeia e as linhas de comboio do Reserva Especial, com o medronhal e o vinho, rodeados de muito terreno bravio de mato e erva, como a zona abandonada. Ideal para começar do zero.',
   warn='Precisa do mod de comboios ativo e de um <b>jogo novo</b> (não carregues um save do mapa 4x). Versão nova: se encontrares algum problema, diz-me pelo formulário.',
-  inst=['Descarrega <code>FS25_BarrocaDoZezere16x.zip</code> (900 MB) e o mod de comboios. Não os descompactes.','Copia os .zip para <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>, junto com o PlanET BGA Modular.','Começa uma carreira nova, escolhe <b>Barroca do Zêzere 16x</b> e ativa o mod de comboios.'],
+  inst=['Descarrega <code>FS25_BarrocaDoZezere16x.zip</code> (1,0 GB) e o mod de comboios. Não os descompactes.','Copia os .zip para <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>, junto com o PlanET BGA Modular.','Começa uma carreira nova, escolhe <b>Barroca do Zêzere 16x</b> e ativa o mod de comboios.'],
   vers=[('1.4.0','Primeira versão no site: a Barroca num mapa 16x, com medronhal, vinho e as linhas do mod de comboios. Atualizado a 20/12: junções repostas, passagens de nível corrigidas, cancelas e muro da loja aberto (precisa do comboio 1.2.4.9 ou mais recente).')])
 X16['en'].update(name='Barroca do Zêzere 16x', title='Barroca do Zêzere 16x — FS25 16x map | The Old Man Channel',
   short='Barroca do Zêzere on a 16x map, with a strawberry tree orchard and wine, and plenty of wild land around to start from scratch.',
   lead='Barroca do Zêzere on a 16x map: the valley, the village and the railway lines of the Reserva Especial, with the medronho orchard and wine, surrounded by lots of wild scrub and grassland, like the abandoned zone. Ideal to start from scratch.',
   warn='Needs the train mod enabled and a <b>new game</b> (do not load a save from the 4x map). New release: if you find a problem, tell me through the form.',
-  inst=['Download <code>FS25_BarrocaDoZezere16x.zip</code> (900 MB) and the train mod. Do not unzip them.','Copy the .zip files into <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>, together with PlanET BGA Modular.','Start a new career, pick <b>Barroca do Zêzere 16x</b> and enable the train mod.'],
+  inst=['Download <code>FS25_BarrocaDoZezere16x.zip</code> (1.0 GB) and the train mod. Do not unzip them.','Copy the .zip files into <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>, together with PlanET BGA Modular.','Start a new career, pick <b>Barroca do Zêzere 16x</b> and enable the train mod.'],
   vers=[('1.4.0','First release on the site: Barroca on a 16x map, with medronho orchard, wine and the train mod lines. Updated 20/12: junctions restored, level crossings fixed, gates and open shop wall (needs train mod 1.2.4.9 or newer).')])
 for _L in ('pt','en'):
     X16[_L]['feats']=[(('Mapa 16x','Quatro vezes a área do mapa normal, com a Barroca no meio e muito terreno bravio à volta.') if _L=='pt' else ('16x map','Four times the area of the regular map, with Barroca in the middle and lots of wild land around.'))]+[f for f in X16[_L]['feats'] if f[0] not in ('Mapa 4x','4x map')]
