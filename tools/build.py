@@ -5,7 +5,7 @@ YT='https://www.youtube.com/@The-Old-Man-Channel'
 # Ko-fi page of the channel (empty = button shows 'em breve')
 KOFI='https://ko-fi.com/theoldmanchannel'
 DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.14/FS25_OldManChannel_Railway.zip'
-MAP_VER='1.4.0'; MAP_SIZE='1,0 GB'; MAP_DATE='20/12/2026'
+MAP_VER='1.4.0'; MAP_SIZE='1,2 GB'; MAP_DATE='22/12/2026'
 MAP_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/barroca-v1.4.0/FS25_BarrocaDoZezere.zip'
 MAP={
 'pt':dict(name='Barroca do Zêzere', title='Barroca do Zêzere — mapa 4x para FS25 | The Old Man Channel',
@@ -24,7 +24,7 @@ MAP={
   gal=[('jogo_geral','O vale com o rio, os silos e a estação'),('jogo_estacao','Comboio de cisternas junto aos silos'),('jogo_aldeia','A aldeia da Barroca'),('jogo_floresta','Floresta e caminhos de terra'),('jogo_abandonada','A quinta abandonada no meio do mato'),('jogo_quinta','Uma das quintas, entre campos'),('barroca_pda','O mapa no PDA')],
   req_h='O que precisas', req=['Farming Simulator 25 para PC (Windows/Mac).','O mod <b>PlanET BGA Modular</b>, que é obrigatório. Descarrega-o grátis no ModHub, dentro do jogo.'],
   warn='Não uses o mod Old Man Channel Railway (nem o Lizard Railway Pack) com este mapa: os comboios já vêm incluídos e os dois juntos dão conflito.',
-  inst=['Descarrega o ficheiro <code>FS25_BarrocaDoZezere.zip</code> (1,0 GB). Não o descompactes.','Copia o .zip para <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>, junto com o PlanET BGA Modular.','Abre o jogo, começa uma carreira nova e escolhe o mapa <b>Barroca do Zêzere</b>.'],
+  inst=['Descarrega o ficheiro <code>FS25_BarrocaDoZezere.zip</code> (1,2 GB). Não o descompactes.','Copia o .zip para <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>, junto com o PlanET BGA Modular.','Abre o jogo, começa uma carreira nova e escolhe o mapa <b>Barroca do Zêzere</b>.'],
   soon='A aldeia ainda vai ser melhorada com base em fotografias novas. Vai haver atualizações.',
   cred_h='Créditos', cred=['Brasão da freguesia de Barroca: Sérgio Horta, Wikimedia Commons, licença CC BY-SA 3.0 (fundo recortado e convertido em textura).','Abetos: árvores da GIANTS Software (Silverrun Forest), tal como estão no mapa do ModHub "Deadwood The Next Chapter" de Poorboy Modding e Bruce\'s Gaming.','Texturas de terreno: "Empty Template Maps Multifruit Pack" de [Weekend Farmers], com T4xs, WestpfalzModding, PfalzAgrar, RC3D Toni, SirJoki, [HTM]hhoottee_TV e Farming Agency.'],
   gal_h='Imagens', g1='O mapa no PDA', g2='Barroca do Zêzere',
@@ -45,7 +45,7 @@ MAP={
   gal=[('jogo_geral','The valley with the river, silos and station'),('jogo_estacao','Tank train by the grain silos'),('jogo_aldeia','The village of Barroca'),('jogo_floresta','Forest and dirt tracks'),('jogo_abandonada','The abandoned farm in the scrubland'),('jogo_quinta','One of the farms among the fields'),('barroca_pda','The map on the PDA')],
   req_h='What you need', req=['Farming Simulator 25 for PC (Windows/Mac).','The <b>PlanET BGA Modular</b> mod, which is required. Get it free from the in-game ModHub.'],
   warn='Do not enable the Old Man Channel Railway mod (or the Lizard Railway Pack) with this map: the trains are already built in and the two together conflict.',
-  inst=['Download <code>FS25_BarrocaDoZezere.zip</code> (1.0 GB). Do not unzip it.','Copy the .zip into <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>, together with PlanET BGA Modular.','Start the game, begin a new career and pick the <b>Barroca do Zêzere</b> map.'],
+  inst=['Download <code>FS25_BarrocaDoZezere.zip</code> (1.2 GB). Do not unzip it.','Copy the .zip into <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>, together with PlanET BGA Modular.','Start the game, begin a new career and pick the <b>Barroca do Zêzere</b> map.'],
   soon='The village will still be improved using new photos. Updates will follow.',
   cred_h='Credits', cred=['Coat of arms of the parish of Barroca: Sérgio Horta, Wikimedia Commons, CC BY-SA 3.0 license (background removed, converted to a texture).','Spruce trees: GIANTS Software trees (Silverrun Forest), as included in the ModHub map "Deadwood The Next Chapter" by Poorboy Modding and Bruce\'s Gaming.','Terrain textures: "Empty Template Maps Multifruit Pack" by [Weekend Farmers], with T4xs, WestpfalzModding, PfalzAgrar, RC3D Toni, SirJoki, [HTM]hhoottee_TV and Farming Agency.'],
   gal_h='Pictures', g1='The map on the PDA', g2='Barroca do Zêzere',
