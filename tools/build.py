@@ -4,8 +4,8 @@ OUT=str(pathlib.Path(__file__).resolve().parent.parent / "public")
 YT='https://www.youtube.com/@The-Old-Man-Channel'
 # Ko-fi page of the channel (empty = button shows 'em breve')
 KOFI='https://ko-fi.com/theoldmanchannel'
-DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.14/FS25_OldManChannel_Railway.zip'
-MAP_VER='1.4.0'; MAP_SIZE='1,2 GB'; MAP_DATE='22/12/2026'
+DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.15/FS25_OldManChannel_Railway.zip'
+MAP_VER='1.4.0'; MAP_SIZE='1,2 GB'; MAP_DATE='23/12/2026'
 MAP_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/barroca-v1.4.0/FS25_BarrocaDoZezere.zip'
 MAP={
 'pt':dict(name='Barroca do Zêzere', title='Barroca do Zêzere — mapa 4x para FS25 | The Old Man Channel',
@@ -28,7 +28,7 @@ MAP={
   soon='A aldeia ainda vai ser melhorada com base em fotografias novas. Vai haver atualizações.',
   cred_h='Créditos', cred=['Brasão da freguesia de Barroca: Sérgio Horta, Wikimedia Commons, licença CC BY-SA 3.0 (fundo recortado e convertido em textura).','Abetos: árvores da GIANTS Software (Silverrun Forest), tal como estão no mapa do ModHub "Deadwood The Next Chapter" de Poorboy Modding e Bruce\'s Gaming.','Texturas de terreno: "Empty Template Maps Multifruit Pack" de [Weekend Farmers], com T4xs, WestpfalzModding, PfalzAgrar, RC3D Toni, SirJoki, [HTM]hhoottee_TV e Farming Agency.'],
   gal_h='Imagens', g1='O mapa no PDA', g2='Barroca do Zêzere',
-  vers=[('1.4.0','Primeira versão pública, com o mod de comboios incluído (posto de combustível, oficina e lavagem). Atualizado a 20/12: mod de comboios 1.2.4.14 incluído (locomotiva 1942), cancelas nas passagens de nível que faltavam e muro da loja aberto. Começa um jogo novo.')]),
+  vers=[('1.4.0','Primeira versão pública, com o mod de comboios incluído (posto de combustível, oficina e lavagem). Atualizado a 23/12: mod de comboios 1.2.4.15 incluído (locomotivas 1942 e 1975), cancelas nas passagens de nível que faltavam e muro da loja aberto. Começa um jogo novo.')]),
 'en':dict(name='Barroca do Zêzere', title='Barroca do Zêzere — FS25 4x map | The Old Man Channel',
   short='4x map of the village of Barroca do Zêzere (Portugal), with a river, a weir, trains and a tungsten mine.',
   lead='A 4x map based on the real village of Barroca do Zêzere (Fundão, Portugal): the Zêzere river, the weir, two railway lines and a tungsten mine. The trains from the Old Man Channel Railway mod are built in.',
@@ -49,9 +49,9 @@ MAP={
   soon='The village will still be improved using new photos. Updates will follow.',
   cred_h='Credits', cred=['Coat of arms of the parish of Barroca: Sérgio Horta, Wikimedia Commons, CC BY-SA 3.0 license (background removed, converted to a texture).','Spruce trees: GIANTS Software trees (Silverrun Forest), as included in the ModHub map "Deadwood The Next Chapter" by Poorboy Modding and Bruce\'s Gaming.','Terrain textures: "Empty Template Maps Multifruit Pack" by [Weekend Farmers], with T4xs, WestpfalzModding, PfalzAgrar, RC3D Toni, SirJoki, [HTM]hhoottee_TV and Farming Agency.'],
   gal_h='Pictures', g1='The map on the PDA', g2='Barroca do Zêzere',
-  vers=[('1.4.0','First public release, with the train mod built in (fuel station, workshop and train wash). Updated 20/12: train mod 1.2.4.14 built in (1942 locomotive), gates on the remaining level crossings and open shop wall. Start a new game.')]),
+  vers=[('1.4.0','First public release, with the train mod built in (fuel station, workshop and train wash). Updated 23/12: train mod 1.2.4.15 built in (1942 and 1975 locomotives), gates on the remaining level crossings and open shop wall. Start a new game.')]),
 }
-VER='1.2.4.14'; SIZE='282 MB'; DATE='20/12/2026'
+VER='1.2.4.15'; SIZE='282 MB'; DATE='23/12/2026'
 
 BARROCA_TAG='barroca-v1.0.0.0'; BARROCA_VER='1.0.0.0'; BARROCA_DATE='19/12/2026'
 BARROCA=[
@@ -107,7 +107,7 @@ T={
   feat_h='O que traz',
   feats=[
    ('21 peças de via','Agulhas normais e curtas, ligações duplas, cruzamentos em X a 90/45/30/11,5°, triângulos de inversão, ramificações de 3 e 5 vias, leque de 5 vias, batente de fim de linha e passagens de nível simples e automáticas (normal e espelhada) com barreiras. Tudo acompanha o terreno.'),
-   ('6 locomotivas','Modelos de 1942, 1969, 1974, 1976, 1978 e 1995, com sons e buzinas próprios e número escolhido na loja.'),
+   ('6 locomotivas','Modelos de 1942, 1969, 1974, 1975, 1978 e 1995, com sons e buzinas próprios e número escolhido na loja.'),
    ('9 vagões','Cisternas (gasóleo, leite, gás), minério normal e curto, estilha, cereais com tampas de abrir, plataforma e madeira de 25 m compatíveis com Universal Autoload.'),
    ('Engates automáticos','Engates de garra que se articulam nas curvas. Os vagões engatam sozinhos ao encostar.'),
    ('Agulhas a pé ou na cabine','Muda as agulhas na alavanca ou a partir da cabine com a tecla X.'),
@@ -117,14 +117,15 @@ T={
    ('Posto de combustível e poste de chamada','Abastece as locomotivas junto à linha e abre o menu do comboio no poste de chamada.'),
   ],
   gal_h='Locomotivas e vagões',
-  names={'loco1940':'Locomotiva 1942','loco1969':'Locomotiva 1969','loco1974':'Locomotiva 1974','loco1976':'Locomotiva 1976','loco1978':'Locomotiva 1978','loco1995':'Locomotiva 1995','tankWagonDark':'Cisterna gasóleo','tankWagonMilk':'Cisterna leite','tankWagonGas':'Cisterna gás','oreWagon':'Vagão de minério','oreWagonShort':'Minério curto','chipsWagon':'Vagão de estilha','grainWagon':'Vagão de cereais','flatWagon':'Plataforma 25 m','timberWagon':'Vagão de madeira','estacaoCarga':'Estação de carga','railYardFan':'Leque de 5 vias'},
+  names={'loco1940':'Locomotiva 1942','loco1969':'Locomotiva 1969','loco1974':'Locomotiva 1974','loco1976':'Locomotiva 1975','loco1978':'Locomotiva 1978','loco1995':'Locomotiva 1995','tankWagonDark':'Cisterna gasóleo','tankWagonMilk':'Cisterna leite','tankWagonGas':'Cisterna gás','oreWagon':'Vagão de minério','oreWagonShort':'Minério curto','chipsWagon':'Vagão de estilha','grainWagon':'Vagão de cereais','flatWagon':'Plataforma 25 m','timberWagon':'Vagão de madeira','estacaoCarga':'Estação de carga','railYardFan':'Leque de 5 vias'},
   inst_h='Como instalar',
   inst=['Descarrega o ficheiro <code>FS25_OldManChannel_Railway.zip</code>. Não o descompactes.',
         'Copia o .zip para a pasta de mods: <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>.',
         'Abre o jogo, ativa o mod ao carregar o teu save e começa a construir em <b>Construção &gt; Caminho de ferro</b>.'],
   warn='Não uses este mod ao mesmo tempo que a versão do ModHub (Lizard Railway Pack). Escolhe só uma.',
   ver_h='Histórico de versões',
-  vers=[('1.2.4.14','A locomotiva de manobras passa a chamar-se 1942 (antes 1940), com imagem nova na loja.'),
+  vers=[('1.2.4.15','A locomotiva vermelha de 6 eixos passa a chamar-se 1975 (antes 1976), com o número certo pintado e imagem nova na loja.'),
+        ('1.2.4.14','A locomotiva de manobras passa a chamar-se 1942 (antes 1940), com imagem nova na loja.'),
         ('1.2.4.11','Cancelas avulsas para pores nas tuas passagens de nível: quando o comboio passa, fecham e o trânsito para. Os carros esperam numa zona curta junto à cancela.'),
         ('1.2.4.8','O vagão-cisterna de leite também passou a usar uma categoria própria (LC_TANKWAGONMILK), para que mapas lhe possam juntar líquidos novos, como o vinho do Reserva Especial.'),
         ('1.2.4.7','A lista de cargas do vagão de lascas passou a ser uma categoria própria (LC_CHIPSWAGON), para que mapas e outros mods lhe possam juntar produtos novos sem mexer neste mod.'),
@@ -184,7 +185,7 @@ T={
   feat_h="What's inside",
   feats=[
    ('21 track pieces','Switches and short switches, parallel crossovers, 90/45/30/11.5° diamonds, turning wyes, 3 and 5-track yard ladders, symmetric 5-track fan, end-of-track buffer stop, rural and automatic level crossings (normal and mirrored). All follow the terrain.'),
-   ('6 locomotives','Models from 1942, 1969, 1974, 1976, 1978 and 1995, with their own sounds and horns and a number you pick in the shop.'),
+   ('6 locomotives','Models from 1942, 1969, 1974, 1975, 1978 and 1995, with their own sounds and horns and a number you pick in the shop.'),
    ('9 wagons','Tanks (diesel, milk, gas), ore and short ore, woodchips, grain with opening hatches, 25 m flatbed and timber wagons that work with Universal Autoload.'),
    ('Automatic couplers','Knuckle couplers that swivel in curves. Wagons couple on their own when pushed together.'),
    ('Switches on foot or from the cab','Throw switches at the lever or from the cab with the X key.'),
@@ -194,14 +195,15 @@ T={
    ('Fuel station and call post','Refuel locomotives by the line and open the train menu at the call post.'),
   ],
   gal_h='Locomotives and wagons',
-  names={'loco1940':'Locomotive 1942','loco1969':'Locomotive 1969','loco1974':'Locomotive 1974','loco1976':'Locomotive 1976','loco1978':'Locomotive 1978','loco1995':'Locomotive 1995','tankWagonDark':'Diesel tank','tankWagonMilk':'Milk tank','tankWagonGas':'Gas tank','oreWagon':'Ore wagon','oreWagonShort':'Short ore wagon','chipsWagon':'Woodchip wagon','grainWagon':'Grain wagon','flatWagon':'25 m flatbed','timberWagon':'Timber wagon','estacaoCarga':'Loading station','railYardFan':'5-track fan'},
+  names={'loco1940':'Locomotive 1942','loco1969':'Locomotive 1969','loco1974':'Locomotive 1974','loco1976':'Locomotive 1975','loco1978':'Locomotive 1978','loco1995':'Locomotive 1995','tankWagonDark':'Diesel tank','tankWagonMilk':'Milk tank','tankWagonGas':'Gas tank','oreWagon':'Ore wagon','oreWagonShort':'Short ore wagon','chipsWagon':'Woodchip wagon','grainWagon':'Grain wagon','flatWagon':'25 m flatbed','timberWagon':'Timber wagon','estacaoCarga':'Loading station','railYardFan':'5-track fan'},
   inst_h='How to install',
   inst=['Download <code>FS25_OldManChannel_Railway.zip</code>. Do not unzip it.',
         'Copy the .zip into your mods folder: <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>.',
         'Start the game, enable the mod when loading your save and start building in <b>Construction &gt; Railway</b>.'],
   warn='Do not use this mod together with the ModHub version (Lizard Railway Pack). Pick only one.',
   ver_h='Version history',
-  vers=[('1.2.4.14','The shunting locomotive is now called 1942 (was 1940), with a new shop image.'),
+  vers=[('1.2.4.15','The red six-axle locomotive is now called 1975 (was 1976), with the right painted number and a new shop image.'),
+        ('1.2.4.14','The shunting locomotive is now called 1942 (was 1940), with a new shop image.'),
         ('1.2.4.11','Standalone level-crossing gates for your own crossings: they close when a train passes and road traffic stops, with cars waiting in a short zone by the gate.'),
         ('1.2.4.8','The milk tank wagon now also uses a category of its own (LC_TANKWAGONMILK), so maps can add new liquids to it, such as the wine of the Reserva Especial.'),
         ('1.2.4.7','The chips wagon cargo list is now a category of its own (LC_CHIPSWAGON), so maps and other mods can add new products to it without touching this mod.'),
