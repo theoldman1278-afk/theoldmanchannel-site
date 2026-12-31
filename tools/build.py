@@ -5,7 +5,7 @@ YT='https://www.youtube.com/@The-Old-Man-Channel'
 # Ko-fi page of the channel (empty = button shows 'em breve')
 KOFI='https://ko-fi.com/theoldmanchannel'
 DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.16/FS25_OldManChannel_Railway.zip'
-MAP_VER='1.4.0'; MAP_SIZE='1,2 GB'; MAP_DATE='25/12/2026'
+MAP_VER='1.4.0'; MAP_SIZE='1,2 GB'; MAP_DATE='31/12/2026'
 MAP_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/barroca-v1.4.0/FS25_BarrocaDoZezere.zip'
 MAP={
 'pt':dict(name='Barroca do Zêzere', title='Barroca do Zêzere — mapa 4x para FS25 | The Old Man Channel',
@@ -25,10 +25,10 @@ MAP={
   req_h='O que precisas', req=['Farming Simulator 25 para PC (Windows/Mac).','O mod <b>PlanET BGA Modular</b>, que é obrigatório. Descarrega-o grátis no ModHub, dentro do jogo.'],
   warn='Não uses o mod Old Man Channel Railway (nem o Lizard Railway Pack) com este mapa: os comboios já vêm incluídos e os dois juntos dão conflito.',
   inst=['Descarrega o ficheiro <code>FS25_BarrocaDoZezere.zip</code> (1,2 GB). Não o descompactes.','Copia o .zip para <code>Documentos\\My Games\\FarmingSimulator2025\\mods</code>, junto com o PlanET BGA Modular.','Abre o jogo, começa uma carreira nova e escolhe o mapa <b>Barroca do Zêzere</b>.'],
-  soon='A aldeia ainda vai ser melhorada com base em fotografias novas. Vai haver atualizações.',
+  soon='A aldeia já foi melhorada com base em fotografias novas do local. Vai haver mais atualizações.',
   cred_h='Créditos', cred=['Brasão da freguesia de Barroca: Sérgio Horta, Wikimedia Commons, licença CC BY-SA 3.0 (fundo recortado e convertido em textura).','Abetos: árvores da GIANTS Software (Silverrun Forest), tal como estão no mapa do ModHub "Deadwood The Next Chapter" de Poorboy Modding e Bruce\'s Gaming.','Texturas de terreno: "Empty Template Maps Multifruit Pack" de [Weekend Farmers], com T4xs, WestpfalzModding, PfalzAgrar, RC3D Toni, SirJoki, [HTM]hhoottee_TV e Farming Agency.'],
   gal_h='Imagens', g1='O mapa no PDA', g2='Barroca do Zêzere',
-  vers=[('1.4.0','Primeira versão pública, com o mod de comboios incluído (posto de combustível, oficina e lavagem). Atualizado a 23/12: mod de comboios 1.2.4.15 incluído (locomotivas 1942 e 1975), cancelas nas passagens de nível que faltavam e muro da loja aberto. A quinta já começa com uma colheitadeira New Holland CH7.70, a frente de corte e o reboque dela. Começa um jogo novo. Atualizado a 25/12: a estação de lavagem das duas quintas tem agora um pórtico automático com escovas e a oficina passou para um sítio mais visível (só num jogo novo).')]),
+  vers=[('1.4.0','Primeira versão pública, com o mod de comboios incluído (posto de combustível, oficina e lavagem). Atualizado a 23/12: mod de comboios 1.2.4.15 incluído (locomotivas 1942 e 1975), cancelas nas passagens de nível que faltavam e muro da loja aberto. A quinta já começa com uma colheitadeira New Holland CH7.70, a frente de corte e o reboque dela. Começa um jogo novo. Atualizado a 25/12: a estação de lavagem das duas quintas tem agora um pórtico automático com escovas e a oficina passou para um sítio mais visível (só num jogo novo). Atualizado a 31/12: a aldeia foi melhorada com base em fotografias do local, com a capela e a estátua do Santuário, a Casa Grande, a escultura do Guarda-Rios e os postes de eletricidade refeitos (só num jogo novo).')]),
 'en':dict(name='Barroca do Zêzere', title='Barroca do Zêzere — FS25 4x map | The Old Man Channel',
   short='4x map of the village of Barroca do Zêzere (Portugal), with a river, a weir, trains and a tungsten mine.',
   lead='A 4x map based on the real village of Barroca do Zêzere (Fundão, Portugal): the Zêzere river, the weir, two railway lines and a tungsten mine. The trains from the Old Man Channel Railway mod are built in.',
@@ -46,10 +46,10 @@ MAP={
   req_h='What you need', req=['Farming Simulator 25 for PC (Windows/Mac).','The <b>PlanET BGA Modular</b> mod, which is required. Get it free from the in-game ModHub.'],
   warn='Do not enable the Old Man Channel Railway mod (or the Lizard Railway Pack) with this map: the trains are already built in and the two together conflict.',
   inst=['Download <code>FS25_BarrocaDoZezere.zip</code> (1.2 GB). Do not unzip it.','Copy the .zip into <code>Documents\\My Games\\FarmingSimulator2025\\mods</code>, together with PlanET BGA Modular.','Start the game, begin a new career and pick the <b>Barroca do Zêzere</b> map.'],
-  soon='The village will still be improved using new photos. Updates will follow.',
+  soon='The village has been improved using new photos of the real place. More updates will follow.',
   cred_h='Credits', cred=['Coat of arms of the parish of Barroca: Sérgio Horta, Wikimedia Commons, CC BY-SA 3.0 license (background removed, converted to a texture).','Spruce trees: GIANTS Software trees (Silverrun Forest), as included in the ModHub map "Deadwood The Next Chapter" by Poorboy Modding and Bruce\'s Gaming.','Terrain textures: "Empty Template Maps Multifruit Pack" by [Weekend Farmers], with T4xs, WestpfalzModding, PfalzAgrar, RC3D Toni, SirJoki, [HTM]hhoottee_TV and Farming Agency.'],
   gal_h='Pictures', g1='The map on the PDA', g2='Barroca do Zêzere',
-  vers=[('1.4.0','First public release, with the train mod built in (fuel station, workshop and train wash). Updated 23/12: train mod 1.2.4.15 built in (1942 and 1975 locomotives), gates on the remaining level crossings and open shop wall. The farm now starts with a New Holland CH7.70 combine, its header and header trailer. Start a new game. Updated 25/12: the wash bay on both farms now has an automatic gantry with brushes, and the workshop moved to a more visible spot (new game only).')]),
+  vers=[('1.4.0','First public release, with the train mod built in (fuel station, workshop and train wash). Updated 23/12: train mod 1.2.4.15 built in (1942 and 1975 locomotives), gates on the remaining level crossings and open shop wall. The farm now starts with a New Holland CH7.70 combine, its header and header trailer. Start a new game. Updated 25/12: the wash bay on both farms now has an automatic gantry with brushes, and the workshop moved to a more visible spot (new game only). Updated 31/12: the village was improved from photos of the real place, with the sanctuary chapel and statue, the Casa Grande, the Guarda-Rios kingfisher sculpture and the power poles rebuilt (new game only).')]),
 }
 VER='1.2.4.16'; SIZE='282 MB'; DATE='31/12/2026'
 
@@ -435,6 +435,9 @@ import copy as _copy
 RES_VER='1.4.0'; RES_SIZE='860 MB'; RES_DATE='25/12/2026'; RES_LIVE=True
 RES_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/reserva-v1.4.0/FS25_BarrocaDoZezerePrivado.zip'
 RES=_copy.deepcopy(MAP)
+# aldeia das fotografias: ainda só no 4x público; tirar estas duas linhas quando a Reserva e o 16x forem atualizados no site
+RES['pt']['soon']='A aldeia ainda vai ser melhorada com base em fotografias novas. Vai haver atualizações.'
+RES['en']['soon']='The village will still be improved using new photos. Updates will follow.'
 RES['pt'].update(name='Barroca do Zêzere Reserva Especial', title='Barroca do Zêzere Reserva Especial — mapa 4x para FS25 | The Old Man Channel',
   short='A Barroca do Zêzere com tudo: vias do mod de comboios, passagens de nível com cancelas, medronhal e vinho.',
   lead='A versão "de garrafeira" da Barroca do Zêzere: o mesmo vale, mas com as linhas feitas com as peças do mod de comboios, passagens de nível com cancelas e semáforos, um medronhal para apanhar e vinho na fábrica de sumos.',
