@@ -4,7 +4,7 @@ OUT=str(pathlib.Path(__file__).resolve().parent.parent / "public")
 YT='https://www.youtube.com/@The-Old-Man-Channel'
 # Ko-fi page of the channel (empty = button shows 'em breve')
 KOFI='https://ko-fi.com/theoldmanchannel'
-DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.23/FS25_OldManChannel_Railway.zip'
+DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.25/FS25_OldManChannel_Railway.zip'
 MAP_VER='1.4.0'; MAP_SIZE='1,2 GB'; MAP_DATE='01/01/2027'
 MAP_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/barroca-v1.4.0/FS25_BarrocaDoZezere.zip'
 MAP={
@@ -51,7 +51,7 @@ MAP={
   gal_h='Pictures', g1='The map on the PDA', g2='Barroca do Zêzere',
   vers=[('1.4.0','First public release, with the train mod built in (fuel station, workshop and train wash). Updated 23/12: train mod 1.2.4.15 built in (1942 and 1975 locomotives), gates on the remaining level crossings and open shop wall. The farm now starts with a New Holland CH7.70 combine, its header and header trailer. Start a new game. Updated 25/12: the wash bay on both farms now has an automatic gantry with brushes, and the workshop moved to a more visible spot (new game only). Updated 31/12: the village was improved from photos of the real place, with the sanctuary chapel and statue, the Casa Grande, the Guarda-Rios kingfisher sculpture and the power poles rebuilt (new game only). Updated 1/1/2027: logs strapped on the timber wagon no longer disappear after saving and loading the game (also works in existing savegames). Also on 1/1/2027: bulk unloading at the factories and selling points was fixed. Some trailers and wagons reached the unloading area but would not unload, such as the milk wagon at the dairy (also works in existing savegames).')]),
 }
-VER='1.2.4.23'; SIZE='284 MB'; DATE='01/01/2027'
+VER='1.2.4.25'; SIZE='284 MB'; DATE='01/01/2027'
 
 BARROCA_TAG='barroca-v1.0.0.0'; BARROCA_VER='1.0.0.0'; BARROCA_DATE='01/01/2027'
 BARROCA=[
@@ -124,7 +124,8 @@ T={
         'Abre o jogo, ativa o mod ao carregar o teu save e começa a construir em <b>Construção &gt; Caminho de ferro</b>.'],
   warn='Não uses este mod ao mesmo tempo que a versão do ModHub (Lizard Railway Pack). Escolhe só uma.',
   ver_h='Histórico de versões',
-  vers=[('1.2.4.23','As colisões da placa giratória rodam agora com a ponte, que também leva quem estiver a pé em cima dela. Já não fica nenhuma colisão invisível no fosso. As texturas das laterais da ponte estão corrigidas.'),
+  vers=[('1.2.4.25','As locomotivas e os vagões comprados vão agora para o depósito, com um aviso no ecrã. No menu do comboio, junto a um poste de chamada, escolhes «Pôr na linha aqui» e o vagão fica na via, ao teu lado. «Engatar no comboio» tem botão próprio e o vagão já não fica à frente da locomotiva. O que já está nas linhas fica no mesmo sítio.'),
+        ('1.2.4.23','As colisões da placa giratória rodam agora com a ponte, que também leva quem estiver a pé em cima dela. Já não fica nenhuma colisão invisível no fosso. As texturas das laterais da ponte estão corrigidas.'),
         ('1.2.4.20','A placa giratória tem motores novos, mais realistas, montados no fosso ao lado da ponte. As locomotivas já não lhes tocam.'),
         ('1.2.4.19','Os troncos presos com cintas no vagão de madeira já não desaparecem ao gravar e voltar a carregar o jogo. As agulhas dos parques de vias já mudam com vagões estacionados nas vias ao lado, e mudar uma agulha para o jogo muito menos tempo.'),
         ('1.2.4.16','Corrigido: com este mod ativo, algumas máquinas de outras marcas, como semeadoras, desapareciam da loja. Já aparecem todas.'),
@@ -206,7 +207,8 @@ T={
         'Start the game, enable the mod when loading your save and start building in <b>Construction &gt; Railway</b>.'],
   warn='Do not use this mod together with the ModHub version (Lizard Railway Pack). Pick only one.',
   ver_h='Version history',
-  vers=[('1.2.4.23','The turntable collisions now turn with the bridge, which also carries anyone standing on it. No invisible collision is left in the pit. The textures on the sides of the bridge are fixed.'),
+  vers=[('1.2.4.25','Locomotives and wagons you buy now go to the depot, with a message on the screen. In the Train menu, next to a call post, choose «Put on the line here» and the wagon appears on the track beside you. «Couple to the train» has its own button and the wagon no longer ends up in front of the locomotive. Everything already on the lines stays where it is.'),
+        ('1.2.4.23','The turntable collisions now turn with the bridge, which also carries anyone standing on it. No invisible collision is left in the pit. The textures on the sides of the bridge are fixed.'),
         ('1.2.4.20','The turntable has new, more realistic motors, mounted in the pit beside the bridge. Locomotives no longer touch them.'),
         ('1.2.4.19','Logs strapped on the timber wagon no longer disappear when you save and load the game. Yard switches can now be thrown with wagons parked on the tracks next to them, and throwing a switch pauses the game for much less time.'),
         ('1.2.4.16','Fixed: with this mod active, some machines from other brands, such as seeders, went missing from the shop. They all show up again.'),
