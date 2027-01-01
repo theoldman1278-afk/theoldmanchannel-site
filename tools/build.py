@@ -4,7 +4,7 @@ OUT=str(pathlib.Path(__file__).resolve().parent.parent / "public")
 YT='https://www.youtube.com/@The-Old-Man-Channel'
 # Ko-fi page of the channel (empty = button shows 'em breve')
 KOFI='https://ko-fi.com/theoldmanchannel'
-DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.16/FS25_OldManChannel_Railway.zip'
+DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/railway-v1.2.4.19/FS25_OldManChannel_Railway.zip'
 MAP_VER='1.4.0'; MAP_SIZE='1,2 GB'; MAP_DATE='31/12/2026'
 MAP_DL='https://github.com/theoldman1278-afk/theoldmanchannel-site/releases/download/barroca-v1.4.0/FS25_BarrocaDoZezere.zip'
 MAP={
@@ -51,7 +51,7 @@ MAP={
   gal_h='Pictures', g1='The map on the PDA', g2='Barroca do Zêzere',
   vers=[('1.4.0','First public release, with the train mod built in (fuel station, workshop and train wash). Updated 23/12: train mod 1.2.4.15 built in (1942 and 1975 locomotives), gates on the remaining level crossings and open shop wall. The farm now starts with a New Holland CH7.70 combine, its header and header trailer. Start a new game. Updated 25/12: the wash bay on both farms now has an automatic gantry with brushes, and the workshop moved to a more visible spot (new game only). Updated 31/12: the village was improved from photos of the real place, with the sanctuary chapel and statue, the Casa Grande, the Guarda-Rios kingfisher sculpture and the power poles rebuilt (new game only).')]),
 }
-VER='1.2.4.16'; SIZE='282 MB'; DATE='31/12/2026'
+VER='1.2.4.19'; SIZE='282 MB'; DATE='01/01/2027'
 
 BARROCA_TAG='barroca-v1.0.0.0'; BARROCA_VER='1.0.0.0'; BARROCA_DATE='19/12/2026'
 BARROCA=[
@@ -124,7 +124,8 @@ T={
         'Abre o jogo, ativa o mod ao carregar o teu save e começa a construir em <b>Construção &gt; Caminho de ferro</b>.'],
   warn='Não uses este mod ao mesmo tempo que a versão do ModHub (Lizard Railway Pack). Escolhe só uma.',
   ver_h='Histórico de versões',
-  vers=[('1.2.4.16','Corrigido: com este mod ativo, algumas máquinas de outras marcas, como semeadoras, desapareciam da loja. Já aparecem todas.'),
+  vers=[('1.2.4.19','Os troncos presos com cintas no vagão de madeira já não desaparecem ao gravar e voltar a carregar o jogo. As agulhas dos parques de vias já mudam com vagões estacionados nas vias ao lado, e mudar uma agulha para o jogo muito menos tempo.'),
+        ('1.2.4.16','Corrigido: com este mod ativo, algumas máquinas de outras marcas, como semeadoras, desapareciam da loja. Já aparecem todas.'),
         ('1.2.4.15','A locomotiva vermelha de 6 eixos passa a chamar-se 1975 (antes 1976), com o número certo pintado e imagem nova na loja.'),
         ('1.2.4.14','A locomotiva de manobras passa a chamar-se 1942 (antes 1940), com imagem nova na loja.'),
         ('1.2.4.11','Cancelas avulsas para pores nas tuas passagens de nível: quando o comboio passa, fecham e o trânsito para. Os carros esperam numa zona curta junto à cancela.'),
@@ -203,7 +204,8 @@ T={
         'Start the game, enable the mod when loading your save and start building in <b>Construction &gt; Railway</b>.'],
   warn='Do not use this mod together with the ModHub version (Lizard Railway Pack). Pick only one.',
   ver_h='Version history',
-  vers=[('1.2.4.16','Fixed: with this mod active, some machines from other brands, such as seeders, went missing from the shop. They all show up again.'),
+  vers=[('1.2.4.19','Logs strapped on the timber wagon no longer disappear when you save and load the game. Yard switches can now be thrown with wagons parked on the tracks next to them, and throwing a switch pauses the game for much less time.'),
+        ('1.2.4.16','Fixed: with this mod active, some machines from other brands, such as seeders, went missing from the shop. They all show up again.'),
         ('1.2.4.15','The red six-axle locomotive is now called 1975 (was 1976), with the right painted number and a new shop image.'),
         ('1.2.4.14','The shunting locomotive is now called 1942 (was 1940), with a new shop image.'),
         ('1.2.4.11','Standalone level-crossing gates for your own crossings: they close when a train passes and road traffic stops, with cars waiting in a short zone by the gate.'),
