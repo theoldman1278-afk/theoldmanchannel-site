@@ -656,8 +656,16 @@ PACKS=[
     lead='The base game Ponsse Bison without the crane and with a longer rear frame: six pairs of stakes for 8 m logs and tension belts to secure the load. Same cab and engine as the original Bison, with optional tracks for the wheels. Based on the GIANTS Software model.',
     req='No other mods needed. If you use <b>Universal Autoload</b>, the loading area is already set for 8 m logs.'),
   items=[('FS25_BisonTroncos8m','bison8m','Ponsse Bison 8 m (sem grua)','Ponsse Bison 8 m (no crane)','10 MB','Na loja, nos transportadores florestais da Ponsse. Cerca de 14 m de comprimento: precisa de mais espaço para virar.','In the shop under Ponsse forestry forwarders. About 14 m long, so it needs more room to turn.')]),
+ dict(slug='cisternas-liquidos', cat='veiculos', tag='cisternas-v1.0.0.0', ver='1.0.0.0', date='02/01/2027', img='cisternas', hero='mks32',
+  pt=dict(name='Cisternas para todos os líquidos', short='As cisternas MKS 8 e MKS 32 do jogo, a levar todos os líquidos e com a cor do tanque à escolha.',
+    lead='As cisternas MKS 8 (trator, 8 000 L) e MKS 32 (camião, 32 000 L) do jogo base, a levar todos os líquidos, um de cada vez: leite de vaca, de cabra e de búfala, água, sumo de uva, azeite e óleos, gasóleo, AdBlue, adubo líquido, herbicida, aditivo de silagem, chorume e digestato. Levam também os líquidos que o teu mapa juntar. Escolhes a cor do tanque na loja, para teres uma cor para cada líquido. Feito a partir dos modelos da GIANTS Software.',
+    req='Não precisa de outros mods. As cisternas originais continuam na loja; estas chamam-se <b>MKS 8 Multi</b> e <b>MKS 32 Multi</b>.'),
+  en=dict(name='Multi-Liquid Tankers', short='The base game MKS 8 and MKS 32 tankers, carrying every liquid, with the tank colour of your choice.',
+    lead='The base game MKS 8 (tractor, 8,000 L) and MKS 32 (truck, 32,000 L) tankers, carrying every liquid, one at a time: cow, goat and buffalo milk, water, grape juice, olive and other oils, diesel, AdBlue, liquid fertilizer, herbicide, silage additive, slurry and digestate. They also take the liquids your map adds. Pick the tank colour in the shop, so each liquid can have its own colour. Based on the GIANTS Software models.',
+    req='No other mods needed. The original tankers stay in the shop; these are called <b>MKS 8 Multi</b> and <b>MKS 32 Multi</b>.'),
+  items=[('FS25_CisternasLiquidos','mks32','MKS 8 Multi e MKS 32 Multi','MKS 8 Multi and MKS 32 Multi','0,1 MB','Um mod com as duas cisternas. Na loja, na categoria das cisternas.','One mod with both tankers. In the shop under tankers.')]),
 ]
-PACK_LIVE={'minas-da-barroca','pecas-da-linha','destilaria-da-serra','ponsse-bison-8m'}
+PACK_LIVE={'minas-da-barroca','pecas-da-linha','destilaria-da-serra','ponsse-bison-8m','cisternas-liquidos'}
 
 def pacote(L,P):
     t=T[L]; r=t['root']; d=P[L]
