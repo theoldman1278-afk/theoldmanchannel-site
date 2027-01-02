@@ -300,11 +300,12 @@ def mod_cards(t,r):
     if X16_LIVE: mapas.append(card(r+'mods/barroca-16x/','/img/barroca/jogo_floresta.webp',X16[L]['name'],X16[L]['short'],['FS25',mapa+' 16x','PC','v'+X16_VER],True))
     fab=[card(r+'mods/barroca/','/img/barroca/moagem.webp',t['bar_name'],t['bar_short'],['FS25','PC','v'+BARROCA_VER,'MP'])]
     trem=[card(r+'mods/railway/','/img/railway/loco1969.webp',t['rail_name'],t['rail_short'],['FS25','PC','v'+VER,'MP'])]
+    veic=[]
     for P in PACKS:
         if P['slug'] not in PACK_LIVE or P.get('nocard'): continue
         c=card(r+'mods/'+P['slug']+'/','/img/'+P['img']+'/'+P['hero']+'.webp',P[L]['name'],P[L]['short'],['FS25','PC','v'+P['ver'],'MP'])
-        (trem if P['slug']=='pecas-da-linha' else fab).append(c)
-    cats=[(('Mapas','Maps'),mapas),(('Fábricas e minas','Factories and mines'),fab),(('Comboios','Trains'),trem)]
+        (veic if P.get('cat')=='veiculos' else trem if P['slug']=='pecas-da-linha' else fab).append(c)
+    cats=[(('Mapas','Maps'),mapas),(('Fábricas e minas','Factories and mines'),fab),(('Comboios','Trains'),trem),(('Veículos','Vehicles'),veic)]
     out=''
     for (hp,he),cs in cats:
         out+=f'<h2 class="categoria" style="margin:8px 0 18px">{hp if L=="pt" else he}</h2><div class="grelha" style="margin-bottom:40px">{"".join(cs)}</div>'
@@ -647,8 +648,16 @@ PACKS=[
     req='Recommended: <b>Old Man Channel Railway</b>, so the pieces snap onto the track.'),
   gal=[('tremonha','Tremonha de carga do comboio','Train loading hopper'),('moega','Moega de descarga entre os carris','Unloading pit between the rails'),('cais','Cais de paletes','Pallet dock'),('torneiras','Torneiras da linha','Track-side taps')],
   items=[('FS25_Barroca_Linha','tremonha','Barroca Peças da Linha','Barroca Track Pieces','17 MB','Um mod com as 4 peças: tremonha de carga, moega de descarga, cais de paletes e torneiras da linha.','One mod with the 4 pieces: loading hopper, unloading pit, pallet dock and track-side taps.')]),
+ dict(slug='ponsse-bison-8m', cat='veiculos', tag='bison8m-v1.0.0.0', ver='1.0.0.0', date='02/01/2027', img='bison', hero='bison8m',
+  pt=dict(name='Ponsse Bison 8 m (sem grua)', short='O Ponsse Bison sem a grua e com a traseira mais comprida, para troncos de 8 m.',
+    lead='O Ponsse Bison do jogo base sem a grua e com a traseira mais comprida: seis pares de fueiros para troncos de 8 m e cintas para prender a carga. A cabine e o motor são os do Bison original, e podes escolher correntes para as rodas. Feito a partir do modelo da GIANTS Software.',
+    req='Não precisa de outros mods. Se usares o <b>Universal Autoload</b>, a zona de carga já vem definida para troncos de 8 m.'),
+  en=dict(name='Ponsse Bison 8 m (no crane)', short='The Ponsse Bison without the crane and with a longer rear frame, for 8 m logs.',
+    lead='The base game Ponsse Bison without the crane and with a longer rear frame: six pairs of stakes for 8 m logs and tension belts to secure the load. Same cab and engine as the original Bison, with optional tracks for the wheels. Based on the GIANTS Software model.',
+    req='No other mods needed. If you use <b>Universal Autoload</b>, the loading area is already set for 8 m logs.'),
+  items=[('FS25_BisonTroncos8m','bison8m','Ponsse Bison 8 m (sem grua)','Ponsse Bison 8 m (no crane)','10 MB','Na loja, nos transportadores florestais da Ponsse. Cerca de 14 m de comprimento: precisa de mais espaço para virar.','In the shop under Ponsse forestry forwarders. About 14 m long, so it needs more room to turn.')]),
 ]
-PACK_LIVE={'minas-da-barroca','pecas-da-linha','destilaria-da-serra'}
+PACK_LIVE={'minas-da-barroca','pecas-da-linha','destilaria-da-serra','ponsse-bison-8m'}
 
 def pacote(L,P):
     t=T[L]; r=t['root']; d=P[L]
