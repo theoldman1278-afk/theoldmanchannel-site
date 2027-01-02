@@ -666,8 +666,17 @@ PACKS=[
     lead='The base game MKS 8 (tractor, 8,000 L) and MKS 32 (truck, 32,000 L) tankers, carrying every liquid, one at a time: cow, goat and buffalo milk, water, grape juice, olive and other oils, diesel, AdBlue, liquid fertilizer, herbicide, silage additive, slurry and digestate. They also take the liquids your map adds. Pick the tank colour in the shop, so each liquid can have its own colour. Based on the GIANTS Software models.',
     req='No other mods needed. The original tankers stay in the shop; these are called <b>MKS 8 Multi</b> and <b>MKS 32 Multi</b>.'),
   items=[('FS25_CisternasLiquidos','mks32','MKS 8 Multi e MKS 32 Multi','MKS 8 Multi and MKS 32 Multi','0,1 MB','Um mod com as duas cisternas. Na loja, na categoria das cisternas.','One mod with both tankers. In the shop under tankers.')]),
+ dict(slug='semirreboque-taipais', cat='veiculos', tag='semirreboque-v1.0.0.0', ver='1.0.0.0', date='02/01/2027', img='semirreboque', hero='semirreboque', gal_h=('Detalhes','Details'),
+  pt=dict(name='Semirreboque de Taipais 13,6 m', short='Semirreboque de 2 eixos com taipais baixos em alumínio, cintas e cores à escolha.',
+    lead='Semirreboque de estrado com 13,6 m e 2 eixos, para paletes e carga geral. Tem taipais baixos em alumínio, painel com escada à frente, caixas de ferramenta e patas de apoio que descem quando desengatas. As cintas prendem a carga. Na loja escolhes a cor da estrutura, do chassis e das jantes, para condizer com o teu camião.',
+    req='Não precisa de outros mods. Engata em qualquer camião com quinta roda.'),
+  en=dict(name='Flatbed Semi-Trailer 13.6 m', short='2-axle semi-trailer with low aluminium sideboards, tension belts and your choice of colours.',
+    lead='A 13.6 m flatbed semi-trailer with 2 axles, for pallets and general cargo. It has low aluminium sideboards, a headboard with a ladder, tool boxes and landing legs that come down when you unhitch. Tension belts secure the load. Choose the body, chassis and rim colours in the shop to match your truck.',
+    req='No other mods needed. It hitches to any truck with a fifth wheel.'),
+  gal=[('frente','Painel da frente com escada e ligações','Headboard with ladder and connections'),('patas','Patas de apoio com manivela','Landing legs with crank'),('traseira','Luzes e para-choques traseiro','Rear lights and underrun bar')],
+  items=[('FS25_SemirreboqueTaipais','semirreboque','Semirreboque de Taipais 13,6 m','Flatbed Semi-Trailer 13.6 m','16 MB','Na loja, nos semirreboques e nos reboques de estrado.','In the shop under semi-trailers and flatbed trailers.')]),
 ]
-PACK_LIVE={'minas-da-barroca','pecas-da-linha','destilaria-da-serra','ponsse-bison-8m','cisternas-liquidos'}
+PACK_LIVE={'semirreboque-taipais','minas-da-barroca','pecas-da-linha','destilaria-da-serra','ponsse-bison-8m','cisternas-liquidos'}
 
 def pacote(L,P):
     t=T[L]; r=t['root']; d=P[L]
@@ -682,7 +691,7 @@ def pacote(L,P):
       <p style="margin-top:12px"><a class="btn" href="{base}{mod}.zip">⬇ {t['bar_dl']}</a></p></div>
     </div>'''
     gal=''.join(f'<div class="cartao"><div class="capa"><img src="/img/{P["img"]}/{k}.webp" alt="{html.escape(a if L=="pt" else b)}" width="256" height="256" loading="lazy"></div><div class="corpo"><h3>{html.escape(a if L=="pt" else b)}</h3></div></div>' for k,a,b in P.get('gal',[]))
-    if gal: gal=f'<h2 style="margin-top:36px">{"As peças" if L=="pt" else "The pieces"}</h2><div class="grelha">{gal}</div>'
+    if gal: gal=f'<h2 style="margin-top:36px">{P.get("gal_h",("As peças","The pieces"))[L!="pt"]}</h2><div class="grelha">{gal}</div>'
     inst=''.join(f'<li>{s}</li>' for s in t['bar_inst'][:2])+('<li>Ativa-os ao carregar o save.</li>' if L=='pt' else '<li>Enable them when loading your save.</li>')
     body=f'''<section class="mod-topo"><div class="wrap">
   <div>
